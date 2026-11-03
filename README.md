@@ -1,6 +1,18 @@
 # DrugTreasury backend
 
-An executable first backend for MarginGuard: deterministic drug economics, effective-dated CMS reference data, and a balanced financial subledger. No frontend or third-party runtime dependencies. Python 3.11+.
+An executable first backend for MarginGuard: deterministic drug economics, effective-dated CMS reference data, and a balanced financial subledger. Includes an interactive browser demo, a local authenticated API, effective-dated payer contracts and a shared purchasing planner. Python 3.11+; no third-party backend runtime dependencies.
+
+## Open the live product demo
+
+From the repository, run:
+
+```sh
+python3 -m drugtreasury web-demo
+```
+
+Open http://127.0.0.1:8765. The five-view workspace includes editable treatment economics, exact shared-supply purchasing, invoice-to-cash reconciliation and source evidence. See [DEMO.md](DEMO.md) for a three-minute walkthrough. All practice data is fictional; CMS benchmark rates and NDC conversions are real frozen Q4 2026 references.
+
+The local demo runs the Python engine directly. `build-demo` produces a hosted static version that executes the **same Python source** through Pyodide in a browser worker; there is no separate JavaScript financial calculator. Initial figures are Python-generated snapshots until the runtime connects. Hosted loading needs the pinned Pyodide CDN; calculations then occur in the browser. The demo cannot open a practice ledger or accept practice file uploads.
 
 ## Run now
 
@@ -35,7 +47,7 @@ python3 -m drugtreasury --db reference.sqlite3 import-cms mappings /path/to/cros
 
 The ZIP adapter selects the accessible payment-limit CSV or **ASP** crosswalk CSV; it does not conflate AWP, OPPS, or PrEP files. Handles UTF-8/Windows-1252, preambles, numeric CPT codes, annual crosswalk headers and BILLUNITSPKG. It stores CSV SHA-256, source URL/member, effective interval and all rejected row contents/reasons. Output also reports archive SHA-256. Effective dates are explicit operator inputs and must match the source release.
 
-Direct CSV input is also accepted and defaults to strict validation. Normalized columns: prices `hcpcs,payment_limit`; mappings `ndc,hcpcs,units_per_package`. ZIP ingestion quarantines invalid records visibly; it never substitutes a guessed price or NDC. Repeated identical imports are idempotent. Overlapping releases cause ambiguous lookups to fail; selecting a superseding release remains future work.
+Direct CSV input is also accepted and defaults to strict validation. Normalized columns: prices `hcpcs,payment_limit`; mappings `ndc,hcpcs,units_per_package`. ZIP ingestion quarantines invalid records visibly; it never substitutes a guessed price or NDC. Repeated identical imports are idempotent. Overlapping releases cause ambiguous lookups to fail unless a specific retained source ID is explicitly selected. Source evidence records that selection.
 
 Live verification against October 2026 CMS downloads loaded **917 prices and 7,402 crosswalk rows**. One N/A payment limit (A9606) and one 12-digit NDC (J7331) were retained as rejected records. These exceptions are not usable numeric rates/mappings.
 
@@ -61,7 +73,7 @@ Target: https://github.com/HamzaHefzy/drugtreasury (private).
 
 The connected GitHub app has write access. Local shell Git authentication is separate; if using the terminal, run `gh auth login --hostname github.com`, then `gh auth setup-git`. Never put tokens in source files.
 
-Next backend work: production invoice/835 adapters using practice-approved samples, payer-contract rules, reversals and bank reconciliation, source revision selection, then a versioned API. No predictive risk score or proprietary advantage is claimed by this foundation.
+Implemented next layers: effective-dated payer-contract assumptions, explicit source revision selection, authenticated local JSON API, payment deduplication across renamed sources, and exact shared purchasing allocation. Remaining integration work: production invoice/835 adapters using practice-approved samples, reversals, bank reconciliation and prospective pilot validation. No predictive risk score or proprietary advantage is claimed by this foundation.
 
 ## MarginGuard algorithm and market pilot
 
@@ -83,3 +95,25 @@ python3 -m drugtreasury --db monitor.sqlite3 monitor changed fixtures/monitor_de
 ```
 
 `evaluate-cms` evaluates a case against imported official service-quarter rates. JSON quote evaluations also support explicit financing scenarios. See `MARKET_TEST.md` for assumptions and boundaries.
+
+## Contracts, shared purchasing and authenticated API
+
+```sh
+python3 -m drugtreasury plan-portfolio fixtures/portfolio.json
+python3 -m drugtreasury showcase /tmp/drugtreasury-showcase
+python3 -m drugtreasury compare-models data/public/cms_history.csv /tmp/drugtreasury-research
+```
+
+The planner covers every scheduled case or returns `manual_review`. It shares quote capacities, unopened inventory and a cash budget. Opened packages are dedicated to a single case and their excess units are fully costed as waste. Search is bounded; exhausted searches return `search_limit_reached`, never a false optimal result. Random small cases are checked against an independent exhaustive oracle.
+
+Contracts preserve payer, code, effective interval, decision-time availability and source reference. `fixed_per_unit` and `cms_limit_multiplier` are explicit rate bases; separate payer/patient collection fractions generate base/downside cash scenarios. Missing evidence, overlapping unpinned contracts and inconsistent package units fail closed. These are supplied financial assumptions, not inferred coverage or benefit determinations.
+
+For the persistent pilot API, set a random `DRUGTREASURY_API_TOKEN` of at least 32 ASCII characters in your environment, then run:
+
+```sh
+python3 -m drugtreasury --db data/private/pilot.sqlite3 serve --port 8000
+```
+
+Create the ignored `data/private/` directory first. Requests require `Authorization: Bearer ...`. The service binds only to loopback and rejects non-JSON, oversized, duplicate-key or invalid requests. `GET /v1/schema` exposes endpoint fields. [API.md](API.md) documents the routes and reproducible contract setup. This API remains a local pilot service, without production identity management or a production EDI receiver.
+
+The ten-model CMS research tournament is **research only**. Its selection model missed 21 of 22 evaluation declines of at least 5%, despite a modest average-error improvement. These forecasts do not drive purchase eligibility. Known published rates and explicit collection assumptions drive the operational calculation.

@@ -7,41 +7,11 @@ import json
 import re
 import sqlite3
 from datetime import date
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal
 from pathlib import Path
 
 
-def number(value, positive=False):
-    if isinstance(value, (float, bool)):
-        raise ValueError('Use decimal strings, not floats or booleans')
-    try:
-        result = Decimal(value)
-    except (InvalidOperation, TypeError):
-        raise ValueError('Invalid decimal') from None
-    if not result.is_finite() or result < 0 or (positive and result == 0):
-        raise ValueError('Expected finite nonnegative decimal')
-    return result
-
-
-def money(value):
-    return number(value).quantize(Decimal('.01'), rounding=ROUND_HALF_UP)
-
-
-def ndc(value):
-    value = str(value).strip()
-    if re.fullmatch(r'\d{11}', value):
-        return value
-    parts = value.split('-')
-    if tuple(map(len, parts)) not in ((4, 4, 2), (5, 3, 2), (5, 4, 1), (5, 4, 2)) or not all(p.isdigit() for p in parts):
-        raise ValueError('NDC requires 11 digits or explicit 4-4-2/5-3-2/5-4-1 segments')
-    return ''.join(p.zfill(n) for p, n in zip(parts, (5, 4, 2)))
-
-
-def hcpcs(value):
-    value = value.strip().upper()
-    if not re.fullmatch(r'(?:[A-Z]\d{4}|\d{5})', value):
-        raise ValueError('Invalid HCPCS')
-    return value
+from .arithmetic import number, money, ndc, hcpcs
 
 
 SCHEMA = '''
@@ -62,6 +32,10 @@ CREATE TABLE IF NOT EXISTS rejected_rows (
  raw_json TEXT NOT NULL, reason TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS events (
  id TEXT PRIMARY KEY, kind TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS remittance_registry (
+ claim_id TEXT NOT NULL, line_id TEXT NOT NULL,
+ event_id TEXT NOT NULL REFERENCES events(id), payload_sha256 TEXT NOT NULL,
+ PRIMARY KEY(claim_id,line_id));
 CREATE TABLE IF NOT EXISTS entries (
  event_id TEXT REFERENCES events(id), account TEXT NOT NULL,
  debit_cents INTEGER NOT NULL CHECK(debit_cents>=0),
@@ -74,7 +48,7 @@ class Ledger:
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
-        for table in ('sources', 'prices', 'mappings', 'events', 'entries', 'rejected_rows'):
+        for table in ('sources', 'prices', 'mappings', 'events', 'entries', 'rejected_rows', 'remittance_registry'):
             for action in ('UPDATE', 'DELETE'):
                 self.db.execute(f'''CREATE TRIGGER IF NOT EXISTS immutable_{table}_{action}
                     BEFORE {action} ON {table} BEGIN SELECT RAISE(ABORT,'append-only'); END''')
@@ -157,13 +131,20 @@ class Ledger:
             self.db.executemany(f'INSERT INTO {kind} VALUES({placeholders})', [(source_id, *r) for r in parsed])
         return source_id
 
-    def lookup(self, table, key, value, service_date):
+    def lookup(self, table, key, value, service_date, source_id=None):
         date.fromisoformat(service_date)
         if (table, key) not in (('prices', 'hcpcs'), ('mappings', 'ndc')):
             raise ValueError('Invalid lookup')
-        rows = self.db.execute(f'''SELECT t.*,s.origin,s.sha256 FROM {table} t
-            JOIN sources s ON s.id=t.source_id WHERE t.{key}=? AND s.start<=? AND s.end>=?''',
-            (value, service_date, service_date)).fetchall()
+        clause = ''
+        params = [value, service_date, service_date]
+        if source_id is not None:
+            if isinstance(source_id, bool) or str(int(source_id)) != str(source_id) or int(source_id) <= 0:
+                raise ValueError('Invalid source ID')
+            clause = ' AND s.id=?'
+            params.append(int(source_id))
+        rows = self.db.execute(f'''SELECT t.*,s.origin,s.sha256,s.start,s.end FROM {table} t
+            JOIN sources s ON s.id=t.source_id WHERE t.{key}=? AND s.start<=? AND s.end>=?''' + clause,
+            params).fetchall()
         if len(rows) != 1:
             raise ValueError(f'Missing or ambiguous {table}: {value} on {service_date}')
         return dict(rows[0])
@@ -241,6 +222,8 @@ class Ledger:
             raise ValueError('Claim totals disagree with services')
         if sum(number(a['amount']) for l in lines for a in l['adjustments'] if a['group']=='PR') != number(claim[5]):
             raise ValueError('Patient responsibility mismatch')
+        if len({line.get('line_id') for line in lines}) != len(lines):
+            raise ValueError('Duplicate service line reference in transaction')
         with self.atomic():
             for line in lines:
                 if not {'line_id','service_date'} <= line.keys():
@@ -250,7 +233,23 @@ class Ledger:
                     raise ValueError('Unbalanced service adjudication')
                 entries = [('payer_cash', line['paid'], '0'), ('billed_receivable', '0', line['charge'])]
                 entries += [('patient_receivable' if a['group']=='PR' else 'adjustment_'+a['group']+'_'+a['reason'], a['amount'], '0') for a in line['adjustments']]
-                self.post(source_id+':'+claim[1]+':'+line['line_id'], '835_service', line, entries)
+                encoded = json.dumps(line, sort_keys=True, separators=(',', ':'))
+                digest = hashlib.sha256(encoded.encode()).hexdigest()
+                registry = self.db.execute('SELECT event_id,payload_sha256 FROM remittance_registry WHERE claim_id=? AND line_id=?',
+                                           (claim[1], line['line_id'])).fetchone()
+                if registry:
+                    if registry['payload_sha256'] != digest:
+                        raise ValueError('Conflicting primary remittance; reversal/secondary workflow required')
+                    line['event_id'] = registry['event_id']
+                    continue
+                suffix = ':' + claim[1] + ':' + line['line_id']
+                legacy = [r for r in self.db.execute("SELECT id,payload FROM events WHERE kind='835_service'") if r['id'].endswith(suffix)]
+                if len(legacy) > 1 or (legacy and legacy[0]['payload'] != encoded):
+                    raise ValueError('Pre-existing duplicate/conflicting remittance requires reconciliation')
+                event_id = legacy[0]['id'] if legacy else source_id + suffix
+                self.post(event_id, '835_service', line, entries)
+                self.db.execute('INSERT INTO remittance_registry VALUES(?,?,?,?)', (claim[1], line['line_id'], event_id, digest))
+                line['event_id'] = event_id
         return lines
 
 

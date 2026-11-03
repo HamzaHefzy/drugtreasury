@@ -118,8 +118,9 @@ class Inventory:
                   'payer_cash_contribution': None, 'patient_receivable': None}
         if remittance_event_id is not None:
             service = self.event(remittance_event_id, '835_service')
-            # Legacy synthetic ERA IDs encode source:claim:line. Exact suffix is required.
-            if not remittance_event_id.endswith(':'+claim_id+':'+line_id):
+            registered=self.ledger.db.execute('SELECT event_id FROM remittance_registry WHERE claim_id=? AND line_id=?',(claim_id,line_id)).fetchone()
+            matches=(registered['event_id']==remittance_event_id) if registered else remittance_event_id.endswith(':'+claim_id+':'+line_id)
+            if not matches:
                 raise ValueError('Remittance claim/line identity mismatch')
             if (service['line_id'],service['hcpcs'],service['service_date'],number(service['units']),money(service['charge'])) != (
                     line_id,claim['hcpcs'],claim['service_date'],number(claim['billed_units']),money(claim['charge'])):

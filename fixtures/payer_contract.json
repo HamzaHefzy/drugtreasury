@@ -1,0 +1,16 @@
+{
+  "contract_id": "contract-1",
+  "payer_id": "payer-1",
+  "hcpcs": "J9999",
+  "valid_from": "2026-10-01",
+  "valid_through": "2026-12-31",
+  "known_on": "2026-09-01",
+  "basis": "fixed_per_unit",
+  "rate": "100",
+  "payer_share": "0.8",
+  "payer_collection_fraction": "1",
+  "patient_collection_fraction": "0.5",
+  "downside_payer_collection_fraction": "0.95",
+  "downside_patient_collection_fraction": "0",
+  "source_reference": "SYNTHETIC signed schedule"
+}

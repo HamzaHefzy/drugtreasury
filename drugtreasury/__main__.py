@@ -1,10 +1,17 @@
 import argparse
+import os
 import csv
 import json
 from pathlib import Path
 from .core import Ledger
 from .inventory import Inventory
 from .monitor import Monitor
+from .portfolio import plan_portfolio
+from .contracts import ContractBook
+from .service import create_server
+from .showcase import showcase
+from .tournament import run_tournament
+from .demo import build_demo, create_demo_server
 from .cms import import_zip
 from .algorithm import evaluate, backtest, evaluate_published_cms
 from .benchmarks import build_public_research
@@ -45,7 +52,52 @@ def main():
     monitoring.add_argument('run_id')
     monitoring.add_argument('file',type=Path)
     monitoring.add_argument('--material-change',default='25.00')
+    planning=sub.add_parser('plan-portfolio')
+    planning.add_argument('file',type=Path)
+    contracts=sub.add_parser('save-contract')
+    contracts.add_argument('file',type=Path)
+    contract_eval=sub.add_parser('evaluate-contract')
+    contract_eval.add_argument('file',type=Path)
+    serve=sub.add_parser('serve')
+    serve.add_argument('--port',type=int,default=8000)
+    presentation=sub.add_parser('showcase')
+    presentation.add_argument('output_dir',type=Path)
+    presentation.add_argument('--fixtures',type=Path,default=Path('fixtures'))
+    contract_plan=sub.add_parser('plan-portfolio-contracts')
+    contract_plan.add_argument('file',type=Path)
+    comparison=sub.add_parser('compare-models')
+    comparison.add_argument('history',type=Path)
+    comparison.add_argument('output_dir',type=Path)
+    browser=sub.add_parser('web-demo')
+    browser.add_argument('--port',type=int,default=8765)
+    build=sub.add_parser('build-demo')
+    build.add_argument('directory',type=Path)
     a = p.parse_args()
+    if a.command == 'build-demo':
+        print(json.dumps(build_demo(a.directory),indent=2));return
+    if a.command == 'web-demo':
+        server=create_demo_server(a.port)
+        print(f'DrugTreasury live demo: http://127.0.0.1:{server.server_address[1]}',flush=True)
+        try:server.serve_forever()
+        except KeyboardInterrupt:pass
+        finally:server.server_close()
+        return
+    if a.command == 'compare-models':
+        print(json.dumps(run_tournament(a.history,a.output_dir),indent=2))
+        return
+    if a.command == 'showcase':
+        print(json.dumps(showcase(a.output_dir,a.fixtures),indent=2))
+        return
+    if a.command == 'plan-portfolio':
+        print(json.dumps(plan_portfolio(json.loads(a.file.read_text())),indent=2))
+        return
+    if a.command == 'serve':
+        server=create_server(a.db,os.environ.get('DRUGTREASURY_API_TOKEN'),a.port)
+        print(f'DrugTreasury local pilot API: http://127.0.0.1:{server.server_address[1]}',flush=True)
+        try:server.serve_forever()
+        except KeyboardInterrupt:pass
+        finally:server.server_close()
+        return
     if a.command == 'pilot':
         print(json.dumps(run_pilot(a.cases,a.quotes,a.output_dir,a.outcomes),indent=2))
         return
@@ -59,6 +111,15 @@ def main():
     ledger = Ledger(a.db)
     try:
         inventory = Inventory(ledger)
+        if a.command == 'plan-portfolio-contracts':
+            print(json.dumps(ContractBook(ledger).portfolio(json.loads(a.file.read_text())),indent=2))
+            return
+        if a.command == 'save-contract':
+            print(json.dumps(ContractBook(ledger).save(json.loads(a.file.read_text())),indent=2))
+            return
+        if a.command == 'evaluate-contract':
+            print(json.dumps(ContractBook(ledger).evaluate(json.loads(a.file.read_text())),indent=2))
+            return
         if a.command == 'monitor':
             print(json.dumps(Monitor(ledger).scan(a.run_id,json.loads(a.file.read_text()),a.material_change),indent=2))
             return

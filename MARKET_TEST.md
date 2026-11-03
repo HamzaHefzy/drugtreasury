@@ -108,3 +108,13 @@ python3 -m drugtreasury --db monitor.sqlite3 monitor changed fixtures/monitor_de
 Empirical frequency in the public 14-code watchlist: 265 of 266 same-dosage quarterly transitions changed; 208 changed by at least 1% in absolute terms; 62 declined at least 5%; 31 declined at least 10%. These are reimbursement limits, not measured acquisition prices. Full counts are in `data/public/price_change_frequency.json`.
 
 Already-unsafe cases remain visible: the monitor shows the least-cost obtainable quote for review without recommending its purchase, retains its negative contribution, and emits a fresh alert when that loss deteriorates materially. Quote IDs with no obtainable supply remain unmatched rather than receiving invented cost estimates.
+
+## v0.2 working product and additional validation
+
+The browser workspace now supports editable per-treatment decisions, complete shared-supply purchase planning, invoice-to-cash explanation and inspectable research evidence. Its deployed build executes the backend Python source via Pyodide. Local `web-demo` executes that source directly. Practice assumptions remain synthetic.
+
+The exact bounded planner adds finite supply, unopened inventory lots, arrival/expiry dates, a shared purchase-cash budget and per-case base/downside floors. Whole opened packages are dedicated to one case and fully costed, including waste. It returns no complete recommendation when cases cannot all be covered or its search bound is reached. Small randomized problems are compared with an independent exhaustive oracle.
+
+Effective-dated payer contracts now separate allowed amounts from payer/patient collection fractions and retain decision-time source evidence. They do not establish eligibility, prior authorization, deductible status or guaranteed collections. The ledger also prevents duplicate cash posting when the same primary remittance is renamed.
+
+A ten-model chronological tournament records 2024 selection and 2025–2026 evaluation. The selected half-median-return model missed **21 of 22 declines of at least 5%**. Its modest MAPE advantage is insufficient for an operational loss-warning model. No forecasting candidate drives current purchase decisions. Revised publication vintages and prior dataset exploration prevent an independent prospective accuracy claim. See `data/public/model_tournament.json` for all candidates, drop precision/recall and source/code hashes.

@@ -16,3 +16,6 @@ jobs:
       - run: python -m drugtreasury evaluate fixtures/market_case.json
       - run: python -m drugtreasury backtest fixtures/backtest.json
       - run: python -m drugtreasury pilot fixtures/pilot_cases.csv fixtures/pilot_quotes.csv /tmp/pilot --outcomes fixtures/pilot_outcomes.csv
+      - run: python -m drugtreasury showcase /tmp/showcase
+      - run: python -m drugtreasury compare-models data/public/cms_history.csv /tmp/research
+      - run: python -m drugtreasury build-demo /tmp/demo-dist

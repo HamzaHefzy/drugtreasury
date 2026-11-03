@@ -1,0 +1,34 @@
+[
+  {
+    "contract_id": "SYNTHETIC-early",
+    "payer_id": "SYNTHETIC-early",
+    "hcpcs": "J9999",
+    "valid_from": "2026-10-01",
+    "valid_through": "2026-12-31",
+    "known_on": "2026-09-01",
+    "basis": "fixed_per_unit",
+    "rate": "10",
+    "payer_share": "1",
+    "payer_collection_fraction": "1",
+    "patient_collection_fraction": "0",
+    "downside_payer_collection_fraction": "1",
+    "downside_patient_collection_fraction": "0",
+    "source_reference": "SYNTHETIC signed schedule"
+  },
+  {
+    "contract_id": "SYNTHETIC-late",
+    "payer_id": "SYNTHETIC-late",
+    "hcpcs": "J9999",
+    "valid_from": "2026-10-01",
+    "valid_through": "2026-12-31",
+    "known_on": "2026-09-01",
+    "basis": "fixed_per_unit",
+    "rate": "7",
+    "payer_share": "1",
+    "payer_collection_fraction": "1",
+    "patient_collection_fraction": "0",
+    "downside_payer_collection_fraction": "1",
+    "downside_patient_collection_fraction": "0",
+    "source_reference": "SYNTHETIC signed schedule"
+  }
+]

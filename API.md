@@ -1,0 +1,44 @@
+# Local pilot API v0.2
+
+Start `python3 -m drugtreasury --db data/private/pilot.sqlite3 serve --port 8000` with a random `DRUGTREASURY_API_TOKEN` already set in your environment. Create the parent directory first. The API is local to this computer. Send `Authorization: Bearer <your token>` and `Content-Type: application/json`; do not place tokens in a URL or repository.
+
+Money, units, rates and fractions must be decimal **strings**, not JSON floats. Dates use `YYYY-MM-DD`. `GET /healthz` is public and minimal; `GET /v1/schema` requires the token. The schema describes outer endpoint fields; fixture files below provide nested case examples.
+
+| POST route | JSON payload | Result |
+| --- | --- | --- |
+| `/v1/evaluate` | `{"case": ...}` from `fixtures/market_case.json` | Exact quote economics |
+| `/v1/evaluate-cms` | `{"case": ...}` from `fixtures/cms_demo_case.json` | Published-rate decision and source evidence |
+| `/v1/portfolio-plan` | `{"request": ...}` from `fixtures/portfolio.json` | Complete shared allocation or review |
+| `/v1/portfolio-contract-plan` | `{"request": ...}` from `fixtures/portfolio_contracts.json` | Contract-derived allocation and hashes |
+| `/v1/contracts` | One object from `fixtures/payer_contracts.json` | Immutable saved contract |
+| `/v1/evaluate-contract` | `{"case": ...}` from `fixtures/contract_case.json` | Contract-derived cash scenarios |
+| `/v1/reference/import-csv` | `kind,csv,start,end,origin`; optional `quarantine` | Retained reference source ID |
+| `/v1/invoices` | `invoice_line_id,invoice_date,ndc,packages,cost_per_package` | Invoice total and postings |
+| `/v1/inventory/receive` | `invoice_line_id` | Receipt and unit balance |
+| `/v1/inventory/balance` | `invoice_line_id` | Available inventory |
+| `/v1/claims` | `claim_id,line_id,service_date,code,billed_units,charge,allocations` | Invoice-backed claim cost |
+| `/v1/remittances` | `text,source_id` | Parsed services and canonical event IDs |
+| `/v1/reports/claim` | `claim_id,line_id`; optional `remittance_event_id` | Cash/receivable reconciliation |
+| `/v1/monitor` | `run_id,cases`; optional `material_change` | Persisted snapshots and deduplicated material alerts |
+
+Invalid requests return 422; immutable identifier conflicts return 409. Every request opens its own SQLite connection. The API logs neither credentials nor request bodies. It has a 1 MiB body limit, a read timeout and no CORS permission. This is not a production identity, hosting or EDI service.
+
+## Reproducible contract setup
+
+Use the synthetic reference imports and ledger workflow first:
+
+```sh
+python3 -m drugtreasury --db /tmp/pilot.sqlite3 demo
+python3 -m drugtreasury --db /tmp/pilot.sqlite3 save-contract fixtures/payer_contract.json
+python3 -m drugtreasury --db /tmp/pilot.sqlite3 evaluate-contract fixtures/contract_case.json
+```
+
+`showcase /tmp/drugtreasury-showcase` sets up both contracts and demonstrates the two-case contract plan end to end.
+
+Contracts carry `contract_id,payer_id,hcpcs,valid_from,valid_through,known_on,basis,rate,payer_share,payer_collection_fraction,patient_collection_fraction,downside_payer_collection_fraction,downside_patient_collection_fraction,source_reference`. Fractions are explicit, in [0,1], with downside no higher than base. `cms_limit_multiplier` multiplies the published payment limit; it is not raw ASP. Never add another automatic 6% to that rate.
+
+Cases verify NDC/package conversion for the service date and require an operator-supplied mapping publication date. CMS-based contracts also require the price publication date. Sources unavailable at the decision date fail; overlapping contracts require explicit selection. Reference revisions may be pinned by source ID. The result retains hashes for the selected mapping, price and contract.
+
+## Demonstration boundary
+
+`web-demo` is a separate stateless server on port 8765 with only synthetic data and public reference snapshots. It cannot open the persistent pilot ledger. The hosted static demo similarly has no private database or upload endpoint.

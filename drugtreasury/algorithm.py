@@ -5,7 +5,7 @@ amounts supplied by a practice's payer contract model, not inferred from CMS.
 """
 from datetime import date
 from decimal import Decimal, ROUND_CEILING
-from .core import money, ndc, number
+from .arithmetic import money, ndc, number
 
 VERSION = 'marginguard-1.0'
 
@@ -162,8 +162,8 @@ def evaluate_published_cms(ledger, case):
     for field in ('price_published_date','mapping_published_date'):
         if date.fromisoformat(case[field])>decision:
             raise ValueError('CMS source was not published at decision time')
-    mapping=ledger.lookup('mappings','ndc',ndc(case['ndc']),case['service_date'])
-    price=ledger.lookup('prices','hcpcs',mapping['hcpcs'],case['service_date'])
+    mapping=ledger.lookup('mappings','ndc',ndc(case['ndc']),case['service_date'],case.get('mapping_source_id'))
+    price=ledger.lookup('prices','hcpcs',mapping['hcpcs'],case['service_date'],case.get('price_source_id'))
     if number(case['units_per_package'],True)!=number(mapping['units_per_package'],True):
         raise ValueError('Package conversion disagrees with CMS crosswalk')
     base_fraction=number(case['collection_fraction'])
