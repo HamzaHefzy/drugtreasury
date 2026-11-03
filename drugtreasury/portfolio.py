@@ -94,6 +94,10 @@ def plan_portfolio(request):
         compatible.append([i for i,r in enumerate(resources) if r['ndc']==case['ndc'] and
             r['units_per_package']==case['units_per_package'] and r['available']<=case['service_date'] and
             (r['expiry'] is None or r['expiry']>=case['service_date'])])
+    funding=None
+    if 'funding' in request:
+        from .funding import FundingConstraint
+        funding=FundingConstraint(request,cases,resources)
     states=0;options_examined=0
 
     def distributions(indices, capacities, demand):
@@ -120,6 +124,9 @@ def plan_portfolio(request):
         nonlocal states
         states+=1
         if states>max_states:raise SearchLimit()
+        if funding and not funding.feasible(capacities):
+            funding.pruned_options+=1
+            return None
         if position==len(cases):return (0,0,())
         case=cases[position];best=None
         for allocation in distributions(compatible[position],capacities,case['needed']):
@@ -136,17 +143,18 @@ def plan_portfolio(request):
             candidate=(cost+financing+suffix[0],cash+suffix[1],(allocation,)+suffix[2])
             if best is None or candidate<best:best=candidate
         return best
-    common={'algorithm_version':'portfolio-exact-1.0','scheduled_cases':len(cases),
+    common={'algorithm_version':'portfolio-exact-1.1' if funding else 'portfolio-exact-1.0','scheduled_cases':len(cases),
         'capital_limit':amount(budget),'excluded_resources':excluded,
         'package_policy':'Whole packages dedicated to a single case; excess units costed as waste.',
         'no_clinical_schedule_changes':True}
+    if funding:common['dated_funding_constraints']=True
     try:solution=solve(0,tuple(r['capacity'] for r in resources),budget)
     except SearchLimit:
         return {**common,'status':'search_limit_reached','optimal':False,'plan':None,'states_explored':states,
                 'action':'Narrow the horizon or use an independently validated external solver; no partial plan is recommended.'}
     if solution is None:
         return {**common,'status':'manual_review','optimal':False,'plan':None,'states_explored':states,
-            'action':'No plan covers every case within supply, timing, capital and downside-margin constraints. Review purchasing assumptions; do not alter treatment from this output.'}
+            'action':'No plan covers every case within supply, timing, capital, downside-margin and any supplied dated-funding constraints. Review purchasing assumptions; do not alter treatment from this output.'}
     plan=[]
     for case,allocation in zip(cases,solution[2]):
         cost=sum(q*r['cost'] for q,r in zip(allocation,resources))
@@ -159,7 +167,8 @@ def plan_portfolio(request):
             'acquisition_cost':amount(cost),'purchase_cash':amount(cash),'financing_cost':amount(finance),
             'base_economic_contribution':amount(case['base']-cost-finance),
             'downside_economic_contribution':amount(case['downside']-cost-stress_finance)})
-    return {**common,'status':'optimal','optimal':True,'plan':plan,'states_explored':states,
+    funding_result={'funding':funding.report(cases,solution[2])} if funding else {}
+    return {**common,**funding_result,'status':'optimal','optimal':True,'plan':plan,'states_explored':states,
         'total_economic_cost':amount(solution[0]),'purchase_cash':amount(solution[1]),
         'capital_remaining':amount(budget-solution[1]),
         'base_economic_contribution':amount(sum(c['base'] for c in cases)-solution[0])}

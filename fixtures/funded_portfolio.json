@@ -1,0 +1,65 @@
+{
+  "decision_date": "2026-10-05",
+  "capital_limit": "500",
+  "cases": [
+    {
+      "case_id": "SYNTHETIC-TREATMENT",
+      "service_date": "2026-10-15",
+      "ndc": "00000111122",
+      "units_per_package": "10",
+      "consumed_units": "10",
+      "billable_units": "10",
+      "net_collectible_per_unit": "20",
+      "downside_net_collectible_per_unit": "20",
+      "minimum_contribution": "0",
+      "base_collection_date": "2026-10-30",
+      "downside_collection_date": "2026-10-30",
+      "collection_source_reference": "SYNTHETIC payment scenario"
+    }
+  ],
+  "quotes": [
+    {
+      "ndc": "00000111122",
+      "units_per_package": "10",
+      "available_packages": "1",
+      "quoted_date": "2026-10-01",
+      "valid_through": "2026-10-10",
+      "available_date": "2026-10-08",
+      "payment_terms_source": "SYNTHETIC dated supplier terms",
+      "quote_id": "cheap-immediate",
+      "landed_cost_per_package": "100",
+      "payment_due_date": "2026-10-05"
+    },
+    {
+      "ndc": "00000111122",
+      "units_per_package": "10",
+      "available_packages": "1",
+      "quoted_date": "2026-10-01",
+      "valid_through": "2026-10-10",
+      "available_date": "2026-10-08",
+      "payment_terms_source": "SYNTHETIC dated supplier terms",
+      "quote_id": "deferred",
+      "landed_cost_per_package": "110",
+      "payment_due_date": "2026-10-20"
+    }
+  ],
+  "funding": {
+    "start_date": "2026-10-05",
+    "end_date": "2026-11-30",
+    "opening_cash": "0",
+    "minimum_reserve": "0",
+    "committed_credit_limit": "0",
+    "obligations": [],
+    "receipts": [
+      {
+        "event_id": "SYNTHETIC-PRIOR-COLLECTION",
+        "case_id": "SYNTHETIC-PRIOR-CASE",
+        "base_date": "2026-10-10",
+        "base_expected_cash": "120",
+        "downside_date": "2026-10-10",
+        "downside_expected_cash": "120",
+        "source_reference": "SYNTHETIC prior receivable scenario"
+      }
+    ]
+  }
+}

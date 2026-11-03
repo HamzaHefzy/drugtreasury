@@ -83,3 +83,12 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(result['base']['additional_funding_to_preserve_reserve'],'0.00')
         self.assertEqual(result['downside']['additional_funding_to_preserve_reserve'],'3000.00')
         self.assertTrue(result['downside']['cash_conservation_check'])
+
+    def test_funded_portfolio_over_http(self):
+        request=json.loads((F/'funded_portfolio.json').read_text())
+        status,result=self.request('POST','/v1/portfolio-plan',{'request':request})
+        self.assertEqual(status,200)
+        self.assertEqual(result['purchase_cash'],'110.00')
+        self.assertEqual(result['funding']['cash_calendar']['downside']['unfunded_after_committed_credit'],'0.00')
+        request['quotes'][1]['payment_terms_source']=''
+        self.assertEqual(self.request('POST','/v1/portfolio-plan',{'request':request})[0],422)

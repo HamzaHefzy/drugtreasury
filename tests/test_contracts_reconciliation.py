@@ -76,3 +76,22 @@ class ContractPortfolioTests(unittest.TestCase):
             request['cases'][0]['units_per_package']='1'
             with self.assertRaises(ValueError):book.portfolio(request)
         finally:ledger.close()
+
+
+class ContractFundingTests(unittest.TestCase):
+    def test_cash_receipts_come_from_resolved_contract_not_spoofed_case_rates(self):
+        ledger=Ledger()
+        try:
+            ledger.import_csv(F/'mappings.csv','mappings','2026-10-01','2026-12-31','synthetic')
+            book=ContractBook(ledger)
+            for c in json.loads((F/'payer_contracts.json').read_text()):book.save(c)
+            request=json.loads((F/'portfolio_contracts.json').read_text())
+            request['funding']={'start_date':request['decision_date'],'end_date':'2026-11-30','opening_cash':'140','minimum_reserve':'0','obligations':[],'receipts':[]}
+            for c in request['cases']:
+                c.update(base_collection_date='2026-10-30',downside_collection_date='2026-11-15',collection_source_reference='SYNTHETIC payment timing',net_collectible_per_unit='999999',downside_net_collectible_per_unit='999999')
+            for q in request['quotes']:q.update(payment_due_date='2026-10-05',payment_terms_source='SYNTHETIC upfront terms')
+            result=book.portfolio(request)
+            self.assertEqual(result['purchase_cash'],'140.00')
+            self.assertEqual(result['funding']['cash_calendar']['base']['expected_collections_in_horizon'],'170.00')
+            self.assertEqual(len(result['contract_evidence_by_case']),2)
+        finally:ledger.close()

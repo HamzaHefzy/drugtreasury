@@ -126,3 +126,9 @@ A ten-model chronological tournament records 2024 selection and 2025–2026 eval
 ## Additional product hypotheses now executable
 
 Supplier-price ceilings and dated funding calculations are implemented. The ceiling uses a monotone search over cent-denominated offers and the actual rounded evaluator; it is tested against independent exhaustive price enumeration. The funding calendar distinguishes economic contribution from the timing of outstanding supplier obligations and remaining collections, including same-day debit-before-credit exposure and delayed receipts. Both are concrete workflows for prospective practice interviews and pilots. Neither feature is claimed to be exclusive or to establish verified savings.
+
+## Dated funding now participates in purchasing search
+
+The optional funded portfolio mode evaluates payment timing while searching, rather than finding the cheapest allocation and rejecting it afterward. Every complete selected plan must preserve the supplied reserve within committed funding capacity under both base and downside receipt scenarios, including debit-before-credit ordering on the same date. All usable quote due dates and planned downside receipt dates must fit the funding horizon. Expected cash is derived from the same case rates as the margin test; contract-derived planning retains its rate evidence.
+
+The implementation is checked against independent exhaustive enumeration of 100 small funding problems, plus fixed timing, reserve, credit, stock, contract and API cases. The synthetic $100-upfront versus $110-deferred example demonstrates feasibility selection, not market savings. See FUNDED_PLANNING.md for assumptions, caller responsibilities and the exact schema.

@@ -131,3 +131,13 @@ python3 -m drugtreasury cash-calendar fixtures/cash_calendar.json
 ```
 
 The new treasury model projects dated outstanding supplier obligations and base/downside collections. It shows first funding date, peak reserve shortfall, intraday exposure and amounts beyond the horizon. Its synthetic example needs no extra funding under base timing but $3,000 under delayed collections, despite a positive base closing cash balance. Forty randomized projections verify conservation and event-order invariance. The API exposes the same operation. Cash events are explicit practice inputs, not inferred from CMS prices or bank access.
+
+## Purchasing that also fits dated cash availability
+
+The exact planner now supports optional funding constraints **inside its allocation search**. It can select a more expensive quote with feasible payment terms when the cheapest supplier's bill comes due before cash is available. Base/downside receipt amounts come from the same per-case collection model; quote payment terms are explicit. The result includes a reconciled daily cash projection and respects the supplied reserve/committed-credit limits. See [FUNDED_PLANNING.md](FUNDED_PLANNING.md).
+
+```sh
+python3 -m drugtreasury plan-portfolio fixtures/funded_portfolio.json
+```
+
+This is available through both existing portfolio API routes, including contract-derived planning. It is a backend capability; no browser workflow or supplier ordering is added by this change.

@@ -60,3 +60,7 @@ Profile availability uses both `finalized_on` and `available_on` strictly before
 `POST /v1/cash-calendar` accepts `{"request": ...}` matching `fixtures/cash_calendar.json`. `cash-calendar fixtures/cash_calendar.json` runs the same model from the CLI. Supply beginning-of-start-date opening cash, a reserve, outstanding supplier obligations, and remaining base/downside expected receipts with their dated sources. Optional committed credit is reported as funding capacity, never invented as a cash deposit.
 
 The result includes daily balances, conservative within-day minima, peak reserve-preserving funding, first funding date, overdue obligations and amounts outside the horizon. Supplier obligations are assumed paid before same-day receipts. An already-overdue uncollected receipt estimate must be updated; it is not silently credited today. Keep paid invoices and previously received cash out of the event inputs because they are already reflected in opening cash. This projection does not draw credit, place orders, forecast bank settlement or include financing fees.
+
+## Funding-constrained portfolio search
+
+Both `/v1/portfolio-plan` and `/v1/portfolio-contract-plan` now accept `request.funding` plus the per-case collection dates and per-quote payment terms documented in [FUNDED_PLANNING.md](FUNDED_PLANNING.md). No new endpoint is needed. The solver enforces dated base/downside cash constraints while exploring allocations, retaining the existing contribution, shared-stock and purchase-budget checks. `fixtures/funded_portfolio.json` is a runnable example.

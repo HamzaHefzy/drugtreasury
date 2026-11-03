@@ -21,3 +21,4 @@ jobs:
       - run: python -m drugtreasury build-demo /tmp/demo-dist
       - run: python -m drugtreasury --db /tmp/demo.sqlite3 backtest-collections fixtures/collection_validation.json fixtures/collection_episodes.json --as-of 2026-11-02
       - run: python -m drugtreasury cash-calendar fixtures/cash_calendar.json
+      - run: python -m drugtreasury plan-portfolio fixtures/funded_portfolio.json
