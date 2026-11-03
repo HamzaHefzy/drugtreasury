@@ -1,0 +1,47 @@
+name: Pilot evidence gap
+description: Track an evidence requirement or validation task without uploading clinic evidence.
+title: "[Evidence] "
+body:
+  - type: markdown
+    attributes:
+      value: "This form tracks the evidence requirement, not the evidence itself. Never upload patient information, invoices, remittances, clinic exports, private financial figures, source documents or private-system links. Keep actual evidence in the approved clinic-controlled process."
+  - type: textarea
+    id: question
+    attributes:
+      label: Decision or claim requiring evidence
+      description: Describe the question without identifying a clinic or patient.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Evidence category
+      options:
+        - Synthetic workflow validation
+        - Public benchmark research
+        - Purchase comparability or eligibility
+        - Invoice or credit reconciliation
+        - Staff time and net pilot value
+        - Collections or cash verification
+        - Deployment readiness
+    validations:
+      required: true
+  - type: textarea
+    id: requirement
+    attributes:
+      label: Required checks and acceptance criteria
+      description: State dates, comparability, exclusions, duplicate handling or prospective thresholds as needed. Use fictional examples.
+    validations:
+      required: true
+  - type: textarea
+    id: limitation
+    attributes:
+      label: Current limitation and permitted conclusion
+      description: Explain what can be concluded now and which claim remains unproven.
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Next validation step
+      description: Describe the approved process and responsible role without private contact information or evidence links.

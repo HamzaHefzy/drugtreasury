@@ -1,0 +1,39 @@
+name: Bug report
+description: Report an incorrect result or broken workflow using fictional data.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use fictional data only. Do not include patient information, clinic exports, invoices, tokens or confidential terms. For security vulnerabilities, follow SECURITY.md rather than this form."
+  - type: input
+    id: revision
+    attributes:
+      label: Version or commit
+      description: Include the browser/backend environment and Python version where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and minimal fictional reproduction
+      description: Include exact input shapes and dates when they affect the result.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior and basis
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include sanitized errors or fictional screenshots only.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact and workaround
+      description: Explain whether incorrect arithmetic, evidence attribution or data loss is involved.
