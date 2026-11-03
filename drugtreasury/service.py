@@ -13,10 +13,12 @@ from .monitor import Monitor
 from .portfolio import plan_portfolio
 from .treasury import cash_calendar
 from .calibration import profile, evaluate_calibrated, backtest_calibrated
+from .opportunities import review_batch
 
 VERSION='0.2.0'
 MAX_BODY=1024*1024
 OPERATIONS={
+ '/v1/purchase-review':({'request'},set()),
  '/v1/cash-calendar':({'request'},set()),
  '/v1/collection-profile':({'episodes','payer_id','hcpcs','billing_unit','decision_date'},{'configuration'}),
  '/v1/evaluate-calibrated':({'case','episodes'},{'configuration'}),
@@ -50,6 +52,7 @@ def execute(db_path,path,payload):
     if path=='/v1/collection-profile':return profile(payload['episodes'],payload['payer_id'],payload['hcpcs'],payload['billing_unit'],payload['decision_date'],**configuration)
     if path=='/v1/cash-calendar':return cash_calendar(payload['request'])
     if path=='/v1/evaluate':return evaluate(payload['case'])
+    if path=='/v1/purchase-review':return review_batch(payload['request'])
     if path=='/v1/portfolio-plan':return plan_portfolio(payload['request'])
     ledger=Ledger(db_path)
     try:

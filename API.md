@@ -64,3 +64,9 @@ The result includes daily balances, conservative within-day minima, peak reserve
 ## Funding-constrained portfolio search
 
 Both `/v1/portfolio-plan` and `/v1/portfolio-contract-plan` now accept `request.funding` plus the per-case collection dates and per-quote payment terms documented in [FUNDED_PLANNING.md](FUNDED_PLANNING.md). No new endpoint is needed. The solver enforces dated base/downside cash constraints while exploring allocations, retaining the existing contribution, shared-stock and purchase-budget checks. `fixtures/funded_portfolio.json` is a runnable example.
+
+## Actionable purchase review
+
+`POST /v1/purchase-review` accepts `{"request":{"items":[{"case":...,"baseline_quote_id":"A"}]}}`, matching `fixtures/purchase_review.json`. The CLI equivalent is `purchase-review fixtures/purchase_review.json`.
+
+Each unique case requires an explicit baseline. Invalid/unavailable baselines are refreshed rather than counted; expired, unavailable, late or financially failing alternatives do not contribute a modeled purchase cash difference. Whole-package purchase cash is counted once per case, distinct from consumed COGS and financing. The output reports comparison, negotiation or retain-current actions, exact price ceilings and input hashes. It always reports $0 verified realized savings because this read-only operation has no matched execution evidence. These are independent case reviews, not a reservation of shared supply or cash; use the portfolio solver for a complete constrained basket.

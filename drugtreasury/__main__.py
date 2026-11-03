@@ -18,6 +18,8 @@ from .cms import import_zip
 from .algorithm import evaluate, backtest, evaluate_published_cms
 from .benchmarks import build_public_research
 from .intake import run_pilot
+from .opportunities import review_batch
+from .decline_guard import save_research
 
 def main():
     p = argparse.ArgumentParser()
@@ -84,7 +86,14 @@ def main():
     for parser in calibration_commands:
         for key,default in [('minimum-cases','20'),('window-days','365'),('downside-quantile','0.10'),('shift-threshold','0.10')]:parser.add_argument('--'+key,default=default)
     calendar=sub.add_parser('cash-calendar');calendar.add_argument('file',type=Path)
+    review=sub.add_parser('purchase-review');review.add_argument('file',type=Path)
+    stress=sub.add_parser('decline-research');stress.add_argument('history',type=Path);stress.add_argument('output',type=Path)
     a = p.parse_args()
+    if a.command=='purchase-review':
+        print(json.dumps(review_batch(json.loads(a.file.read_text())),indent=2));return
+    if a.command=='decline-research':
+        result=save_research(a.history,a.output)
+        print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2));return
     if a.command=='cash-calendar':
         print(json.dumps(cash_calendar(json.loads(a.file.read_text())),indent=2));return
     if a.command in ['calibrate-collections','evaluate-calibrated','backtest-collections']:

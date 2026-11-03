@@ -10,6 +10,7 @@ from pathlib import Path
 from .algorithm import evaluate, VERSION
 from .portfolio import plan_portfolio
 from .core import Ledger
+from .opportunities import review_batch
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'web'
@@ -39,25 +40,30 @@ def demo_context():
         cases.append({'id':identity,'name':name,'generic':generic,'hcpcs':code,'slot':slot,'suite':suite,'case':case,
             'reference':ref,'report':evaluate(case),'history':[r for r in history if r['hcpcs']==code]})
     plan=json.loads((ROOT/'fixtures/portfolio.json').read_text())
+    funded=json.loads((ROOT/'fixtures/funded_portfolio.json').read_text())
     temporary_ledger=Ledger()
     try:remittance=temporary_ledger.remittance((ROOT/'fixtures/remittance.835').read_text(),'DEMO')[0]
     finally:temporary_ledger.close()
     return {'title':'DrugTreasury · MarginGuard','scenario_date':'2026-10-05','data_type':'Demonstration — synthetic practice data, real CMS benchmarks',
         'cases':cases,'portfolio_request':plan,'portfolio_report':plan_portfolio(plan),
+        'purchase_review':review_batch({'items':[{'case':c['case'],'baseline_quote_id':'A'} for c in cases]}),
+        'funded_request':funded,'funded_report':plan_portfolio(funded),
+        'decline_guard':json.loads((ROOT/'data/public/decline_guard.json').read_text()),
         'research':json.loads((ROOT/'data/public/model_tournament.json').read_text()),
         'frequency':json.loads((ROOT/'data/public/price_change_frequency.json').read_text()),
         'reconciliation':json.loads((ROOT/'data/public/showcase/showcase.json').read_text())['invoice_to_cash'],
         'remittance_evidence':remittance,'remittance_sha256':hashlib.sha256((ROOT/'fixtures/remittance.835').read_bytes()).hexdigest(),
-        'source_evidence':reference['sources'],'engine_version':VERSION+' / portfolio-exact-1.0'}
+        'source_evidence':reference['sources'],'engine_version':VERSION+' / portfolio-exact-1.1'}
 
 
 def build_demo(directory):
     target=Path(directory);target.mkdir(parents=True,exist_ok=True)
     for name in ['index.html','app.css','app.js','engine-worker.js']:
         shutil.copyfile(WEB/name,target/name)
-    (target/'bootstrap.json').write_text(json.dumps(demo_context(),indent=2)+'\n')
+    context=demo_context();context['runtime_mode']='browser'
+    (target/'bootstrap.json').write_text(json.dumps(context,indent=2)+'\n')
     # These exact source files also execute in browser Python for the hosted demo.
-    sources={name:(ROOT/'drugtreasury'/name).read_text() for name in ['__init__.py','arithmetic.py','algorithm.py','portfolio.py','funding.py','treasury.py']}
+    sources={name:(ROOT/'drugtreasury'/name).read_text() for name in ['__init__.py','arithmetic.py','algorithm.py','portfolio.py','funding.py','treasury.py','opportunities.py']}
     (target/'engine.json').write_text(json.dumps(sources)+'\n')
     hashes={name:hashlib.sha256(text.encode()).hexdigest() for name,text in sources.items()}
     (target/'engine-manifest.json').write_text(json.dumps({'source_sha256':hashes,'runtime':'Python Decimal, shared with backend'},indent=2)+'\n')
@@ -66,7 +72,7 @@ def build_demo(directory):
 
 def create_demo_server(port=8765):
     """Loopback-only, stateless public-data demo. Cannot open a private ledger."""
-    context=demo_context()
+    context=demo_context();context['runtime_mode']='server'
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
         def setup(self):
@@ -95,6 +101,7 @@ def create_demo_server(port=8765):
                 data=json.loads(self.rfile.read(length))
                 if self.path=='/api/evaluate':result=evaluate(data)
                 elif self.path=='/api/portfolio':result=plan_portfolio(data)
+                elif self.path=='/api/review':result=review_batch(data)
                 else:return self.respond(404,b'{}')
                 self.respond(200,json.dumps(result).encode())
             except (ValueError,KeyError,TypeError,ArithmeticError):self.respond(422,b'{"error":"Check the amounts, dates and required inputs."}')

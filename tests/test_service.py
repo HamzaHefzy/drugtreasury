@@ -31,6 +31,12 @@ class ServiceTests(unittest.TestCase):
         case=json.loads((F/'market_case.json').read_text())
         status,result=self.request('POST','/v1/evaluate',{'case':case})
         self.assertEqual(status,200);self.assertEqual(result['recommended_quote_id'],'B')
+    def test_purchase_review_is_authenticated_and_does_not_count_unexecuted_savings(self):
+        request=json.loads((F/'purchase_review.json').read_text())
+        status,result=self.request('POST','/v1/purchase-review',{'request':request})
+        self.assertEqual(status,200);self.assertEqual(result['modeled_purchase_cash_difference'],'670.00')
+        self.assertEqual(result['verified_realized_savings'],'0.00')
+        self.assertEqual(self.request('POST','/v1/purchase-review',{'request':request},token=None)[0],401)
     def test_http_full_invoice_to_cash_flow(self):
         for kind in ('prices','mappings'):
             status,_=self.request('POST','/v1/reference/import-csv',{'kind':kind,'csv':(F/(kind+'.csv')).read_text(),'start':'2026-10-01','end':'2026-12-31','origin':'SYNTHETIC HTTP test'})

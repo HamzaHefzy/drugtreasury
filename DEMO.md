@@ -1,32 +1,29 @@
 # Presenting DrugTreasury
 
-Start from the repository with `python3 -m drugtreasury web-demo`, then open http://127.0.0.1:8765. No credentials or database setup is needed for the isolated demo. The hosted build has the same views and executes the same Python arithmetic in a browser worker.
+Run `python3 -m drugtreasury web-demo` and open http://127.0.0.1:8765. This is an isolated synthetic pilot, with official CMS benchmark references. It does not open the practice ledger or place orders. The hosted static version executes the exact backend Python source in a browser worker.
 
-## Three-minute walkthrough
+## A three-minute purchase review
 
-1. **Overview:** start with the five scheduled cases. The sample practice has $10,030 in planned purchases. Four current quotes have negative downside contribution. These are fictional purchasing assumptions, not observed practice losses.
-2. **Ruxience review:** open the first case. The real Q4 CMS limit is $5.792 per 10 mg; the official crosswalk maps NDC 00069023801 to ten billing units per package. Supplier A at a fictional $80/package yields −$257.65 base economic contribution. Supplier B at $45 yields $95.80 base and $4.48 downside, after the supplied financing assumptions.
-3. **Change a real input:** enter $40 for Supplier A and recalculate. Base economic contribution becomes $146.29; downside becomes $55.47. The Python engine now identifies A as eligible. Raise A to $80 and B to $60; neither quote qualifies and the result requires manual review.
-4. **Purchase planning:** the scarce $60 package must be reserved for the later case; the $80 package expires before that treatment. A $140 budget covers both cases. A $100 budget returns no complete plan. This tests allocation under shared constraints, not a hypothetical therapy switch.
-5. **Payment reconciliation:** show why a $301.23 benchmark spread differs from −$100 of payer-cash contribution on the synthetic $900 invoice. The $200 patient responsibility remains a receivable.
-6. **Evidence:** open the official archive links and source hashes. Explain that the forecasting experiment missed 21 of 22 large declines and is excluded from operational purchasing decisions.
+1. **Purchase review:** five physician-selected treatments, three qualifying same-NDC alternatives. The $670 total is a modeled purchase cash difference from fictional quotes. Two cases require new quotes. Verified realized savings remain $0.
+2. **Ruxience:** Supplier A costs $800 for ten packages. B costs $450. B has $95.80 expected and $4.48 downside contribution after the supplied financing assumptions. The cent-exact price ceiling is $45.44/package. This is a thin downside cushion, not proof of a profitable actual treatment.
+3. **Test a quote:** change Supplier A to $40/package. The current quote becomes eligible, and the batch difference falls from $670 to $320. Change A to $80 and B to $60: neither Ruxience quote meets the floors, and its difference is excluded. Downside collections cannot exceed base collections.
+4. **Save review:** saves a synthetic review note in this browser, keyed to the input hash. It is not an order or evidence of realized savings. A changed input invalidates the prior reviewed status. Quotes reset on refresh; saved review notes persist locally and can be exported.
+5. **Cash planning:** an isolated dated funding example. With $0 opening cash, the solver chooses the $110 quote due October 20; the $100 quote due October 5 cannot be funded. With $100 opening cash, the lower quote becomes fundable. With $0 opening and $0 prior collection, there is no funded plan.
+6. **Results & evidence:** see separate quote opportunity, verified savings, and review counts. The synthetic 835 separates payer-reported cash, patient receivable and contractual adjustment. Source archives and hashes are available on demand. Research is behind a disclosure, separate from operational purchasing.
 
-Download any decision or purchase plan to inspect its complete inputs and result. In-session edits remain in memory; refreshing restores the demonstration. The persistent ledger and authenticated API are separate, available through `serve` and the CLI.
+## Research honesty
 
-## What to ask a practice
+The old point-price model detected only one of 22 large benchmark declines. A new historical-tail warning detects 19, with 53 false alarms and three misses on the same 112 retrospective observations. Its tail scenario is exceeded 11 times. The new rule was designed after examining these data; it is exploratory, not a passed independent forecasting test. Neither model sets operational purchase assumptions. No warning means neither safety nor guaranteed collections.
 
-“Where would these figures come from in your workflow?” “Which cost or payment adjustment is missing?” “Who would own a flagged treatment?” “Can we compare the calculation with a small set of completed cases?”
+The operational value proposition is a decision a practice can act on today: compare an available quote, negotiate to an exact financial ceiling, and check dated cash. Its business value still needs actual supplier quotes, executed invoices and measured staff effort. See PURCHASE_REVIEW_BUSINESS.md.
 
-The pilot should measure contribution error, loss-flag precision/recall, review burden and completed collections against the practice's current method. Real supplier availability, rebates, payer terms and outcomes are necessary before making a savings claim.
-
-## Deployable static build
+## Build and reproduce
 
 ```sh
+python3 -m drugtreasury purchase-review fixtures/purchase_review.json
+python3 -m drugtreasury decline-research data/public/cms_history.csv /tmp/decline_guard.json
 python3 -m drugtreasury build-demo /path/to/site/dist
+python3 -m unittest discover -s tests -v
 ```
 
-The build writes public reference data, UI assets and the exact backend Python arithmetic/evaluation/planning source. A manifest records source SHA-256 hashes. Pyodide 0.29.5 loads from the official project’s documented jsDelivr distribution. No private ledger, token, email log or practice export is bundled. The runtime may take a few seconds to connect on first load; controls indicate readiness.
-
-## Dense treatment workbench
-
-The current layout uses a full-width treatment ledger, exact NDC/unit columns and side-by-side financial outcomes. Quote Analysis expands all ten supplier quotes. Cash Reconciliation shows the $1,500 charge separated into $800 payer-reported cash, $200 patient receivable and $500 adjustment, with zero service-line imbalance. The quote worksheet now shows the exact maximum package price: in the initial Ruxience scenario, $45.44 meets the downside floor after financing; $45.45 fails it. Both still require valid supply and source evidence.
+Build output includes public benchmark snapshots, fictional inputs, UI assets, and exact Python arithmetic, quote review, allocation and funding sources. engine-manifest.json records their hashes. Pyodide 0.29.5 loads from the project distribution on jsDelivr. No private ledger, credential or practice export is included. Initial results are a precomputed snapshot; scenario controls enable when Python is ready. This pilot is not a production integration, supplier availability feed, price refresh service, clinical recommendation, authorization system or bank reconciliation.

@@ -1,0 +1,219 @@
+{
+  "items": [
+    {
+      "case": {
+        "case_id": "DT-1042",
+        "decision_date": "2026-10-05",
+        "service_date": "2026-10-15",
+        "ndc": "00069023801",
+        "billable_units": "100",
+        "consumed_units": "100",
+        "units_per_package": "10",
+        "available_inventory_units": "0",
+        "inventory_cost_per_unit": "0",
+        "minimum_contribution": "0",
+        "capital_limit": "15000",
+        "net_collectible_per_unit": "5.50240",
+        "downside_net_collectible_per_unit": "4.63360",
+        "annual_cost_of_capital": ".08",
+        "base_capital_days": "45",
+        "downside_capital_days": "90",
+        "quotes": [
+          {
+            "quote_id": "A",
+            "supplier": "Illustrative supplier A",
+            "ndc": "00069023801",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "80"
+          },
+          {
+            "quote_id": "B",
+            "supplier": "Illustrative supplier B",
+            "ndc": "00069023801",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "45"
+          }
+        ]
+      },
+      "baseline_quote_id": "A"
+    },
+    {
+      "case": {
+        "case_id": "DT-1043",
+        "decision_date": "2026-10-05",
+        "service_date": "2026-10-15",
+        "ndc": "00003218713",
+        "billable_units": "75",
+        "consumed_units": "75",
+        "units_per_package": "25",
+        "available_inventory_units": "0",
+        "inventory_cost_per_unit": "0",
+        "minimum_contribution": "0",
+        "capital_limit": "15000",
+        "net_collectible_per_unit": "43.64015",
+        "downside_net_collectible_per_unit": "36.74960",
+        "annual_cost_of_capital": ".08",
+        "base_capital_days": "45",
+        "downside_capital_days": "90",
+        "quotes": [
+          {
+            "quote_id": "A",
+            "supplier": "Illustrative supplier A",
+            "ndc": "00003218713",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "1080"
+          },
+          {
+            "quote_id": "B",
+            "supplier": "Illustrative supplier B",
+            "ndc": "00003218713",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "970"
+          }
+        ]
+      },
+      "baseline_quote_id": "A"
+    },
+    {
+      "case": {
+        "case_id": "DT-1044",
+        "decision_date": "2026-10-05",
+        "service_date": "2026-10-16",
+        "ndc": "57894003001",
+        "billable_units": "40",
+        "consumed_units": "40",
+        "units_per_package": "10",
+        "available_inventory_units": "0",
+        "inventory_cost_per_unit": "0",
+        "minimum_contribution": "0",
+        "capital_limit": "15000",
+        "net_collectible_per_unit": "28.36320",
+        "downside_net_collectible_per_unit": "23.88480",
+        "annual_cost_of_capital": ".08",
+        "base_capital_days": "45",
+        "downside_capital_days": "90",
+        "quotes": [
+          {
+            "quote_id": "A",
+            "supplier": "Illustrative supplier A",
+            "ndc": "57894003001",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "225"
+          },
+          {
+            "quote_id": "B",
+            "supplier": "Illustrative supplier B",
+            "ndc": "57894003001",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "215"
+          }
+        ]
+      },
+      "baseline_quote_id": "A"
+    },
+    {
+      "case": {
+        "case_id": "DT-1045",
+        "decision_date": "2026-10-05",
+        "service_date": "2026-10-16",
+        "ndc": "50242013501",
+        "billable_units": "320",
+        "consumed_units": "320",
+        "units_per_package": "80",
+        "available_inventory_units": "0",
+        "inventory_cost_per_unit": "0",
+        "minimum_contribution": "0",
+        "capital_limit": "15000",
+        "net_collectible_per_unit": "5.05875",
+        "downside_net_collectible_per_unit": "4.26000",
+        "annual_cost_of_capital": ".08",
+        "base_capital_days": "45",
+        "downside_capital_days": "90",
+        "quotes": [
+          {
+            "quote_id": "A",
+            "supplier": "Illustrative supplier A",
+            "ndc": "50242013501",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "395"
+          },
+          {
+            "quote_id": "B",
+            "supplier": "Illustrative supplier B",
+            "ndc": "50242013501",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "325"
+          }
+        ]
+      },
+      "baseline_quote_id": "A"
+    },
+    {
+      "case": {
+        "case_id": "DT-1046",
+        "decision_date": "2026-10-05",
+        "service_date": "2026-10-19",
+        "ndc": "49401010101",
+        "billable_units": "72",
+        "consumed_units": "72",
+        "units_per_package": "12",
+        "available_inventory_units": "0",
+        "inventory_cost_per_unit": "0",
+        "minimum_contribution": "0",
+        "capital_limit": "15000",
+        "net_collectible_per_unit": "55.41635",
+        "downside_net_collectible_per_unit": "46.66640",
+        "annual_cost_of_capital": ".08",
+        "base_capital_days": "45",
+        "downside_capital_days": "90",
+        "quotes": [
+          {
+            "quote_id": "A",
+            "supplier": "Illustrative supplier A",
+            "ndc": "49401010101",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "585"
+          },
+          {
+            "quote_id": "B",
+            "supplier": "Illustrative supplier B",
+            "ndc": "49401010101",
+            "quoted_date": "2026-10-04",
+            "valid_through": "2026-10-10",
+            "available_date": "2026-10-08",
+            "available_packages": "50",
+            "landed_cost_per_package": "550"
+          }
+        ]
+      },
+      "baseline_quote_id": "A"
+    }
+  ]
+}

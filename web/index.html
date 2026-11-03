@@ -1,20 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="DrugTreasury: a detailed rheumatology purchasing and reimbursement workbench.">
-<title>DrugTreasury | Rheumatology economics</title>
-<link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%231d2733'/%3E%3Cpath d='M10 10h8a10 10 0 0 1 0 20h-8zm5 5v10h3a5 5 0 0 0 0-10z' fill='white'/%3E%3C/svg%3E">
-</head>
-<body>
-<a class="skip" href="#main">Skip to treatment workbench</a>
-<header class="app-header"><div class="product"><a href="#overview" class="brand"><span class="brand-symbol">D<span>₮</span></span>DrugTreasury</a><span class="product-divider"></span><div class="practice-label">Rheumatology <span>Purchase & payment intelligence</span></div></div><div class="header-meta"><span id="engine-status">Connecting Python engine</span><span class="version">MG 0.2</span></div></header>
-<nav class="main-nav" aria-label="Main navigation"><a href="#overview" data-view="overview" class="active">Treatment ledger <span id="risk-count" class="nav-count">4</span></a><a href="#treatments" data-view="treatments">Quote analysis</a><a href="#purchasing" data-view="purchasing">Purchase plan</a><a href="#reconciliation" data-view="reconciliation">Cash reconciliation</a><a href="#evidence" data-view="evidence">Reference & research</a><div class="nav-period">Scenario: Oct 5, 2026 <span>·</span> CMS Q4 2026</div></nav>
-<div class="context-strip"><strong>DEMONSTRATION</strong><span>Official CMS benchmarks and NDC mappings. Fictional supplier quotes, collections and schedules.</span><a href="#evidence">Source details ↗</a></div>
-<div class="location-strip"><span id="current-section">Treatment ledger</span><span>Data effective Oct 1 – Dec 31, 2026</span></div>
-<main id="main" tabindex="-1"><div class="initial-loading">Loading reference data and treatment ledger…</div></main>
-<footer><span>DrugTreasury / MarginGuard</span><span>Review purchasing economics for physician-selected treatments. No automatic orders.</span><span>Exact decimal arithmetic · Source-linked decisions</span></footer>
-<div id="toast" role="status" aria-live="polite"></div>
-<dialog id="detail"><div id="detail-content"></div></dialog>
-</body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Review the next drug purchase. Compare same-NDC quotes, check downside economics and see when cash is needed."><title>DrugTreasury · Purchase review</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231d2733'/%3E%3Cpath d='M11 10h7a10 10 0 0 1 0 20h-7zm5 5v10h2a5 5 0 0 0 0-10z' fill='white'/%3E%3C/svg%3E"></head>
+<body><a class="skip" href="#main">Skip to purchase review</a>
+<header><a class="brand" href="#overview"><span class="logo">D</span>DrugTreasury<span class="brand-sub">RHEUMATOLOGY</span></a><div class="header-right"><span class="status-dot"></span><span id="engine-status">Preparing calculations</span><span class="avatar" title="Example practice">EP</span></div></header>
+<div class="shell"><aside class="sidebar"><div class="workspace"><span class="workspace-icon">✚</span><div>Example practice<small>Independent rheumatology</small></div></div><nav aria-label="Main navigation"><a href="#overview" data-view="overview"><span class="nav-icon">◫</span>Purchase review<span class="count">5</span></a><a href="#purchasing" data-view="purchasing"><span class="nav-icon">↗</span>Cash planning</a><a href="#reconciliation" data-view="reconciliation"><span class="nav-icon">◷</span>Results & evidence</a></nav><div class="sidebar-bottom"><div class="mini-label">THE WORKFLOW</div><ol><li>Compare a valid quote</li><li>Check margin & cash</li><li>Verify the actual invoice</li></ol><a href="#reconciliation">How the numbers work ↗</a><div class="scenario-label">EXAMPLE SCENARIO<br><strong>October 5, 2026</strong><br>CMS reference: Q4 2026</div></div></aside>
+<div class="workspace-main"><div class="demo-banner"><span class="demo-tag">INTERACTIVE PILOT</span><span>Fictional practice, quotes and collections. Official CMS benchmarks.</span><a href="#reconciliation">View evidence</a></div><main id="main" tabindex="-1"><div class="loading">Loading purchase review…</div></main><footer><span>DrugTreasury · Physician-selected treatments</span><span>No automatic orders · No patient data</span></footer></div></div>
+<dialog id="detail"><div id="detail-content"></div></dialog><div id="toast" role="status" aria-live="polite"></div></body></html>

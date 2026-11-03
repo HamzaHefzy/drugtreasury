@@ -44,6 +44,22 @@ class DemoTest(unittest.TestCase):
         self.assertEqual(result,plan_portfolio(request))
         self.assertEqual(result['purchase_cash'],'140.00')
         self.assertEqual(result['plan'][0]['allocations'][0]['resource_id'],'quote:early-only')
+    def test_purchase_review_recalculates_money_without_promoting_it_to_realized(self):
+        context=demo_context();request={'items':[{'case':c['case'],'baseline_quote_id':'A'} for c in context['cases']]}
+        result=self.post('/api/review',request)
+        self.assertEqual(result['modeled_purchase_cash_difference'],'670.00')
+        request['items'][0]['case']['quotes'][0]['landed_cost_per_package']='40'
+        result=self.post('/api/review',request)
+        self.assertEqual(result['modeled_purchase_cash_difference'],'320.00')
+        self.assertEqual(result['verified_realized_savings'],'0.00')
+    def test_funded_plan_changes_when_opening_cash_changes(self):
+        request=demo_context()['funded_request']
+        self.assertEqual(self.post('/api/portfolio',request)['purchase_cash'],'110.00')
+        request['funding']['opening_cash']='100'
+        self.assertEqual(self.post('/api/portfolio',request)['purchase_cash'],'100.00')
+        request['funding']['opening_cash']='0'
+        request['funding']['receipts'][0]['base_expected_cash']='0';request['funding']['receipts'][0]['downside_expected_cash']='0'
+        self.assertEqual(self.post('/api/portfolio',request)['status'],'manual_review')
     def test_context_has_traceable_real_sources_and_explicit_synthetic_assumptions(self):
         context=json.load(urlopen(self.base+'/bootstrap.json'))
         self.assertIn('synthetic',context['data_type'])

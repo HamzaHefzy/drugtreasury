@@ -141,3 +141,9 @@ python3 -m drugtreasury plan-portfolio fixtures/funded_portfolio.json
 ```
 
 This is available through both existing portfolio API routes, including contract-derived planning. It is a backend capability; no browser workflow or supplier ordering is added by this change.
+
+## Purchase-review pilot
+
+The pilot now starts with five simple case cards and one purchase decision at a time. Run `python3 -m drugtreasury web-demo`, or reproduce the engine with `python3 -m drugtreasury purchase-review fixtures/purchase_review.json`. The synthetic example identifies $670 of modeled purchase cash difference across three eligible alternatives and two cases requiring new quotes; verified realized savings remain $0. Its cash-planning screen runs the dated funding solver and responds to opening cash changes.
+
+See [DEMO.md](DEMO.md) for the walkthrough, [PURCHASE_REVIEW_BUSINESS.md](PURCHASE_REVIEW_BUSINESS.md) for the evidence-based buyer/value experiment, and [FORECAST_RESEARCH.md](FORECAST_RESEARCH.md) for the new downside-warning results and limitations. Research does not set operational purchase assumptions.
