@@ -14,11 +14,12 @@ from .portfolio import plan_portfolio
 from .treasury import cash_calendar
 from .calibration import profile, evaluate_calibrated, backtest_calibrated
 from .opportunities import review_batch
-from .pilot import stock_position, reconcile_purchase, reconcile_payment, import_quotes
+from .pilot import stock_position, reconcile_purchase, reconcile_payment, import_quotes, plan_purchase_batch
 
 VERSION='0.3.0'
 MAX_BODY=1024*1024
 OPERATIONS={
+ '/v1/purchase-batch':({'request'},set()),
  '/v1/quote-import':({'request'},set()),
  '/v1/stock-position':({'request'},set()),
  '/v1/purchase-outcome':({'request'},set()),
@@ -58,6 +59,7 @@ def execute(db_path,path,payload):
     if path=='/v1/cash-calendar':return cash_calendar(payload['request'])
     if path=='/v1/evaluate':return evaluate(payload['case'])
     if path=='/v1/purchase-review':return review_batch(payload['request'])
+    if path=='/v1/purchase-batch':return plan_purchase_batch(payload['request'])
     if path=='/v1/quote-import':return import_quotes(payload['request'])
     if path=='/v1/stock-position':return stock_position(payload['request'])
     if path=='/v1/purchase-outcome':return reconcile_purchase(payload['request'])

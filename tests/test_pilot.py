@@ -47,3 +47,15 @@ class PilotOperationsTests(unittest.TestCase):
         from decimal import Decimal
         from drugtreasury.pilot import amount
         self.assertEqual(amount(Decimal('1.005')),'1.01');self.assertEqual(amount(Decimal('-1.005')),'-1.01')
+    def test_actual_portal_batch_requires_all_margin_exceptions_resolved_and_enforces_funding(self):
+        from drugtreasury.pilot import plan_purchase_batch
+        cases=[r['case'] for r in demo_context()['cases']]
+        request={'cases':cases,'capital_limit':'15000','opening_cash':'10000','minimum_reserve':'1000','supplier_due_date':'2026-11-04','terms_source_reference':'SYNTHETIC net30','collection_source_reference':'SYNTHETIC 45/90 days'}
+        self.assertEqual(plan_purchase_batch(request)['result']['status'],'manual_review')
+        cases[1]['quotes'][1]['landed_cost_per_package']='900';cases[4]['quotes'][1]['landed_cost_per_package']='545'
+        result=plan_purchase_batch(request)['result'];self.assertEqual(result['status'],'optimal');self.assertEqual(result['scheduled_cases'],5)
+        self.assertEqual(result['purchase_cash'],'8580.00')
+        self.assertEqual(result['funding']['cash_calendar']['downside']['unfunded_after_committed_credit'],'0.00')
+        request['opening_cash']='8000';self.assertEqual(plan_purchase_batch(request)['result']['status'],'manual_review')
+        cases[0]['available_inventory_units']='5'
+        with self.assertRaises(ValueError):plan_purchase_batch(request)

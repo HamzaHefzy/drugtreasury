@@ -83,3 +83,5 @@ All require the existing token and an outer `{"request":...}` payload:
 | `/v1/payment-worksheet` | `charge,payer_reported_cash,patient_reported_cash,remaining_receivable,contractual_adjustment,drug_cost` | Preserves signed imbalance and drug cash contribution; does not post ledger entries |
 
 See tests/test_pilot.py for complete synthetic requests. Clinical records remain in clinic control; these routes do not make this application a production EHR, full EDI processor or bank integration.
+
+`POST /v1/purchase-batch` accepts `cases` (current single-case request objects), `capital_limit,opening_cash,minimum_reserve,supplier_due_date,terms_source_reference,collection_source_reference`. It returns the exact funded portfolio result and its complete constructed request. The adapter rejects duplicate NDCs, mixed decision dates, partial-package stock and imprecise invoice package costs rather than invent shared supply or precision. It is a portal planning adapter, not an order API.

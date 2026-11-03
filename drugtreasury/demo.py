@@ -11,7 +11,7 @@ from .algorithm import evaluate, VERSION
 from .portfolio import plan_portfolio
 from .core import Ledger
 from .opportunities import review_batch
-from .pilot import stock_position, reconcile_purchase, reconcile_payment, import_quotes
+from .pilot import stock_position, reconcile_purchase, reconcile_payment, import_quotes, plan_purchase_batch
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'web'
@@ -113,6 +113,7 @@ def create_demo_server(port=8765):
                 elif self.path=='/api/outcome':result=reconcile_purchase(data)
                 elif self.path=='/api/payment':result=reconcile_payment(data)
                 elif self.path=='/api/import-quotes':result=import_quotes(data)
+                elif self.path=='/api/batch-plan':result=plan_purchase_batch(data)
                 else:return self.respond(404,b'{}')
                 self.respond(200,json.dumps(result).encode())
             except (ValueError,KeyError,TypeError,ArithmeticError):self.respond(422,b'{"error":"Check the amounts, dates and required inputs."}')
