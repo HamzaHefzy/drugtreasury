@@ -1,0 +1,92 @@
+[
+  {
+    "hcpcs": "Q5119",
+    "from_quarter": "2026-07-01",
+    "to_quarter": "2026-10-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "16.160",
+    "new_payment_limit": "5.792",
+    "change_percent": "-64.16"
+  },
+  {
+    "hcpcs": "Q5119",
+    "from_quarter": "2025-10-01",
+    "to_quarter": "2026-01-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "27.845",
+    "new_payment_limit": "13.270",
+    "change_percent": "-52.34"
+  },
+  {
+    "hcpcs": "Q5103",
+    "from_quarter": "2024-01-01",
+    "to_quarter": "2024-04-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "14.294",
+    "new_payment_limit": "11.092",
+    "change_percent": "-22.40"
+  },
+  {
+    "hcpcs": "Q5119",
+    "from_quarter": "2022-10-01",
+    "to_quarter": "2023-01-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "39.741",
+    "new_payment_limit": "31.087",
+    "change_percent": "-21.78"
+  },
+  {
+    "hcpcs": "Q5123",
+    "from_quarter": "2025-10-01",
+    "to_quarter": "2026-01-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "26.509",
+    "new_payment_limit": "20.896",
+    "change_percent": "-21.17"
+  },
+  {
+    "hcpcs": "Q5103",
+    "from_quarter": "2022-10-01",
+    "to_quarter": "2023-01-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "30.945",
+    "new_payment_limit": "24.417",
+    "change_percent": "-21.10"
+  },
+  {
+    "hcpcs": "Q5103",
+    "from_quarter": "2023-07-01",
+    "to_quarter": "2023-10-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "17.581",
+    "new_payment_limit": "13.931",
+    "change_percent": "-20.76"
+  },
+  {
+    "hcpcs": "Q5104",
+    "from_quarter": "2023-01-01",
+    "to_quarter": "2023-04-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "45.471",
+    "new_payment_limit": "36.430",
+    "change_percent": "-19.88"
+  },
+  {
+    "hcpcs": "Q5103",
+    "from_quarter": "2023-01-01",
+    "to_quarter": "2023-04-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "24.417",
+    "new_payment_limit": "19.983",
+    "change_percent": "-18.16"
+  },
+  {
+    "hcpcs": "Q5115",
+    "from_quarter": "2023-04-01",
+    "to_quarter": "2023-07-01",
+    "dosage": "10 MG",
+    "old_payment_limit": "47.801",
+    "new_payment_limit": "39.791",
+    "change_percent": "-16.76"
+  }
+]

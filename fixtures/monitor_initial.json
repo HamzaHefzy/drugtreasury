@@ -1,0 +1,39 @@
+[
+  {
+    "case_id": "SYNTHETIC-MARKET-1",
+    "decision_date": "2026-10-05",
+    "service_date": "2026-10-15",
+    "ndc": "00000111122",
+    "billable_units": "10",
+    "consumed_units": "10",
+    "units_per_package": "10",
+    "available_inventory_units": "0",
+    "inventory_cost_per_unit": "0",
+    "net_collectible_per_unit": "100",
+    "downside_net_collectible_per_unit": "85",
+    "minimum_contribution": "0",
+    "capital_limit": "1500",
+    "quotes": [
+      {
+        "quote_id": "A",
+        "supplier": "SYNTHETIC-A",
+        "ndc": "00000111122",
+        "quoted_date": "2026-10-04",
+        "valid_through": "2026-10-10",
+        "available_date": "2026-10-08",
+        "available_packages": "10",
+        "landed_cost_per_package": "900"
+      },
+      {
+        "quote_id": "B",
+        "supplier": "SYNTHETIC-B",
+        "ndc": "00000111122",
+        "quoted_date": "2026-10-04",
+        "valid_through": "2026-10-10",
+        "available_date": "2026-10-08",
+        "available_packages": "10",
+        "landed_cost_per_package": "800"
+      }
+    ]
+  }
+]

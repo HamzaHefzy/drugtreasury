@@ -1,0 +1,281 @@
+quarter,hcpcs,dosage,description,payment_limit,source_url,archive_sha256
+2022-01-01,J0129,10 MG,Abatacept injection,44.522,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,J0129,10 MG,Abatacept injection,43.900,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,J0129,10 MG,Abatacept injection,44.220,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,J0129,10 MG,Abatacept injection,43.246,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,J0129,10 MG,Abatacept injection,43.498,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,J0129,10 MG,Abatacept injection,42.761,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,J0129,10 MG,Abatacept injection,43.271,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,J0129,10 MG,Abatacept injection,42.700,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,J0129,10 MG,Abatacept injection,43.163,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,J0129,10 MG,Abatacept injection,42.840,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,J0129,10 MG,Abatacept injection,43.727,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,J0129,10 MG,Abatacept injection,43.437,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,J0129,10 MG,Abatacept injection,43.797,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,J0129,10 MG,Abatacept injection,43.377,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,J0129,10 MG,Abatacept injection,44.494,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,J0129,10 MG,Abatacept injection,44.109,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,J0129,10 MG,Abatacept injection,44.769,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,J0129,10 MG,Abatacept injection,44.718,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,J0129,10 MG,Abatacept injection,45.859,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,J0129,10 MG,Abatacept injection,45.937,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,J0490,10 MG,Belimumab injection,48.233,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,J0490,10 MG,Belimumab injection,48.250,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,J0490,10 MG,Belimumab injection,49.439,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,J0490,10 MG,Belimumab injection,49.470,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,J0490,10 MG,Belimumab injection,50.199,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,J0490,10 MG,Belimumab injection,50.207,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,J0490,10 MG,Belimumab injection,50.927,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,J0490,10 MG,Belimumab injection,51.970,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,J0490,10 MG,Belimumab injection,51.998,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,J0490,10 MG,Belimumab injection,54.102,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,J0490,10 MG,Belimumab injection,54.129,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,J0490,10 MG,Belimumab injection,54.149,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,J0490,10 MG,Belimumab injection,54.908,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,J0490,10 MG,Belimumab injection,54.968,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,J0490,10 MG,Belimumab injection,56.006,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,J0490,10 MG,Belimumab injection,56.068,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,J0490,10 MG,Belimumab injection,57.156,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,J0490,10 MG,Belimumab injection,57.189,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,J0490,10 MG,Belimumab injection,58.296,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,J0490,10 MG,Belimumab injection,58.333,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,J0717,1 MG,Certolizumab pegol inj 1mg,6.275,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,J0717,1 MG,Certolizumab pegol inj 1mg,5.638,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,J0717,1 MG,Certolizumab pegol inj 1mg,5.581,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,J0717,1 MG,Certolizumab pegol inj 1mg,5.410,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,J0717,1 MG,Certolizumab pegol inj 1mg,5.061,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,J0717,1 MG,Certolizumab pegol inj 1mg,4.971,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,J0717,1 MG,Certolizumab pegol inj 1mg,5.073,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,J0717,1 MG,Certolizumab pegol inj 1mg,4.900,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,J0717,1 MG,Certolizumab pegol inj 1mg,4.816,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,J0717,1 MG,Certolizumab pegol inj 1mg,4.624,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,J0717,1 MG,Certolizumab pegol inj 1mg,4.456,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,J0717,1 MG,Certolizumab pegol inj 1mg,4.652,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,J0717,1 MG,Certolizumab pegol inj 1mg,3.898,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,J0717,1 MG,Certolizumab pegol inj 1mg,3.984,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,J0717,1 MG,Certolizumab pegol inj 1mg,4.486,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,J0717,1 MG,Certolizumab pegol inj 1mg,3.913,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,J0717,1 MG,Certolizumab pegol inj 1mg,3.867,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,J0717,1 MG,Certolizumab pegol inj 1mg,3.790,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,J0717,1 MG,Certolizumab pegol inj 1mg,3.444,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,J0717,1 MG,Certolizumab pegol inj 1mg,3.140,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,J1602,1 MG,Golimumab for iv use 1mg,16.068,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,J1602,1 MG,Golimumab for iv use 1mg,15.014,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,J1602,1 MG,Golimumab for iv use 1mg,14.689,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,J1602,1 MG,Golimumab for iv use 1mg,14.080,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,J1602,1 MG,Golimumab for iv use 1mg,13.847,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,J1602,1 MG,Golimumab for iv use 1mg,13.849,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,J1602,1 MG,Golimumab for iv use 1mg,13.287,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,J1602,1 MG,Golimumab for iv use 1mg,12.931,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,J1602,1 MG,Golimumab for iv use 1mg,12.341,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,J1602,1 MG,Golimumab for iv use 1mg,11.801,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,J1602,1 MG,Golimumab for iv use 1mg,11.370,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,J1602,1 MG,Golimumab for iv use 1mg,11.100,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,J1602,1 MG,Golimumab for iv use 1mg,10.536,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,J1602,1 MG,Golimumab for iv use 1mg,10.769,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,J1602,1 MG,Golimumab for iv use 1mg,11.029,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,J1602,1 MG,Golimumab for iv use 1mg,11.039,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,J1602,1 MG,Golimumab for iv use 1mg,11.631,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,J1602,1 MG,Golimumab for iv use 1mg,11.287,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,J1602,1 MG,Golimumab for iv use 1mg,11.035,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,J1602,1 MG,Golimumab for iv use 1mg,10.978,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,J1745,10 MG,Infliximab not biosimil 10mg,37.682,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,J1745,10 MG,Infliximab not biosimil 10mg,36.513,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,J1745,10 MG,Infliximab not biosimil 10mg,35.713,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,J1745,10 MG,Infliximab not biosimil 10mg,35.022,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,J1745,10 MG,Infliximab not biosimil 10mg,34.862,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,J1745,10 MG,Infliximab not biosimil 10mg,34.043,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,J1745,10 MG,Infliximab not biosimil 10mg,32.907,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,J1745,10 MG,Infliximab not biosimil 10mg,32.637,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,J1745,10 MG,Infliximab not biosimil 10mg,32.161,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,J1745,10 MG,Infliximab not biosimil 10mg,31.671,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,J1745,10 MG,Infliximab not biosimil 10mg,31.707,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,J1745,10 MG,Infliximab not biosimil 10mg,32.223,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,J1745,10 MG,Infliximab not biosimil 10mg,30.525,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,J1745,10 MG,Infliximab not biosimil 10mg,30.523,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,J1745,10 MG,Infliximab not biosimil 10mg,31.179,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,J1745,10 MG,Infliximab not biosimil 10mg,31.090,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,J1745,10 MG,Infliximab not biosimil 10mg,32.423,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,J1745,10 MG,Infliximab not biosimil 10mg,31.041,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,J1745,10 MG,Infliximab not biosimil 10mg,31.479,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,J1745,10 MG,Infliximab not biosimil 10mg,29.856,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,J3262,1 MG,Tocilizumab injection,5.732,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,J3262,1 MG,Tocilizumab injection,5.819,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,J3262,1 MG,Tocilizumab injection,5.798,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,J3262,1 MG,Tocilizumab injection,6.164,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,J3262,1 MG,Tocilizumab injection,5.989,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,J3262,1 MG,Tocilizumab injection,5.860,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,J3262,1 MG,Tocilizumab injection,5.910,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,J3262,1 MG,Tocilizumab injection,6.188,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,J3262,1 MG,Tocilizumab injection,6.120,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,J3262,1 MG,Tocilizumab injection,6.042,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,J3262,1 MG,Tocilizumab injection,5.950,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,J3262,1 MG,Tocilizumab injection,5.962,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,J3262,1 MG,Tocilizumab injection,5.966,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,J3262,1 MG,Tocilizumab injection,5.881,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,J3262,1 MG,Tocilizumab injection,5.786,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,J3262,1 MG,Tocilizumab injection,5.708,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,J3262,1 MG,Tocilizumab injection,5.609,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,J3262,1 MG,Tocilizumab injection,5.530,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,J3262,1 MG,Tocilizumab injection,5.408,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,J3262,1 MG,Tocilizumab injection,5.325,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",11.615,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",11.647,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.292,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.360,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.249,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.246,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.594,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.619,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.619,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.494,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.878,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.967,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.759,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.808,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",13.290,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.993,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",12.490,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",11.624,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",11.356,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,J3358,1 MG,"Ustekinumab, iv inject, 1 mg",10.249,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,J9312,10 MG,"Inj., rituximab, 10 mg",85.633,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,J9312,10 MG,"Inj., rituximab, 10 mg",85.435,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,J9312,10 MG,"Inj., rituximab, 10 mg",84.166,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,J9312,10 MG,"Inj., rituximab, 10 mg",82.251,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,J9312,10 MG,"Inj., rituximab, 10 mg",81.748,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,J9312,10 MG,"Inj., rituximab, 10 mg",81.187,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,J9312,10 MG,"Inj., rituximab, 10 mg",81.037,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,J9312,10 MG,"Inj., rituximab, 10 mg",80.192,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,J9312,10 MG,"Inj., rituximab, 10 mg",79.198,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,J9312,10 MG,"Inj., rituximab, 10 mg",78.872,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,J9312,10 MG,"Inj., rituximab, 10 mg",77.675,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,J9312,10 MG,"Inj., rituximab, 10 mg",77.314,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,J9312,10 MG,"Inj., rituximab, 10 mg",76.730,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,J9312,10 MG,"Inj., rituximab, 10 mg",76.433,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,J9312,10 MG,"Inj., rituximab, 10 mg",75.931,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,J9312,10 MG,"Inj., rituximab, 10 mg",75.220,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,J9312,10 MG,"Inj., rituximab, 10 mg",74.765,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,J9312,10 MG,"Inj., rituximab, 10 mg",74.158,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,J9312,10 MG,"Inj., rituximab, 10 mg",73.278,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,J9312,10 MG,"Inj., rituximab, 10 mg",72.094,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,Q5103,10 MG,"Injection, inflectra",40.574,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,Q5103,10 MG,"Injection, inflectra",38.682,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,Q5103,10 MG,"Injection, inflectra",33.257,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,Q5103,10 MG,"Injection, inflectra",30.945,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,Q5103,10 MG,"Injection, inflectra",24.417,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,Q5103,10 MG,"Injection, inflectra",19.983,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,Q5103,10 MG,"Injection, inflectra",17.581,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,Q5103,10 MG,"Injection, inflectra",13.931,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,Q5103,10 MG,"Injection, inflectra",14.294,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,Q5103,10 MG,"Injection, inflectra",11.092,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,Q5103,10 MG,"Injection, inflectra",10.663,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,Q5103,10 MG,"Injection, inflectra",13.618,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,Q5103,10 MG,"Injection, inflectra",11.550,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,Q5103,10 MG,"Injection, inflectra",15.912,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,Q5103,10 MG,"Injection, inflectra",19.679,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,Q5103,10 MG,"Injection, inflectra",19.990,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,Q5103,10 MG,"Injection, inflectra",24.220,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,Q5103,10 MG,"Injection, inflectra",26.035,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,Q5103,10 MG,"Injection, inflectra",27.710,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,Q5103,10 MG,"Injection, inflectra",28.456,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,Q5104,10 MG,"Injection, renflexis",39.584,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,Q5104,10 MG,"Injection, renflexis",61.095,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,Q5104,10 MG,"Injection, renflexis",51.253,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,Q5104,10 MG,"Injection, renflexis",48.649,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,Q5104,10 MG,"Injection, renflexis",45.471,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,Q5104,10 MG,"Injection, renflexis",36.430,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,Q5104,10 MG,"Injection, renflexis",35.547,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,Q5104,10 MG,"Injection, renflexis",32.562,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,Q5104,10 MG,"Injection, renflexis",31.499,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,Q5104,10 MG,"Injection, renflexis",30.579,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,Q5104,10 MG,"Injection, renflexis",29.911,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,Q5104,10 MG,"Injection, renflexis",27.182,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,Q5104,10 MG,"Injection, renflexis",26.263,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,Q5104,10 MG,"Injection, renflexis",27.845,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,Q5104,10 MG,"Injection, renflexis",25.053,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,Q5104,10 MG,"Injection, renflexis",26.999,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,Q5104,10 MG,"Injection, renflexis",27.754,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,Q5104,10 MG,"Injection, renflexis",26.803,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,Q5104,10 MG,"Injection, renflexis",26.615,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,Q5104,10 MG,"Injection, renflexis",25.649,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,Q5115,10 MG,Inj truxima 10 mg,57.347,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,Q5115,10 MG,Inj truxima 10 mg,53.691,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,Q5115,10 MG,Inj truxima 10 mg,48.340,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,Q5115,10 MG,Inj truxima 10 mg,53.020,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,Q5115,10 MG,Inj truxima 10 mg,48.829,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,Q5115,10 MG,Inj truxima 10 mg,47.801,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,Q5115,10 MG,Inj truxima 10 mg,39.791,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,Q5115,10 MG,Inj truxima 10 mg,37.626,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,Q5115,10 MG,Inj truxima 10 mg,35.892,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,Q5115,10 MG,Inj truxima 10 mg,30.980,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,Q5115,10 MG,Inj truxima 10 mg,33.703,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,Q5115,10 MG,Inj truxima 10 mg,33.594,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,Q5115,10 MG,Inj truxima 10 mg,31.833,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,Q5115,10 MG,Inj truxima 10 mg,34.759,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,Q5115,10 MG,Inj truxima 10 mg,31.180,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,Q5115,10 MG,Inj truxima 10 mg,29.379,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,Q5115,10 MG,Inj truxima 10 mg,30.145,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,Q5115,10 MG,Inj truxima 10 mg,31.278,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,Q5115,10 MG,Inj truxima 10 mg,34.563,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,Q5115,10 MG,Inj truxima 10 mg,35.988,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,Q5119,10 MG,"Inj ruxience, 10 mg",56.370,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,Q5119,10 MG,"Inj ruxience, 10 mg",49.816,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,Q5119,10 MG,"Inj ruxience, 10 mg",44.029,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,Q5119,10 MG,"Inj ruxience, 10 mg",39.741,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,Q5119,10 MG,"Inj ruxience, 10 mg",31.087,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,Q5119,10 MG,"Inj ruxience, 10 mg",27.585,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,Q5119,10 MG,"Inj ruxience, 10 mg",24.718,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,Q5119,10 MG,"Inj ruxience, 10 mg",22.304,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,Q5119,10 MG,"Inj ruxience, 10 mg",20.447,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,Q5119,10 MG,"Inj ruxience, 10 mg",20.275,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,Q5119,10 MG,"Inj ruxience, 10 mg",19.251,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,Q5119,10 MG,"Inj ruxience, 10 mg",22.437,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,Q5119,10 MG,"Inj ruxience, 10 mg",23.589,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,Q5119,10 MG,"Inj ruxience, 10 mg",24.943,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,Q5119,10 MG,"Inj ruxience, 10 mg",26.503,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,Q5119,10 MG,"Inj ruxience, 10 mg",27.845,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,Q5119,10 MG,"Inj ruxience, 10 mg",13.270,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,Q5119,10 MG,"Inj ruxience, 10 mg",13.686,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,Q5119,10 MG,"Inj ruxience, 10 mg",16.160,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,Q5119,10 MG,"Inj ruxience, 10 mg",5.792,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,Q5121,10 MG,"Inj. avsola, 10 mg",45.304,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,Q5121,10 MG,"Inj. avsola, 10 mg",43.290,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,Q5121,10 MG,"Inj. avsola, 10 mg",38.649,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,Q5121,10 MG,"Inj. avsola, 10 mg",36.419,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,Q5121,10 MG,"Inj. avsola, 10 mg",33.502,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,Q5121,10 MG,"Inj. avsola, 10 mg",28.459,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,Q5121,10 MG,"Inj. avsola, 10 mg",28.334,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,Q5121,10 MG,"Inj. avsola, 10 mg",26.468,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,Q5121,10 MG,"Inj. avsola, 10 mg",25.555,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,Q5121,10 MG,"Inj. avsola, 10 mg",24.373,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,Q5121,10 MG,"Inj. avsola, 10 mg",21.889,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,Q5121,10 MG,"Inj. avsola, 10 mg",21.290,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,Q5121,10 MG,"Inj. avsola, 10 mg",19.825,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,Q5121,10 MG,"Inj. avsola, 10 mg",19.749,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,Q5121,10 MG,"Inj. avsola, 10 mg",20.886,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,Q5121,10 MG,"Inj. avsola, 10 mg",20.405,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,Q5121,10 MG,"Inj. avsola, 10 mg",23.811,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,Q5121,10 MG,"Inj. avsola, 10 mg",28.040,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,Q5121,10 MG,"Inj. avsola, 10 mg",30.830,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,Q5121,10 MG,"Inj. avsola, 10 mg",34.686,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417
+2022-01-01,Q5123,10 MG,"Inj. riabni, 10 mg",64.329,https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip,1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae
+2022-04-01,Q5123,10 MG,"Inj. riabni, 10 mg",56.588,https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip,53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b
+2022-07-01,Q5123,10 MG,"Inj. riabni, 10 mg",49.837,https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip,353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7
+2022-10-01,Q5123,10 MG,"Inj. riabni, 10 mg",48.600,https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip,6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed
+2023-01-01,Q5123,10 MG,"Inj. riabni, 10 mg",49.750,https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip,936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816
+2023-04-01,Q5123,10 MG,"Inj. riabni, 10 mg",45.205,https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip,adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757
+2023-07-01,Q5123,10 MG,"Inj. riabni, 10 mg",44.579,https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip,3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6
+2023-10-01,Q5123,10 MG,"Inj. riabni, 10 mg",43.475,https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip,4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5
+2024-01-01,Q5123,10 MG,"Inj. riabni, 10 mg",41.419,https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip,2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b
+2024-04-01,Q5123,10 MG,"Inj. riabni, 10 mg",41.418,https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip,0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815
+2024-07-01,Q5123,10 MG,"Inj. riabni, 10 mg",40.372,https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip,158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5
+2024-10-01,Q5123,10 MG,"Inj. riabni, 10 mg",38.645,https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip,cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec
+2025-01-01,Q5123,10 MG,"Inj. riabni, 10 mg",36.776,https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip,6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2
+2025-04-01,Q5123,10 MG,"Inj. riabni, 10 mg",33.087,https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip,5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931
+2025-07-01,Q5123,10 MG,"Inj. riabni, 10 mg",29.917,https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip,293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9
+2025-10-01,Q5123,10 MG,"Inj. riabni, 10 mg",26.509,https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip,c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97
+2026-01-01,Q5123,10 MG,"Inj. riabni, 10 mg",20.896,https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip,aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff
+2026-04-01,Q5123,10 MG,"Inj. riabni, 10 mg",20.257,https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip,fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856
+2026-07-01,Q5123,10 MG,"Inj. riabni, 10 mg",18.533,https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip,738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d
+2026-10-01,Q5123,10 MG,"Inj. riabni, 10 mg",21.083,https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip,a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417

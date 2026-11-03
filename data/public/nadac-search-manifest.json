@@ -1,0 +1,86 @@
+[
+  {
+    "term": "ORENCIA",
+    "count": 86,
+    "rows": 86,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=ORENCIA&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "6eb7e95b126a6055676bdbc406a8b64bf777ca72f025d74f3b8a22d21bade64e"
+  },
+  {
+    "term": "ACTEMRA",
+    "count": 43,
+    "rows": 43,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=ACTEMRA&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "5d971f1e98bf4d023bbe2602bb04b28a12000ea15823b7883b3ccc5dd58dfece"
+  },
+  {
+    "term": "CIMZIA",
+    "count": 62,
+    "rows": 62,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=CIMZIA&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "103f18849556ce86dc82c54a1b5bcff095b4914534165d700b9fcf185c81b6c0"
+  },
+  {
+    "term": "REMICADE",
+    "count": 10,
+    "rows": 10,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=REMICADE&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "2d8c302d137792b98712ebb91e78869a1af61a01e45c84215301702cea6820e1"
+  },
+  {
+    "term": "INFLECTRA",
+    "count": 0,
+    "rows": 0,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=INFLECTRA&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "b2b83e9a08eb6b3d5be4fb50a2dde3c7253c4dd0c7303459e50bc47d791eb4ae"
+  },
+  {
+    "term": "RENFLEXIS",
+    "count": 0,
+    "rows": 0,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=RENFLEXIS&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "ead762b9f27b26eced80c52371e78a466195bf6bc78798b6c6b6cfea00f759d5"
+  },
+  {
+    "term": "AVSOLA",
+    "count": 0,
+    "rows": 0,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=AVSOLA&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "dd4a5864d52fa7f116d1bacb70005f1d2ceae22725d0d559e2b5b1cef83c7292"
+  },
+  {
+    "term": "RITUXAN",
+    "count": 0,
+    "rows": 0,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=RITUXAN&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "6488066d3dfbb96728aca4e9bccddce4b2424812e2908037cff5f8047192d479"
+  },
+  {
+    "term": "TRUXIMA",
+    "count": 0,
+    "rows": 0,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=TRUXIMA&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "ab51655e3cec8521b34d409353dcfdf147513b432a578665d7bc59d929a30c1c"
+  },
+  {
+    "term": "RUXIENCE",
+    "count": 0,
+    "rows": 0,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=RUXIENCE&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "773b892f202c89e72e90e0bfe1b9b3ad5ca7bc30012b7924839071c82cc61f06"
+  },
+  {
+    "term": "SIMPONI",
+    "count": 96,
+    "rows": 96,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=SIMPONI&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "d46889694659cfe9581824d04a7a103a6e8ce9566c6f6a3b990237e79e5970f7"
+  },
+  {
+    "term": "BENLYSTA",
+    "count": 0,
+    "rows": 0,
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0?limit=5000&conditions%5B0%5D%5Bproperty%5D=ndc_description&conditions%5B0%5D%5Bvalue%5D=BENLYSTA&conditions%5B0%5D%5Boperator%5D=contains",
+    "sha256": "18dd4e5ef3d8290fc3b5e7c2461b0749e2d0dd993b14af29a00551e5fad757ad"
+  }
+]

@@ -1,0 +1,165 @@
+{
+  "sources": [
+    {
+      "url": "https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip",
+      "label": "October 2026 Medicare Part B Payment Limit Files",
+      "path": "data/raw/cms/2026-october.zip",
+      "ok": true,
+      "sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/july-2026-medicare-part-b-payment-limit-files.zip",
+      "label": "July 2026 Medicare Part B Payment Limit Files",
+      "path": "data/raw/cms/2026-july.zip",
+      "ok": true,
+      "sha256": "738beb1108697798faaa2ea166ca0bfc05a2adf80ce0b3abf49c91edce3eba6d",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/april-2026-medicare-part-b-payment-limit-files-final-file.zip",
+      "label": "April 2026 Medicare Part B Payment Limit Files",
+      "path": "data/raw/cms/2026-april.zip",
+      "ok": true,
+      "sha256": "fffcdab8446743d29a1a0c7fd51b43bd0279774a17f3f5cbbdadb8911b52e856",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/january-2026-medicare-part-b-payment-limit-files.zip",
+      "label": "January 2026 Medicare Part B Payment Limit Files",
+      "path": "data/raw/cms/2026-january.zip",
+      "ok": true,
+      "sha256": "aed57f4e71e53117b4e2c75aa63ffb1542f9e73da3cf0d1dda1216a0808a2aff",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/october-2025-asp-pricing-final-file.zip",
+      "label": "October 2025 ASP Pricing File",
+      "path": "data/raw/cms/2025-october.zip",
+      "ok": true,
+      "sha256": "c2a2ed4f0de34bd5d3dec890408626a52b54f99a208cdf65e5392e28f4f16c97",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/july-2025-asp-pricing-file.zip",
+      "label": "July 2025 ASP Pricing File",
+      "path": "data/raw/cms/2025-july.zip",
+      "ok": true,
+      "sha256": "293d27fdf4b9f0b4cfde308d3291c678017a737f28b742fdbd1a82ed8d364ec9",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/april-2025-asp-pricing-file.zip",
+      "label": "April 2025 ASP Pricing File",
+      "path": "data/raw/cms/2025-april.zip",
+      "ok": true,
+      "sha256": "5c6a4b8790971a13bc0b28b61e8c86aedf58e572ea0c61092999581f0bd70931",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/january-2025-asp-pricing-file-03/11/25-final-file.zip",
+      "label": "January 2025 ASP Pricing File",
+      "path": "data/raw/cms/2025-january.zip",
+      "ok": true,
+      "sha256": "6fa170c07aa51bc5c6d12a5d0ca1cddbf10916df647497008a67859fddcc1ff2",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/october-2024-asp-pricing-file.zip",
+      "label": "October 2024 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2024-october.zip",
+      "ok": true,
+      "sha256": "cfbf79b366ff283ccf36fd98c5ce24e649679dc1c7bd1e4b1e116708e948ecec",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/july-2024-asp-pricing-file.zip",
+      "label": "July 2024 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2024-july.zip",
+      "ok": true,
+      "sha256": "158831b0787bc10274c7302eb0e4e7119f27db56a90d854cbdbd42522abf80b5",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/april-2024-asp-pricing-file.zip",
+      "label": "April 2024 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2024-april.zip",
+      "ok": true,
+      "sha256": "0752f7a8f676524efd2f229f445131ada967efa37091f01911f174dffd534815",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/january-2024-asp-pricing-file.zip",
+      "label": "January 2024 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2024-january.zip",
+      "ok": true,
+      "sha256": "2858f2a2da05234b8e4dd38d0deeab21be9bfd891b421ccb0c23e4cb67d40f0b",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/october-2023-asp-pricing-file.zip",
+      "label": "October 2023 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2023-october.zip",
+      "ok": true,
+      "sha256": "4f45c7c82d64dedee1b8d6f49fbf1ea931251a975d2643252c6beddfafa940b5",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/july-2023-asp-pricing-file.zip",
+      "label": "July 2023 ASP Pricing File \u2013 Final file (ZIP)",
+      "path": "data/raw/cms/2023-july.zip",
+      "ok": true,
+      "sha256": "3c7405e538a692e7e3efd3d86117d23eed175b1243d734a7ac4f3df2896054b6",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/april-2023-asp-pricing-file.zip",
+      "label": "April 2023 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2023-april.zip",
+      "ok": true,
+      "sha256": "adde7274bb3506ed5607ad69e5cfac1fe93175afb0aafea0c1f092155d1ad757",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/january-2023-asp-pricing-file.zip",
+      "label": "January 2023 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2023-january.zip",
+      "ok": true,
+      "sha256": "936f9f27933eaa12b34c2fbce11a282317178d883caeea95cdc3a9b997698816",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/october-2022-asp-pricing-file.zip",
+      "label": "October 2022 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2022-october.zip",
+      "ok": true,
+      "sha256": "6eb99e49c51728ceebd7d69661cc101cd1bd3b35cba80bc53f26e6978078a0ed",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/july-2022-asp-pricing-file.zip",
+      "label": "July 2022 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2022-july.zip",
+      "ok": true,
+      "sha256": "353878c879c3534d3f85b42d762f942740280ee7e52740aab1f897a5ba6dddd7",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/april-2022-asp-pricing-file.zip",
+      "label": "April 2022 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2022-april.zip",
+      "ok": true,
+      "sha256": "53d97dc60fdc993ea73c7758e63330c7c94b097636cbf4906072f0309dd8118b",
+      "error": null
+    },
+    {
+      "url": "https://www.cms.gov/files/zip/january-2022-asp-pricing-file.zip",
+      "label": "January 2022 ASP Pricing File (ZIP)",
+      "path": "data/raw/cms/2022-january.zip",
+      "ok": true,
+      "sha256": "1a8a76010c3dbe49ea2223ef63d9e119a15829f4d20b39ff8cd0698c66c418ae",
+      "error": null
+    }
+  ],
+  "rejected": []
+}

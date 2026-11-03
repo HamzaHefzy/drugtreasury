@@ -1,0 +1,123 @@
+{
+  "population": "14-code explicit rheumatology watchlist, revised CMS quarterly files 2022Q1-2026Q4",
+  "not_measured": "Actual clinic supplier prices, daily price changes, payer contracts, collections and purchasing availability",
+  "transitions": 266,
+  "any_change": 265,
+  "absolute_change_at_least_1_percent": 208,
+  "declines_at_least_5_percent": 62,
+  "declines_at_least_10_percent": 31,
+  "by_code": [
+    {
+      "hcpcs": "J0129",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 10,
+      "declines_at_least_5_percent": 0,
+      "declines_at_least_10_percent": 0
+    },
+    {
+      "hcpcs": "J0490",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 9,
+      "declines_at_least_5_percent": 0,
+      "declines_at_least_10_percent": 0
+    },
+    {
+      "hcpcs": "J0717",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 19,
+      "declines_at_least_5_percent": 6,
+      "declines_at_least_10_percent": 3
+    },
+    {
+      "hcpcs": "J1602",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 16,
+      "declines_at_least_5_percent": 2,
+      "declines_at_least_10_percent": 0
+    },
+    {
+      "hcpcs": "J1745",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 14,
+      "declines_at_least_5_percent": 2,
+      "declines_at_least_10_percent": 0
+    },
+    {
+      "hcpcs": "J3262",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 15,
+      "declines_at_least_5_percent": 0,
+      "declines_at_least_10_percent": 0
+    },
+    {
+      "hcpcs": "J3358",
+      "quarterly_transitions": 19,
+      "any_change": 18,
+      "absolute_change_at_least_1_percent": 10,
+      "declines_at_least_5_percent": 2,
+      "declines_at_least_10_percent": 0
+    },
+    {
+      "hcpcs": "J9312",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 7,
+      "declines_at_least_5_percent": 0,
+      "declines_at_least_10_percent": 0
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 19,
+      "declines_at_least_5_percent": 8,
+      "declines_at_least_10_percent": 7
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 18,
+      "declines_at_least_5_percent": 7,
+      "declines_at_least_10_percent": 3
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 18,
+      "declines_at_least_5_percent": 9,
+      "declines_at_least_10_percent": 3
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 18,
+      "declines_at_least_5_percent": 11,
+      "declines_at_least_10_percent": 7
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 17,
+      "declines_at_least_5_percent": 7,
+      "declines_at_least_10_percent": 3
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarterly_transitions": 19,
+      "any_change": 19,
+      "absolute_change_at_least_1_percent": 18,
+      "declines_at_least_5_percent": 8,
+      "declines_at_least_10_percent": 5
+    }
+  ]
+}
