@@ -1,4 +1,8 @@
-# DrugTreasury backend
+# DrugTreasury
+
+[![Backend tests](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml/badge.svg)](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml)
+
+A purchasing and financial evidence desk for independent rheumatology practices. **Pilot software; hosted practice data is fictional.**
 
 An executable first backend for MarginGuard: deterministic drug economics, effective-dated CMS reference data, and a balanced financial subledger. Includes an interactive browser demo, a local authenticated API, effective-dated payer contracts and a shared purchasing planner. Python 3.11+; no third-party backend runtime dependencies.
 
@@ -10,9 +14,24 @@ From the repository, run:
 python3 -m drugtreasury web-demo
 ```
 
-Open http://127.0.0.1:8765. The eleven-area workspace includes editable treatment economics, exact shared-supply purchasing, invoice-to-cash reconciliation and source evidence. See [DEMO.md](DEMO.md) for a three-minute walkthrough. All practice data is fictional; CMS benchmark rates and NDC conversions are real frozen Q4 2026 references.
+Open http://127.0.0.1:8765. The workspace includes editable treatment economics, exact shared-supply purchasing, invoice-to-cash reconciliation and source evidence. See [DEMO.md](DEMO.md) for a three-minute walkthrough. All practice data is fictional; CMS benchmark rates and NDC conversions are real frozen Q4 2026 references.
 
 The local demo runs the Python engine directly. `build-demo` produces a hosted static version that executes the **same Python source** through Pyodide in a browser worker; there is no separate JavaScript financial calculator. Initial figures are Python-generated snapshots until the runtime connects. Hosted loading needs the pinned Pyodide CDN; calculations then occur in the browser. The demo cannot open a practice ledger. Quote intake is for example data; keep private practice files in the approved local backend.
+
+## Evidence workflow · 0.5
+
+Start with a supplier export, review a same-product purchase, then reconcile its evidence and cost. Financial calculations run in shared Python using decimal amounts.
+
+| Task | Portal location | Backend guide |
+| --- | --- | --- |
+| Map an original CSV and validate the full batch | Clinic setup → Export preview | [Explicit export adapter](EXPORT_ADAPTER.md) |
+| Compare selected quote/order with invoice and issued credits | Payments → Invoice audit | [Invoice evidence checks](INVOICE_VARIANCE.md) |
+| Measure cycle value after staff time and fees | Payments → Pilot value | [Pilot scorecard](PILOT_VALUE.md) |
+| Evaluate price, collections, operating cost and cash | Treatment economics | [Procedure and supplier guide](SUPPLIER_PROCEDURE.md) |
+
+[Open the owner-private demo](https://drugtreasury-marginguard.hz321.chatgpt.site/#dashboard) · [Exact clinic data request](CLINIC_MEETING_BRIEF.md) · [Business test](BUSINESS_ASSESSMENT.md) · [Change history](CHANGELOG.md)
+
+Track scoped work in [Issues](https://github.com/HamzaHefzy/drugtreasury/issues) and [pull requests](https://github.com/HamzaHefzy/drugtreasury/pulls?q=is%3Apr). The initial foundation is merged; subsequent backend, portal and process work has separate PRs. Real-clinic value remains open in [#3](https://github.com/HamzaHefzy/drugtreasury/issues/3). Read [contribution guidance](CONTRIBUTING.md), [security reporting](SECURITY.md), and [release readiness](docs/RELEASE_READINESS.md) before contributing or making production claims.
 
 ## Supplier prediction and procedure economics
 

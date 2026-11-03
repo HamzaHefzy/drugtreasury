@@ -40,3 +40,16 @@ This adapter supports distinct selected NDCs and unopened whole-package stock wi
 Open `#procedure` to test five selected infusion examples with drug and administration collections, direct operating costs, overhead, stock, financing and a cash reserve. Open `#supplier` to compare three transparent supplier models on fictional history, inspect chronological baseline errors and export a reproducible draft. The procedure workbench can use the Ruxience forecast, subject to matching dates and quantity. It cannot convert an exploratory forecast into a current firm quote. See [SUPPLIER_PROCEDURE.md](SUPPLIER_PROCEDURE.md) for the exact schemas and private prospective trial.
 
 The 0.4 practice-desk design uses a forest/ivory palette, serif page titles, a single purchasing ledger and exception queue, and contextual local links. The quote book includes drug/supplier search and a needs-review filter. Research and forecast claims stay outside the main purchasing workflow.
+
+
+## Evidence desk · 0.5
+
+The Lovable-informed visual design is integrated into the existing portal: self-hosted Newsreader/IBM Plex fonts, warm paper and forest colors, horizontal primary navigation, grouped secondary pages and a mobile section selector. The tested financial engine and complete cash batch remain in place.
+
+Clinic setup → Export preview maps exact source columns or constants with explicit dates/delimiters and ignored columns. The preview exposes diagnostics, original-row lineage and hashes. Only a fully valid batch offers an explicit apply action; final import revalidates current cases before recalculating purchase review. No file upload or private source persistence is provided here.
+
+Payments → Invoice audit has guided cost and evidence fields. A mismatch or missing eligibility withholds discrepancy amounts. Possible overcharges, issued credits and remaining discrepancy are distinct; issued credit is not a bank-confirmed recovery.
+
+Payments → Pilot value records the example counterfactual, actual cost, separate posted credit and incremental staff/fee/setup burden. Edits withhold old results, survive navigation within the session and require recalculation. Changing the acceptance threshold makes it hypothetical rather than preserving a claim that the new threshold was pre-agreed. All hosted scorecards remain synthetic and cannot establish market validation.
+
+The browser runs the exact packaged export, invoice and scorecard Python sources. These operations and the authenticated local API/CLI are checked for result parity. Inputs and source references are caller-entered; the portal does not verify documents, place orders or receive supplier feeds. Production identity, tenant isolation, clinic-data hosting and full reconciliation remain separate readiness work.
