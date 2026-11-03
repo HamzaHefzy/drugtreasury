@@ -5,6 +5,9 @@ import sqlite3
 import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from .export_adapter import preview_export
+from .invoice_variance import check_invoice
+from .pilot_value import score_pilot
 from .quote_trial import QuoteTrial
 from .supplier import forecast as supplier_forecast
 from .procedure import estimate as procedure_estimate
@@ -19,9 +22,12 @@ from .calibration import profile, evaluate_calibrated, backtest_calibrated
 from .opportunities import review_batch
 from .pilot import stock_position, reconcile_purchase, reconcile_payment, import_quotes, plan_purchase_batch
 
-VERSION='0.4.0'
+VERSION='0.5.0'
 MAX_BODY=1024*1024
 OPERATIONS={
+ '/v1/export-preview':({'request'},set()),
+ '/v1/invoice-check':({'request'},set()),
+ '/v1/pilot-value':({'request'},set()),
  '/v1/supplier-trial/freeze':({'request'},set()),
  '/v1/supplier-trial/outcome':({'prediction_id','observation'},set()),
  '/v1/supplier-trial/report':(set(),set()),
@@ -71,6 +77,9 @@ def execute(db_path,path,payload):
             if path.endswith('/outcome'):return trial.record(payload['prediction_id'],payload['observation'])
             return trial.report()
         finally:trial.close()
+    if path=='/v1/export-preview':return preview_export(payload['request'])
+    if path=='/v1/invoice-check':return check_invoice(payload['request'])
+    if path=='/v1/pilot-value':return score_pilot(payload['request'])
     if path=='/v1/supplier-forecast':return supplier_forecast(payload['request'])
     if path=='/v1/procedure-estimate':return procedure_estimate(payload['request'])
     if path=='/v1/cash-calendar':return cash_calendar(payload['request'])

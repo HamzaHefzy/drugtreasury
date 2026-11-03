@@ -99,3 +99,16 @@ All routes use the existing bearer token and strict outer JSON schema. Financial
 | `/v1/supplier-trial/report` | `{}` | Separate protocol/cohort/horizon/evidence groups and frozen baseline errors |
 
 The trial uses the configured local database. These endpoints do not obtain or verify supplier quotes. Browser drafts are not trial freezes. See [SUPPLIER_PROCEDURE.md](SUPPLIER_PROCEDURE.md) for all required context fields, evidence boundaries and CLI equivalents.
+
+
+## Evidence workflows (0.5)
+
+These authenticated stateless endpoints use the same functions as the CLI and hosted example worker. Each requires exactly `{"request": {...}}`; none opens or changes the configured financial ledger.
+
+| Endpoint | Input guide | Purpose |
+| --- | --- | --- |
+| `POST /v1/export-preview` | [Export adapter](EXPORT_ADAPTER.md) | Explicitly map original CSV columns/constants/dates; return atomic diagnostics and source/mapping/normalized hashes. |
+| `POST /v1/invoice-check` | [Invoice audit](INVOICE_VARIANCE.md) | Match selected quote/order to invoice by exact purchasing context, dates, tier and eligibility evidence; separate potential variance from issued credits. |
+| `POST /v1/pilot-value` | [Pilot scorecard](PILOT_VALUE.md) | Calculate entered cycle cost value after staff time, fees and setup; exclude missing evidence and duplicate credit references. |
+
+CLI equivalents: `python3 -m drugtreasury export-preview request.json`, `invoice-check fixtures/variance_demo.json`, and `pilot-value fixtures/pilot_value_example.json`. Decimal inputs are strings; invoice whole-package counts are JSON integers. Input schemas differ deliberately and are documented in their guides. Source references and hashes provide traceability, not external document verification. A stateless scorecard is not a persistent cross-cycle ledger: retain original records and canonical identities locally.

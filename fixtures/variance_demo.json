@@ -1,0 +1,62 @@
+{
+  "selected_reference": "SYNTHETIC-QUOTE-001",
+  "purchase_eligibility": {
+    "eligible": true,
+    "source_reference": "SYNTHETIC-ELIGIBILITY-001",
+    "basis": "Named site authorized for selected supplier and contract on purchase date; no conflicting obligation in this synthetic example.",
+    "effective_from": "2026-10-01",
+    "effective_through": "2026-10-31",
+    "recorded_at": "2026-10-01T00:00:00Z"
+  },
+  "selected": {
+    "kind": "firm_quote",
+    "source_reference": "SYNTHETIC-QUOTE-001",
+    "ndc": "12345678901",
+    "package_size": "10",
+    "currency": "USD",
+    "supplier": "Synthetic Supplier",
+    "contract": "SYNTHETIC-CONTRACT-A",
+    "site": "SYNTHETIC-SITE-A",
+    "packages": 10,
+    "tier_min_packages": 10,
+    "tier_max_packages": 19,
+    "effective_from": "2026-10-01",
+    "effective_through": "2026-10-31",
+    "unit_price": "100.00",
+    "freight": "20.00",
+    "fees": "5.00",
+    "unconditional_discount": "10.00",
+    "contingent_rebate": "50.00",
+    "package_unit": "single-dose vials x 100 mg",
+    "issued_on": "2026-10-01"
+  },
+  "invoice": {
+    "source_reference": "SYNTHETIC-INVOICE-001",
+    "ndc": "12345678901",
+    "package_size": "10",
+    "currency": "USD",
+    "supplier": "Synthetic Supplier",
+    "contract": "SYNTHETIC-CONTRACT-A",
+    "site": "SYNTHETIC-SITE-A",
+    "packages": 10,
+    "purchase_date": "2026-10-15",
+    "invoice_date": "2026-10-16",
+    "unit_price": "105.00",
+    "freight": "25.00",
+    "fees": "5.00",
+    "unconditional_discount": "10.00",
+    "contingent_rebate": "50.00",
+    "package_unit": "single-dose vials x 100 mg"
+  },
+  "credits": [
+    {
+      "source_reference": "SYNTHETIC-CREDIT-001",
+      "invoice_reference": "SYNTHETIC-INVOICE-001",
+      "date": "2026-10-20",
+      "currency": "USD",
+      "status": "issued",
+      "amount": "20.00"
+    }
+  ],
+  "evidence_type": "synthetic"
+}
