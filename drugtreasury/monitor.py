@@ -37,7 +37,9 @@ class Monitor:
             reports=[];alerts=[]
             for case in request['cases']:
                 report=(evaluate_published_cms(self.ledger,case) if 'collection_fraction' in case else evaluate(case))
-                recommended=next((q for q in report['quotes'] if q['quote_id']==report['recommended_quote_id']),None)
+                review_quote_id=report['recommended_quote_id'] or report['best_obtainable_quote_id']
+                recommended=next((q for q in report['quotes'] if q['quote_id']==review_quote_id),None)
+                report['review_quote_id']=review_quote_id
                 report['selected_base_contribution']=recommended['base_contribution'] if recommended else None
                 report['selected_downside_contribution']=recommended['downside_contribution'] if recommended else None
                 report['selected_base_economic_contribution']=recommended['base_economic_contribution'] if recommended else None
@@ -51,12 +53,12 @@ class Monitor:
                 if risk and (old is None or not old_risk):kind='risk_started'
                 elif risk and old_risk and reasons!=old_reasons:kind='risk_reasons_changed'
                 elif not risk and old_risk:kind='risk_cleared'
-                elif old and not risk and old['selected_base_contribution'] is not None:
+                elif old and old['selected_base_contribution'] is not None and report['selected_base_economic_contribution'] is not None:
                     deterioration=Decimal(old.get('selected_base_economic_contribution',old['selected_base_contribution']))-Decimal(report['selected_base_economic_contribution'])
-                    if deterioration>=threshold:kind='contribution_deteriorated'
+                    if deterioration>=threshold:kind='risk_deteriorated' if risk else 'contribution_deteriorated'
                 if kind:
                     alerts.append({'case_id':case['case_id'],'kind':kind,'decision':report['decision'],
-                        'recommended_quote_id':report['recommended_quote_id'],
+                        'recommended_quote_id':report['recommended_quote_id'],'review_quote_id':review_quote_id,
                         'base_contribution':report['selected_base_contribution'],
                         'downside_contribution':report['selected_downside_contribution'],
                         'base_economic_contribution':report['selected_base_economic_contribution'],

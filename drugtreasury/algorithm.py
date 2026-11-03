@@ -89,7 +89,10 @@ def evaluate(case):
         raise ValueError('At least one quote required')
     eligible = sorted((r for r in rows if r['eligible']),
                       key=lambda r:(Decimal(r['consumed_inventory_cost'])+Decimal(r['financing_cost']),Decimal(r['purchase_cash']),r['quote_id']))
-    return {'algorithm_version':VERSION, 'case_id':case['case_id'],
+    obtainable=sorted((r for r in rows if set(r['reasons']) <= {'base_below_minimum','downside_below_minimum'}),
+                      key=lambda r:(Decimal(r['consumed_inventory_cost'])+Decimal(r['financing_cost']),Decimal(r['purchase_cash']),r['quote_id']))
+    return {'best_obtainable_quote_id':obtainable[0]['quote_id'] if obtainable else None,
+            'algorithm_version':VERSION, 'case_id':case['case_id'],
             'decision_date':case['decision_date'],'service_date':case['service_date'],'ndc':product,
             'decision':'eligible_quote' if eligible else 'manual_review',
             'recommended_quote_id':eligible[0]['quote_id'] if eligible else None,

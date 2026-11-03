@@ -8,8 +8,11 @@
       "kind": "risk_started",
       "decision": "manual_review",
       "recommended_quote_id": null,
-      "base_contribution": null,
-      "downside_contribution": null,
+      "review_quote_id": "A",
+      "base_contribution": "100.00",
+      "downside_contribution": "-50.00",
+      "base_economic_contribution": "100.00",
+      "downside_economic_contribution": "-50.00",
       "reasons": [
         "downside_below_minimum"
       ],
@@ -18,6 +21,7 @@
   ],
   "reports": [
     {
+      "best_obtainable_quote_id": "A",
       "algorithm_version": "marginguard-1.0",
       "case_id": "SYNTHETIC-MARKET-1",
       "decision_date": "2026-10-05",
@@ -40,6 +44,10 @@
           "downside_collectible": "850.00",
           "base_contribution": "100.00",
           "downside_contribution": "-50.00",
+          "financing_cost": "0.00",
+          "downside_financing_cost": "0.00",
+          "base_economic_contribution": "100.00",
+          "downside_economic_contribution": "-50.00",
           "unallocated_purchase_units": "0"
         },
         {
@@ -56,6 +64,10 @@
           "downside_collectible": "850.00",
           "base_contribution": "50.00",
           "downside_contribution": "-100.00",
+          "financing_cost": "0.00",
+          "downside_financing_cost": "0.00",
+          "base_economic_contribution": "50.00",
+          "downside_economic_contribution": "-100.00",
           "unallocated_purchase_units": "0"
         }
       ],
@@ -63,10 +75,17 @@
         "net_collectible_per_unit": "100",
         "downside_net_collectible_per_unit": "85",
         "minimum_contribution": "0",
-        "capital_limit": "1500"
+        "capital_limit": "1500",
+        "annual_cost_of_capital": "0",
+        "base_capital_days": "0",
+        "downside_capital_days": "0",
+        "financing_explicitly_supplied": false
       },
-      "selected_base_contribution": null,
-      "selected_downside_contribution": null
+      "review_quote_id": "A",
+      "selected_base_contribution": "100.00",
+      "selected_downside_contribution": "-50.00",
+      "selected_base_economic_contribution": "100.00",
+      "selected_downside_economic_contribution": "-50.00"
     }
   ],
   "summary": {

@@ -6,7 +6,7 @@
     "dosage": "10 MG",
     "old_payment_limit": "16.160",
     "new_payment_limit": "5.792",
-    "change_percent": "-64.16"
+    "change_percent": "-64.15841584158415841584158416"
   },
   {
     "hcpcs": "Q5119",
@@ -15,7 +15,7 @@
     "dosage": "10 MG",
     "old_payment_limit": "27.845",
     "new_payment_limit": "13.270",
-    "change_percent": "-52.34"
+    "change_percent": "-52.34332914347279583408152272"
   },
   {
     "hcpcs": "Q5103",
@@ -24,7 +24,7 @@
     "dosage": "10 MG",
     "old_payment_limit": "14.294",
     "new_payment_limit": "11.092",
-    "change_percent": "-22.40"
+    "change_percent": "-22.40100741569889464110815727"
   },
   {
     "hcpcs": "Q5119",
@@ -33,7 +33,7 @@
     "dosage": "10 MG",
     "old_payment_limit": "39.741",
     "new_payment_limit": "31.087",
-    "change_percent": "-21.78"
+    "change_percent": "-21.77599959739312045494577389"
   },
   {
     "hcpcs": "Q5123",
@@ -42,7 +42,7 @@
     "dosage": "10 MG",
     "old_payment_limit": "26.509",
     "new_payment_limit": "20.896",
-    "change_percent": "-21.17"
+    "change_percent": "-21.17394092572333924327586857"
   },
   {
     "hcpcs": "Q5103",
@@ -51,7 +51,7 @@
     "dosage": "10 MG",
     "old_payment_limit": "30.945",
     "new_payment_limit": "24.417",
-    "change_percent": "-21.10"
+    "change_percent": "-21.09549200193892389723703345"
   },
   {
     "hcpcs": "Q5103",
@@ -60,7 +60,7 @@
     "dosage": "10 MG",
     "old_payment_limit": "17.581",
     "new_payment_limit": "13.931",
-    "change_percent": "-20.76"
+    "change_percent": "-20.76104885956430237187873272"
   },
   {
     "hcpcs": "Q5104",
@@ -69,7 +69,7 @@
     "dosage": "10 MG",
     "old_payment_limit": "45.471",
     "new_payment_limit": "36.430",
-    "change_percent": "-19.88"
+    "change_percent": "-19.88300235314816036594752700"
   },
   {
     "hcpcs": "Q5103",
@@ -78,7 +78,7 @@
     "dosage": "10 MG",
     "old_payment_limit": "24.417",
     "new_payment_limit": "19.983",
-    "change_percent": "-18.16"
+    "change_percent": "-18.15947905148052586312814842"
   },
   {
     "hcpcs": "Q5115",
@@ -87,6 +87,6 @@
     "dosage": "10 MG",
     "old_payment_limit": "47.801",
     "new_payment_limit": "39.791",
-    "change_percent": "-16.76"
+    "change_percent": "-16.75697161147256333549507332"
   }
 ]

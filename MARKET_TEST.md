@@ -106,3 +106,5 @@ python3 -m drugtreasury --db monitor.sqlite3 monitor changed fixtures/monitor_de
 ```
 
 Empirical frequency in the public 14-code watchlist: 265 of 266 same-dosage quarterly transitions changed; 208 changed by at least 1% in absolute terms; 62 declined at least 5%; 31 declined at least 10%. These are reimbursement limits, not measured acquisition prices. Full counts are in `data/public/price_change_frequency.json`.
+
+Already-unsafe cases remain visible: the monitor shows the least-cost obtainable quote for review without recommending its purchase, retains its negative contribution, and emits a fresh alert when that loss deteriorates materially. Quote IDs with no obtainable supply remain unmatched rather than receiving invented cost estimates.

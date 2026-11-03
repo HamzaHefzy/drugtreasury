@@ -40,3 +40,13 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(alert['kind'],'contribution_deteriorated')
         self.assertEqual(alert['base_contribution'],'200.00')
         self.assertEqual(alert['base_economic_contribution'],'160.55')
+    def test_already_unsafe_case_alerts_if_loss_worsens_materially(self):
+        cases=copy.deepcopy(self.cases)
+        for quote in cases[0]['quotes']:quote['landed_cost_per_package']='1200'
+        first=self.m.scan('one',cases)
+        self.assertEqual(first['alerts'][0]['base_contribution'],'-200.00')
+        for quote in cases[0]['quotes']:quote['landed_cost_per_package']='1300'
+        r=self.m.scan('two',cases)
+        self.assertEqual(r['alerts'][0]['kind'],'risk_deteriorated')
+        self.assertIsNone(r['alerts'][0]['recommended_quote_id'])
+        self.assertEqual(r['alerts'][0]['base_contribution'],'-300.00')

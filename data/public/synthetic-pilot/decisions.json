@@ -1,5 +1,6 @@
 [
   {
+    "best_obtainable_quote_id": "B",
     "algorithm_version": "marginguard-1.0",
     "case_id": "SYNTHETIC-OUTCOME-1",
     "decision_date": "2026-10-05",
@@ -22,6 +23,10 @@
         "downside_collectible": "750.00",
         "base_contribution": "100.00",
         "downside_contribution": "-150.00",
+        "financing_cost": "0.00",
+        "downside_financing_cost": "0.00",
+        "base_economic_contribution": "100.00",
+        "downside_economic_contribution": "-150.00",
         "unallocated_purchase_units": "0"
       },
       {
@@ -38,6 +43,10 @@
         "downside_collectible": "750.00",
         "base_contribution": "200.00",
         "downside_contribution": "-50.00",
+        "financing_cost": "0.00",
+        "downside_financing_cost": "0.00",
+        "base_economic_contribution": "200.00",
+        "downside_economic_contribution": "-50.00",
         "unallocated_purchase_units": "0"
       }
     ],
@@ -45,10 +54,15 @@
       "net_collectible_per_unit": "100",
       "downside_net_collectible_per_unit": "75",
       "minimum_contribution": "0",
-      "capital_limit": "1500"
+      "capital_limit": "1500",
+      "annual_cost_of_capital": "0",
+      "base_capital_days": "0",
+      "downside_capital_days": "0",
+      "financing_explicitly_supplied": false
     }
   },
   {
+    "best_obtainable_quote_id": "B",
     "algorithm_version": "marginguard-1.0",
     "case_id": "SYNTHETIC-OUTCOME-2",
     "decision_date": "2026-10-05",
@@ -72,6 +86,10 @@
         "downside_collectible": "750.00",
         "base_contribution": "-100.00",
         "downside_contribution": "-150.00",
+        "financing_cost": "0.00",
+        "downside_financing_cost": "0.00",
+        "base_economic_contribution": "-100.00",
+        "downside_economic_contribution": "-150.00",
         "unallocated_purchase_units": "0"
       },
       {
@@ -88,6 +106,10 @@
         "downside_collectible": "750.00",
         "base_contribution": "0.00",
         "downside_contribution": "-50.00",
+        "financing_cost": "0.00",
+        "downside_financing_cost": "0.00",
+        "base_economic_contribution": "0.00",
+        "downside_economic_contribution": "-50.00",
         "unallocated_purchase_units": "0"
       }
     ],
@@ -95,10 +117,15 @@
       "net_collectible_per_unit": "80",
       "downside_net_collectible_per_unit": "75",
       "minimum_contribution": "0",
-      "capital_limit": "1500"
+      "capital_limit": "1500",
+      "annual_cost_of_capital": "0",
+      "base_capital_days": "0",
+      "downside_capital_days": "0",
+      "financing_explicitly_supplied": false
     }
   },
   {
+    "best_obtainable_quote_id": "B",
     "algorithm_version": "marginguard-1.0",
     "case_id": "SYNTHETIC-OUTCOME-3",
     "decision_date": "2026-10-05",
@@ -121,6 +148,10 @@
         "downside_collectible": "750.00",
         "base_contribution": "50.00",
         "downside_contribution": "-150.00",
+        "financing_cost": "0.00",
+        "downside_financing_cost": "0.00",
+        "base_economic_contribution": "50.00",
+        "downside_economic_contribution": "-150.00",
         "unallocated_purchase_units": "0"
       },
       {
@@ -137,6 +168,10 @@
         "downside_collectible": "750.00",
         "base_contribution": "150.00",
         "downside_contribution": "-50.00",
+        "financing_cost": "0.00",
+        "downside_financing_cost": "0.00",
+        "base_economic_contribution": "150.00",
+        "downside_economic_contribution": "-50.00",
         "unallocated_purchase_units": "0"
       }
     ],
@@ -144,7 +179,11 @@
       "net_collectible_per_unit": "95",
       "downside_net_collectible_per_unit": "75",
       "minimum_contribution": "0",
-      "capital_limit": "1500"
+      "capital_limit": "1500",
+      "annual_cost_of_capital": "0",
+      "base_capital_days": "0",
+      "downside_capital_days": "0",
+      "financing_explicitly_supplied": false
     }
   }
 ]

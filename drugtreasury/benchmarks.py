@@ -117,6 +117,38 @@ def validate_history(rows):
         'predictions':predictions}
 
 
+def market_statistics(rows, validation):
+    grouped=defaultdict(list)
+    for row in rows: grouped[row['hcpcs']].append(row)
+    changes=[]
+    for code,series in sorted(grouped.items()):
+        series.sort(key=lambda r:r['quarter'])
+        for previous,current in zip(series,series[1:]):
+            if previous['dosage']!=current['dosage'] or quarter_index(current['quarter'])-quarter_index(previous['quarter'])!=1:
+                continue
+            change=(number(current['payment_limit'],True)/number(previous['payment_limit'],True)-1)*100
+            changes.append({'hcpcs':code,'from_quarter':previous['quarter'],'to_quarter':current['quarter'],
+                'dosage':current['dosage'],'old_payment_limit':previous['payment_limit'],
+                'new_payment_limit':current['payment_limit'],'change_percent':str(change)})
+    values=[Decimal(r['change_percent']) for r in changes]
+    frequency={'population':'Explicit rheumatology watchlist; revised CMS quarterly files',
+        'not_measured':'Clinic acquisition-price frequency, payer contracts and actual collections',
+        'transitions':len(values),'any_change':sum(x!=0 for x in values),
+        'absolute_change_at_least_1_percent':sum(abs(x)>=1 for x in values),
+        'declines_at_least_5_percent':sum(x<=-5 for x in values),
+        'declines_at_least_10_percent':sum(x<=-10 for x in values)}
+    scored=defaultdict(list)
+    for row in validation['predictions']:scored[row['hcpcs']].append(row)
+    by_code=[]
+    for code,rs in sorted(scored.items()):
+        model=sum(Decimal(r['absolute_percentage_error']) for r in rs)/len(rs)
+        baseline=sum(Decimal(r['no_change_absolute_percentage_error']) for r in rs)/len(rs)
+        by_code.append({'hcpcs':code,'observations':len(rs),
+            'model_mape_percent':str(model.quantize(Decimal('.0001'))),
+            'baseline_mape_percent':str(baseline.quantize(Decimal('.0001'))),'beats_baseline':model<baseline})
+    return frequency, sorted(changes,key=lambda r:Decimal(r['change_percent']))[:10],by_code
+
+
 def build_public_research(manifest_path, output_dir):
     output=Path(output_dir);output.mkdir(parents=True,exist_ok=True)
     manifest=json.loads(Path(manifest_path).read_text())
@@ -124,6 +156,9 @@ def build_public_research(manifest_path, output_dir):
     with (output/'cms_history.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
     report=validate_history(rows)
+    frequency,declines,by_code=market_statistics(rows,report)
+    for filename,value in [('price_change_frequency.json',frequency),('largest_benchmark_declines.json',declines),('validation_by_code.json',by_code)]:
+        (output/filename).write_text(json.dumps(value,indent=2)+'\n')
     (output/'benchmark_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     (output/'sources.json').write_text(json.dumps({'sources':manifest,'rejected':rejected},indent=2)+'\n')
     return {k:v for k,v in report.items() if k!='predictions'}
