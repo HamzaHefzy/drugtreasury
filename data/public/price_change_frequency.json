@@ -1,0 +1,9 @@
+{
+  "population": "Explicit rheumatology watchlist; revised CMS quarterly files",
+  "not_measured": "Clinic acquisition-price frequency, payer contracts and actual collections",
+  "transitions": 266,
+  "any_change": 265,
+  "absolute_change_at_least_1_percent": 208,
+  "declines_at_least_5_percent": 62,
+  "declines_at_least_10_percent": 31
+}

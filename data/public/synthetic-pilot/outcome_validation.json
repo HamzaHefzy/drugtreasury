@@ -1,0 +1,43 @@
+{
+  "algorithm_version": "marginguard-1.0",
+  "cases": 3,
+  "margin_mae": "16.67",
+  "cms_baseline_mae": "301.23",
+  "underwater_precision": "1",
+  "underwater_recall": "1",
+  "rows": [
+    {
+      "case_id": "SYNTHETIC-OUTCOME-1",
+      "predicted_contribution": "100.00",
+      "actual_contribution": "80.00",
+      "absolute_error": "20.00",
+      "cms_baseline_absolute_error": "221.23",
+      "predicted_underwater": false,
+      "actual_underwater": false,
+      "recommendation": null,
+      "observed_quote_id": "A"
+    },
+    {
+      "case_id": "SYNTHETIC-OUTCOME-2",
+      "predicted_contribution": "-100.00",
+      "actual_contribution": "-120.00",
+      "absolute_error": "20.00",
+      "cms_baseline_absolute_error": "421.23",
+      "predicted_underwater": true,
+      "actual_underwater": true,
+      "recommendation": null,
+      "observed_quote_id": "A"
+    },
+    {
+      "case_id": "SYNTHETIC-OUTCOME-3",
+      "predicted_contribution": "50.00",
+      "actual_contribution": "40.00",
+      "absolute_error": "10.00",
+      "cms_baseline_absolute_error": "261.23",
+      "predicted_underwater": false,
+      "actual_underwater": false,
+      "recommendation": null,
+      "observed_quote_id": "A"
+    }
+  ]
+}

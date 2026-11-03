@@ -1,0 +1,42 @@
+# DrugTreasury pilot portal 0.3
+
+The five primary destinations are Today, Purchasing, Treatment Economics, Payments and Research. Purchasing groups review, quotes, inventory and cash; Research groups public benchmarks and supplier forecasts. Clinic setup and Sources & Evidence are utility links. The eleven underlying screens are: Practice Overview, Purchase Review, Procedure Economics, Quote Predictor, Supplier Quotes, Stock & Inventory, Cash Planning, Payments & Outcomes, Market Watch, Clinic Onboarding, and Evidence Library. The temporary logo is web/logo.svg.
+
+Run `python3 -m drugtreasury web-demo --port 8765` and open `http://127.0.0.1:8765/#dashboard`. Use `python3 -m drugtreasury build-demo /path/to/site/dist` for the owner-private hosted build. UI records contain example data and persist only in that browser. The hosted calculator executes the exact backend Python source; it does not connect to private clinic records or automatically place an order.
+
+## Connected operations
+
+- Add a quote or import quote CSV. Imports require the exact downloaded header, existing selected case IDs, identical NDCs and unique quote IDs. The full import is validated before any state changes. Quoted dates, expiry, delivery, supply, package cash, contribution and financing are checked by Python.
+- Update usable, unreserved stock in the verified billing unit, with count date and source. The existing stock cost remains in contribution; remaining purchase quantity is rounded to whole packages. Planning positions do not book receipts or reserve stock. The persistent backend ledger separately handles invoice-backed receipts/consumption.
+- Review exact price ceilings and an eligible same-NDC alternative. Independent reviews do not reserve shared supply or cash. The portfolio engine handles shared resources and the dated funding envelope.
+- Record a purchase outcome against a pre-review intended baseline. Require comparable product, quantity, execution dates, invoice reference, all-in cost, credits, lost rebates and extra staff time. Keep provisional rebates provisional; allow negative benefit. This is arithmetic on entered evidence, not automated invoice authentication, bank matching or causal proof. Saved outcome records retain the input hash.
+- Balance an entered payment worksheet, keeping receivables and contractual adjustments separate from cash. A balanced worksheet does not post a remittance or confirm a bank deposit.
+- Export quotes, stock positions, outcome records, the workspace, market evidence and meeting templates. Never upload raw 835, patient schedules, MRNs or patient-linked dates to this demo.
+
+## Clinic preparation
+
+CLINIC_CHECKLIST.md lists exact meeting questions, export fields, owners, privacy boundaries and a four-cycle purchasing pilot. PROSPECTIVE_TEST.md explains the different cadence of clinic purchases and quarterly CMS observations. Templates are meeting aids; only the quote CSV template is currently wired to a portal import. The authenticated backend API and existing CLI accept additional documented intake formats.
+
+## Public-market shadow test
+
+`python3 -m drugtreasury market-monitor --history data/public/cms_history.csv --state-dir data/market`
+
+The first live check on November 3, 2026 captured the official October 2026 final price archive and froze fourteen Q1 2027 predictions before that target was captured. Repeated downloads with identical bytes create no new source observation or prediction. The immutable SQLite registry retains original source vintages, exact training datasets, protocol hashes, model parameters and predictions. Its public `state.json` export has a corruption-detection checksum and can restore a new empty registry. The checksum is not a cryptographic signature or independent attestation. Source ZIP bytes remain in the ignored local sources directory. Git preserves published snapshot versions.
+
+Actual newly published target prices are matched by HCPCS and dosage. First captured comparable outcomes determine the primary score; revisions stay separate. Missing or changed units are reported as unmatched, not scored as declines. Distinct protocols are not pooled into an inflated score. Published benchmark changes are observed facts, separate from shadow warning predictions and from actual clinic cash.
+
+The historical-tail warning flagged 19/22 declines with 53 false alarms and three misses. The pooled chronological logistic challenger flags 17/22 with 32 false alarms and five misses. This is a specificity/sensitivity tradeoff on explored revised data, not a validated resolution. No operational forecast approval is granted. A proposed screening protocol requires new observations over multiple target quarters, adequate decline events, precision >=50% and recall >=80%, followed by external review; sample counts and target misses remain visible. These are product hypotheses, not industry standards.
+
+A Codex heartbeat is configured for Fridays at 9 a.m. local/Eastern time for ten runs, starting November 6, 2026. It checks public sources and preserves evidence, publishing material updates without broadening Site access. It stays quiet on unchanged non-actionable state. Local automation requires the Codex execution environment to be available; this is not a continuously hosted clinic integration.
+
+## Combined current-batch cash planning
+
+Cash Planning now evaluates the actual current portal cases and quotes, with an explicit acquisition budget, opening cash, reserve and example supplier due date. It requires all selected cases to be covered, including whole-package inventory, margin floors and dated funding. Results become stale when quotes or stock change and must be recalculated. The initial Orencia/Benlysta exceptions correctly block a complete plan. With fictional B prices of $900 and $545 respectively, the original five-case inputs yield $8,580 purchase cash at $10,000 opening cash and $1,000 reserve; $8,000 opening cash cannot fund that batch. The small $100/$110 tutorial remains available in a disclosure.
+
+This adapter supports distinct selected NDCs and unopened whole-package stock with exact package-cost precision. Shared-NDC cohorts and partial stock require the source-level backend portfolio request. The example derives collection dates at 45/90 days after service; production integrations must supply verified payment and receipt timing rather than treating a quote as proof of those terms. The explicit financing-day assumptions remain separate from calendar settlement.
+
+## Supplier and procedure workbenches — 0.4
+
+Open `#procedure` to test five selected infusion examples with drug and administration collections, direct operating costs, overhead, stock, financing and a cash reserve. Open `#supplier` to compare three transparent supplier models on fictional history, inspect chronological baseline errors and export a reproducible draft. The procedure workbench can use the Ruxience forecast, subject to matching dates and quantity. It cannot convert an exploratory forecast into a current firm quote. See [SUPPLIER_PROCEDURE.md](SUPPLIER_PROCEDURE.md) for the exact schemas and private prospective trial.
+
+The 0.4 practice-desk design uses a forest/ivory palette, serif page titles, a single purchasing ledger and exception queue, and contextual local links. The quote book includes drug/supplier search and a needs-review filter. Research and forecast claims stay outside the main purchasing workflow.

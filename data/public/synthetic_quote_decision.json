@@ -1,0 +1,60 @@
+{
+  "best_obtainable_quote_id": "B",
+  "algorithm_version": "marginguard-1.0",
+  "case_id": "SYNTHETIC-MARKET-1",
+  "decision_date": "2026-10-05",
+  "service_date": "2026-10-15",
+  "ndc": "00000111122",
+  "decision": "eligible_quote",
+  "recommended_quote_id": "B",
+  "quotes": [
+    {
+      "quote_id": "A",
+      "supplier": "SYNTHETIC-A",
+      "eligible": false,
+      "reasons": [
+        "downside_below_minimum"
+      ],
+      "packages_to_buy": "1",
+      "purchase_cash": "900.00",
+      "consumed_inventory_cost": "900.00",
+      "base_collectible": "1000.00",
+      "downside_collectible": "850.00",
+      "base_contribution": "100.00",
+      "downside_contribution": "-50.00",
+      "financing_cost": "0.00",
+      "downside_financing_cost": "0.00",
+      "base_economic_contribution": "100.00",
+      "downside_economic_contribution": "-50.00",
+      "unallocated_purchase_units": "0"
+    },
+    {
+      "quote_id": "B",
+      "supplier": "SYNTHETIC-B",
+      "eligible": true,
+      "reasons": [],
+      "packages_to_buy": "1",
+      "purchase_cash": "800.00",
+      "consumed_inventory_cost": "800.00",
+      "base_collectible": "1000.00",
+      "downside_collectible": "850.00",
+      "base_contribution": "200.00",
+      "downside_contribution": "50.00",
+      "financing_cost": "0.00",
+      "downside_financing_cost": "0.00",
+      "base_economic_contribution": "200.00",
+      "downside_economic_contribution": "50.00",
+      "unallocated_purchase_units": "0"
+    }
+  ],
+  "assumptions": {
+    "net_collectible_per_unit": "100",
+    "downside_net_collectible_per_unit": "85",
+    "minimum_contribution": "0",
+    "capital_limit": "1500",
+    "annual_cost_of_capital": "0",
+    "base_capital_days": "0",
+    "downside_capital_days": "0",
+    "financing_explicitly_supplied": false
+  }
+}

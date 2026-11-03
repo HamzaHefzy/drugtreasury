@@ -1,0 +1,9 @@
+{
+  "claim_id": "SYNTHETIC-CLAIM-1",
+  "line_id": "SYNTHETIC-LINE-1",
+  "service_date": "2026-10-15",
+  "code": "J9999",
+  "billed_units": "10",
+  "charge": "1500.00",
+  "allocations": [{"invoice_line_id": "SYNTHETIC-INVOICE-1", "consumed_units": "10"}]
+}

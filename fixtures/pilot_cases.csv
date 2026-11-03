@@ -1,0 +1,4 @@
+case_id,decision_date,service_date,ndc,billable_units,consumed_units,units_per_package,available_inventory_units,inventory_cost_per_unit,net_collectible_per_unit,downside_net_collectible_per_unit,minimum_contribution,capital_limit
+SYNTHETIC-OUTCOME-1,2026-10-05,2026-10-15,00000111122,10,10,10,0,0,100,75,0,1500
+SYNTHETIC-OUTCOME-2,2026-10-05,2026-10-15,00000111122,10,10,10,0,0,80,75,0,1500
+SYNTHETIC-OUTCOME-3,2026-10-05,2026-10-15,00000111122,10,10,10,0,0,95,75,0,1500

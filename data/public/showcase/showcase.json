@@ -1,0 +1,112 @@
+{
+  "data_type": "SYNTHETIC PRACTICE DATA; NO VALIDATED SAVINGS CLAIM",
+  "invoice_to_cash": {
+    "claim_id": "SYNTHETIC-CLAIM-1",
+    "line_id": "SYNTHETIC-LINE-1",
+    "cost": "900.00",
+    "cms_benchmark": "1201.23",
+    "benchmark_contribution": "301.23",
+    "remittance_status": "matched",
+    "payer_cash": "800.00",
+    "payer_cash_contribution": "-100.00",
+    "patient_receivable": "200.00"
+  },
+  "renamed_remittance_deduplicated": true,
+  "global_purchase_plan": {
+    "algorithm_version": "portfolio-exact-1.0",
+    "scheduled_cases": 2,
+    "capital_limit": "140.00",
+    "excluded_resources": [],
+    "package_policy": "Whole packages dedicated to a single case; excess units costed as waste.",
+    "no_clinical_schedule_changes": true,
+    "status": "optimal",
+    "optimal": true,
+    "plan": [
+      {
+        "case_id": "early",
+        "service_date": "2026-10-10",
+        "allocations": [
+          {
+            "resource_id": "quote:early-only",
+            "packages": 1,
+            "cost": "80.00"
+          }
+        ],
+        "required_packages": 1,
+        "package_rounding_waste_units": "0",
+        "acquisition_cost": "80.00",
+        "purchase_cash": "80.00",
+        "financing_cost": "0.00",
+        "base_economic_contribution": "20.00",
+        "downside_economic_contribution": "20.00"
+      },
+      {
+        "case_id": "late",
+        "service_date": "2026-10-20",
+        "allocations": [
+          {
+            "resource_id": "quote:cheap",
+            "packages": 1,
+            "cost": "60.00"
+          }
+        ],
+        "required_packages": 1,
+        "package_rounding_waste_units": "0",
+        "acquisition_cost": "60.00",
+        "purchase_cash": "60.00",
+        "financing_cost": "0.00",
+        "base_economic_contribution": "10.00",
+        "downside_economic_contribution": "10.00"
+      }
+    ],
+    "states_explored": 4,
+    "total_economic_cost": "140.00",
+    "purchase_cash": "140.00",
+    "capital_remaining": "0.00",
+    "base_economic_contribution": "30.00",
+    "contract_evidence_by_case": {
+      "early": {
+        "mapping_source_id": 2,
+        "mapping_sha256": "d8ea9c5d932e4a049301a930f538016cad9def8946c7bac4eff6a0f0172a35c9",
+        "contract_id": "SYNTHETIC-early",
+        "source_reference": "SYNTHETIC signed schedule",
+        "known_on": "2026-09-01",
+        "contract_sha256": "a52bd0f108409c85c60a8c841c5b7db4f4ae5d4ebecbf4eccfb0925b1761d2d5",
+        "rate_basis": "fixed_per_unit",
+        "allowed_per_unit": "10",
+        "scope": "Explicit allowed-amount and collection scenarios; coverage/deductible verification remains external."
+      },
+      "late": {
+        "mapping_source_id": 2,
+        "mapping_sha256": "d8ea9c5d932e4a049301a930f538016cad9def8946c7bac4eff6a0f0172a35c9",
+        "contract_id": "SYNTHETIC-late",
+        "source_reference": "SYNTHETIC signed schedule",
+        "known_on": "2026-09-01",
+        "contract_sha256": "fa92232bdca37f67cede0e15d9ddac3f335323665306dcc2d199d3c8e714135f",
+        "rate_basis": "fixed_per_unit",
+        "allowed_per_unit": "7",
+        "scope": "Explicit allowed-amount and collection scenarios; coverage/deductible verification remains external."
+      }
+    }
+  },
+  "changed_margin_alerts": [
+    {
+      "case_id": "SYNTHETIC-MARKET-1",
+      "kind": "risk_started",
+      "decision": "manual_review",
+      "recommended_quote_id": null,
+      "review_quote_id": "A",
+      "base_contribution": "100.00",
+      "downside_contribution": "-50.00",
+      "base_economic_contribution": "100.00",
+      "downside_economic_contribution": "-50.00",
+      "reasons": [
+        "downside_below_minimum"
+      ],
+      "requires_human_review": true
+    }
+  ],
+  "cash_ledger_balance_cents": 80000,
+  "journal_balance_cents": 0,
+  "monitor_replayed": false
+}

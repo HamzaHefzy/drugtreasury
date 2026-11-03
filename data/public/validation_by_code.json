@@ -1,0 +1,100 @@
+[
+  {
+    "hcpcs": "J0129",
+    "observations": 8,
+    "model_mape_percent": "1.1492",
+    "baseline_mape_percent": "1.1775",
+    "beats_baseline": true
+  },
+  {
+    "hcpcs": "J0490",
+    "observations": 8,
+    "model_mape_percent": "0.9403",
+    "baseline_mape_percent": "0.9224",
+    "beats_baseline": false
+  },
+  {
+    "hcpcs": "J0717",
+    "observations": 8,
+    "model_mape_percent": "8.6749",
+    "baseline_mape_percent": "8.7856",
+    "beats_baseline": true
+  },
+  {
+    "hcpcs": "J1602",
+    "observations": 8,
+    "model_mape_percent": "2.8815",
+    "baseline_mape_percent": "2.6131",
+    "beats_baseline": false
+  },
+  {
+    "hcpcs": "J1745",
+    "observations": 8,
+    "model_mape_percent": "3.0227",
+    "baseline_mape_percent": "2.9188",
+    "beats_baseline": false
+  },
+  {
+    "hcpcs": "J3262",
+    "observations": 8,
+    "model_mape_percent": "1.0099",
+    "baseline_mape_percent": "1.4411",
+    "beats_baseline": true
+  },
+  {
+    "hcpcs": "J3358",
+    "observations": 8,
+    "model_mape_percent": "3.5927",
+    "baseline_mape_percent": "4.0705",
+    "beats_baseline": true
+  },
+  {
+    "hcpcs": "J9312",
+    "observations": 8,
+    "model_mape_percent": "0.5265",
+    "baseline_mape_percent": "0.8783",
+    "beats_baseline": true
+  },
+  {
+    "hcpcs": "Q5103",
+    "observations": 8,
+    "model_mape_percent": "11.3727",
+    "baseline_mape_percent": "12.3898",
+    "beats_baseline": true
+  },
+  {
+    "hcpcs": "Q5104",
+    "observations": 8,
+    "model_mape_percent": "5.1924",
+    "baseline_mape_percent": "4.7842",
+    "beats_baseline": false
+  },
+  {
+    "hcpcs": "Q5115",
+    "observations": 8,
+    "model_mape_percent": "6.8348",
+    "baseline_mape_percent": "6.3983",
+    "beats_baseline": false
+  },
+  {
+    "hcpcs": "Q5119",
+    "observations": 8,
+    "model_mape_percent": "41.2810",
+    "baseline_mape_percent": "41.0258",
+    "beats_baseline": false
+  },
+  {
+    "hcpcs": "Q5121",
+    "observations": 8,
+    "model_mape_percent": "6.8705",
+    "baseline_mape_percent": "8.1411",
+    "beats_baseline": true
+  },
+  {
+    "hcpcs": "Q5123",
+    "observations": 8,
+    "model_mape_percent": "9.0588",
+    "baseline_mape_percent": "11.3871",
+    "beats_baseline": true
+  }
+]

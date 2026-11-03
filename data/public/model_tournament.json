@@ -1,0 +1,1278 @@
+{
+  "experiment_version": "cms-tournament-1.0",
+  "candidate_count": 10,
+  "selection_rule": "Lowest code-equal MAPE on 2024 only; deterministic model-name tie-break.",
+  "selected_model": "half_median_return_4",
+  "selected_model_evaluation": {
+    "observations": 112,
+    "codes": 14,
+    "macro_mape_percent": "7.3149",
+    "drop_5pct_precision": "0.5",
+    "drop_5pct_recall": "0.04545454545454545454545454545",
+    "drop_5pct_true_positives": 1,
+    "drop_5pct_false_positives": 1,
+    "drop_5pct_false_negatives": 21
+  },
+  "baseline_evaluation": {
+    "observations": 112,
+    "codes": 14,
+    "macro_mape_percent": "7.6381",
+    "drop_5pct_precision": null,
+    "drop_5pct_recall": "0",
+    "drop_5pct_true_positives": 0,
+    "drop_5pct_false_positives": 0,
+    "drop_5pct_false_negatives": 22
+  },
+  "evaluation_beats_no_change": true,
+  "independent_prospective_validation": false,
+  "limitations": [
+    "Historical files contain later revisions; publication vintages are not reconstructed.",
+    "Candidate families were specified after earlier research examined this dataset; evaluation is not a fresh unseen experiment.",
+    "Four selection quarters and eight evaluation quarters per code are a small, correlated sample.",
+    "CMS benchmark forecasts do not establish actual clinic acquisition costs, payer collections or avoided losses."
+  ],
+  "leaderboard": [
+    {
+      "model": "half_median_return_4",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "3.4611",
+        "drop_5pct_precision": "0.3333333333333333333333333333",
+        "drop_5pct_recall": "0.3333333333333333333333333333",
+        "drop_5pct_true_positives": 2,
+        "drop_5pct_false_positives": 4,
+        "drop_5pct_false_negatives": 4
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "7.3149",
+        "drop_5pct_precision": "0.5",
+        "drop_5pct_recall": "0.04545454545454545454545454545",
+        "drop_5pct_true_positives": 1,
+        "drop_5pct_false_positives": 1,
+        "drop_5pct_false_negatives": 21
+      }
+    },
+    {
+      "model": "theil_sen_damped_4",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "3.4956",
+        "drop_5pct_precision": "0.25",
+        "drop_5pct_recall": "0.3333333333333333333333333333",
+        "drop_5pct_true_positives": 2,
+        "drop_5pct_false_positives": 6,
+        "drop_5pct_false_negatives": 4
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "7.1530",
+        "drop_5pct_precision": "0.5714285714285714285714285714",
+        "drop_5pct_recall": "0.1818181818181818181818181818",
+        "drop_5pct_true_positives": 4,
+        "drop_5pct_false_positives": 3,
+        "drop_5pct_false_negatives": 18
+      }
+    },
+    {
+      "model": "no_change",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "4.0033",
+        "drop_5pct_precision": null,
+        "drop_5pct_recall": "0",
+        "drop_5pct_true_positives": 0,
+        "drop_5pct_false_positives": 0,
+        "drop_5pct_false_negatives": 6
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "7.6381",
+        "drop_5pct_precision": null,
+        "drop_5pct_recall": "0",
+        "drop_5pct_true_positives": 0,
+        "drop_5pct_false_positives": 0,
+        "drop_5pct_false_negatives": 22
+      }
+    },
+    {
+      "model": "half_last_return",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "4.0278",
+        "drop_5pct_precision": "0",
+        "drop_5pct_recall": "0",
+        "drop_5pct_true_positives": 0,
+        "drop_5pct_false_positives": 4,
+        "drop_5pct_false_negatives": 6
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "8.0642",
+        "drop_5pct_precision": "0.3333333333333333333333333333",
+        "drop_5pct_recall": "0.1363636363636363636363636364",
+        "drop_5pct_true_positives": 3,
+        "drop_5pct_false_positives": 6,
+        "drop_5pct_false_negatives": 19
+      }
+    },
+    {
+      "model": "median_return_8",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "4.0935",
+        "drop_5pct_precision": "0.2631578947368421052631578947",
+        "drop_5pct_recall": "0.8333333333333333333333333333",
+        "drop_5pct_true_positives": 5,
+        "drop_5pct_false_positives": 14,
+        "drop_5pct_false_negatives": 1
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "7.7310",
+        "drop_5pct_precision": "0.3636363636363636363636363636",
+        "drop_5pct_recall": "0.1818181818181818181818181818",
+        "drop_5pct_true_positives": 4,
+        "drop_5pct_false_positives": 7,
+        "drop_5pct_false_negatives": 18
+      }
+    },
+    {
+      "model": "median_return_4",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "4.1009",
+        "drop_5pct_precision": "0.2352941176470588235294117647",
+        "drop_5pct_recall": "0.6666666666666666666666666667",
+        "drop_5pct_true_positives": 4,
+        "drop_5pct_false_positives": 13,
+        "drop_5pct_false_negatives": 2
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "7.5528",
+        "drop_5pct_precision": "0.3636363636363636363636363636",
+        "drop_5pct_recall": "0.1818181818181818181818181818",
+        "drop_5pct_true_positives": 4,
+        "drop_5pct_false_positives": 7,
+        "drop_5pct_false_negatives": 18
+      }
+    },
+    {
+      "model": "linear_level_4",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "4.4612",
+        "drop_5pct_precision": "0.2777777777777777777777777778",
+        "drop_5pct_recall": "0.8333333333333333333333333333",
+        "drop_5pct_true_positives": 5,
+        "drop_5pct_false_positives": 13,
+        "drop_5pct_false_negatives": 1
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "6.2284",
+        "drop_5pct_precision": "0.5789473684210526315789473684",
+        "drop_5pct_recall": "0.5",
+        "drop_5pct_true_positives": 11,
+        "drop_5pct_false_positives": 8,
+        "drop_5pct_false_negatives": 11
+      }
+    },
+    {
+      "model": "last_return",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "4.9057",
+        "drop_5pct_precision": "0.1",
+        "drop_5pct_recall": "0.1666666666666666666666666667",
+        "drop_5pct_true_positives": 1,
+        "drop_5pct_false_positives": 9,
+        "drop_5pct_false_negatives": 5
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "9.6365",
+        "drop_5pct_precision": "0.2631578947368421052631578947",
+        "drop_5pct_recall": "0.2272727272727272727272727273",
+        "drop_5pct_true_positives": 5,
+        "drop_5pct_false_positives": 14,
+        "drop_5pct_false_negatives": 17
+      }
+    },
+    {
+      "model": "mean_level_3",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "6.9137",
+        "drop_5pct_precision": null,
+        "drop_5pct_recall": "0",
+        "drop_5pct_true_positives": 0,
+        "drop_5pct_false_positives": 0,
+        "drop_5pct_false_negatives": 6
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "9.9675",
+        "drop_5pct_precision": "0.2222222222222222222222222222",
+        "drop_5pct_recall": "0.1818181818181818181818181818",
+        "drop_5pct_true_positives": 4,
+        "drop_5pct_false_positives": 14,
+        "drop_5pct_false_negatives": 18
+      }
+    },
+    {
+      "model": "ewma_03",
+      "selection_2024": {
+        "observations": 56,
+        "codes": 14,
+        "macro_mape_percent": "13.7925",
+        "drop_5pct_precision": null,
+        "drop_5pct_recall": "0",
+        "drop_5pct_true_positives": 0,
+        "drop_5pct_false_positives": 0,
+        "drop_5pct_false_negatives": 6
+      },
+      "evaluation_2025_2026": {
+        "observations": 112,
+        "codes": 14,
+        "macro_mape_percent": "12.6918",
+        "drop_5pct_precision": "0.07692307692307692307692307692",
+        "drop_5pct_recall": "0.04545454545454545454545454545",
+        "drop_5pct_true_positives": 1,
+        "drop_5pct_false_positives": 12,
+        "drop_5pct_false_negatives": 21
+      }
+    }
+  ],
+  "selected_model_predictions": [
+    {
+      "hcpcs": "J0129",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "43.48272866378317910214585077",
+      "actual": "43.797",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "43.81512984685163180546242884",
+      "actual": "43.377",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "43.39495598709690693028161235",
+      "actual": "44.494",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "44.51241837125411570546487908",
+      "actual": "44.109",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "44.10497519836265394391214153",
+      "actual": "44.769",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "44.83962400032143613044277504",
+      "actual": "44.718",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "44.87254263106828068503128684",
+      "actual": "45.859",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "46.01748585621361160908023130",
+      "actual": "45.937",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "54.16304936017153496797542042",
+      "actual": "54.908",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "55.10726026291016458181644222",
+      "actual": "54.968",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "54.98987443696740182832490654",
+      "actual": "56.006",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "56.21755729252941870676932252",
+      "actual": "56.068",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "56.27999175674467810860198707",
+      "actual": "57.156",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "57.44164766111717670351898436",
+      "actual": "57.189",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "57.47481258470904574318614313",
+      "actual": "58.296",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "58.59424078496816655960803386",
+      "actual": "58.333",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "4.589808531883341571922886802",
+      "actual": "3.898",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "3.823743792318569014473094299",
+      "actual": "3.984",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "3.969787494607295729688368270",
+      "actual": "4.486",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "4.560073093921939437708238724",
+      "actual": "3.913",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "3.809630160058989749078542513",
+      "actual": "3.867",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "3.876964205270429690824168614",
+      "actual": "3.790",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "3.759994794823353107221979793",
+      "actual": "3.444",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "3.348252535867734084428623772",
+      "actual": "3.140",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "10.87722601819695291157158579",
+      "actual": "10.536",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "10.32454534483991854741605657",
+      "actual": "10.769",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "10.60674070273549108914565847",
+      "actual": "11.029",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "11.02450003750177804757354105",
+      "actual": "11.039",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "11.10253318455691087891224577",
+      "actual": "11.631",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "11.76550678387919978695280535",
+      "actual": "11.287",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "11.35768504918119908444886026",
+      "actual": "11.035",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "10.97590793398539027279764377",
+      "actual": "10.978",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "32.11466637648716992082245160",
+      "actual": "30.525",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "30.41740579976547556063372864",
+      "actual": "30.523",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "30.53117380371769118572187625",
+      "actual": "31.179",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "31.30534111829528803698545395",
+      "actual": "31.090",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "31.06730425759069076686703936",
+      "actual": "32.423",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "32.59667760581130760995125573",
+      "actual": "31.041",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "31.18563169240528897012923035",
+      "actual": "31.479",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "31.56758099912772767829407224",
+      "actual": "29.856",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "5.926624310493428140486964017",
+      "actual": "5.966",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "5.947991357190309871013148634",
+      "actual": "5.881",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "5.861039171246366107034123704",
+      "actual": "5.786",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "5.766361612792292857558143131",
+      "actual": "5.708",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "5.668431833332773259786792748",
+      "actual": "5.609",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "5.566370033267641500555519992",
+      "actual": "5.530",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "5.488195657536444649875105077",
+      "actual": "5.408",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "5.365508552365348362071518107",
+      "actual": "5.325",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "12.98940376999534089144277062",
+      "actual": "12.759",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "12.74944769800045268069564945",
+      "actual": "12.808",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "12.84242610253001511127700851",
+      "actual": "13.290",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "13.32572165073578238826291717",
+      "actual": "12.993",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "12.95337040027053426927886232",
+      "actual": "12.490",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "12.43221125728627444319833015",
+      "actual": "11.624",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "11.44655736450552728600692959",
+      "actual": "11.356",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "11.18063809299294993349428611",
+      "actual": "10.249",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "76.98458782657267874128162574",
+      "actual": "76.730",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "76.49595081584425605974204782",
+      "actual": "76.433",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "76.19985675364816920910027291",
+      "actual": "75.931",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "75.71810060490982189790569947",
+      "actual": "75.220",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "74.95444601477710434404275622",
+      "actual": "74.765",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "74.52917685584572485995862731",
+      "actual": "74.158",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "73.88571748479699253895070813",
+      "actual": "73.278",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "72.95772867033275888689020437",
+      "actual": "72.094",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "13.57503681545991069322315281",
+      "actual": "11.550",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "10.99983203885319259627366825",
+      "actual": "15.912",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "16.86055405472222313347728608",
+      "actual": "19.679",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "22.20709264639370754662224339",
+      "actual": "19.990",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "21.25208472286603965491283414",
+      "actual": "24.220",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "26.93473121851901315162357447",
+      "actual": "26.035",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "27.90004241785942517088436871",
+      "actual": "27.710",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "28.67482436094887194507425610",
+      "actual": "28.456",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "26.76168003611945770050554972",
+      "actual": "26.263",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "25.84924997438320373571673161",
+      "actual": "27.845",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "27.45757723181426853073093942",
+      "actual": "25.053",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "24.26980266022768436657131016",
+      "actual": "26.999",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "27.17738034573859835038637945",
+      "actual": "27.754",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "28.36598148502856617778500831",
+      "actual": "26.803",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "26.76077634653993400928327134",
+      "actual": "26.615",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "26.75439512071778946650674921",
+      "actual": "25.649",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "33.17979196525079997889582177",
+      "actual": "31.833",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "31.39008989541716424505740889",
+      "actual": "34.759",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "35.49468538340828296822199202",
+      "actual": "31.180",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "30.74617544495043449127917598",
+      "actual": "29.379",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "28.56974471786832868189488158",
+      "actual": "30.145",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "29.90618874668788021517291622",
+      "actual": "31.278",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "31.03021302434577931232968896",
+      "actual": "34.563",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "35.11305330571474403211666434",
+      "actual": "35.988",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "22.10651678491510064485385421",
+      "actual": "23.589",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "23.84217938391039685413675825",
+      "actual": "24.943",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "25.62109664381902290931969300",
+      "actual": "26.503",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "27.29770724728322752313444987",
+      "actual": "27.845",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "28.60198997903783397786981725",
+      "actual": "13.270",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "13.62840748098576979840887782",
+      "actual": "13.686",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "13.96651059764572584963650729",
+      "actual": "16.160",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "16.49121812494190630791509264",
+      "actual": "5.792",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "20.86022056196845919040699819",
+      "actual": "19.825",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "19.25470994583698906355010822",
+      "actual": "19.749",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "19.27415014632465725860833218",
+      "actual": "20.886",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "20.72309501242339473084910759",
+      "actual": "20.405",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "20.26796346732257825734827350",
+      "actual": "23.811",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "24.13089478351227195119685215",
+      "actual": "28.040",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "29.61369177936844224222519947",
+      "actual": "30.830",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "32.88343666541584273665128508",
+      "actual": "34.686",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2025-01-01",
+      "training_through": "2024-10-01",
+      "predicted": "37.98772687889733738341684443",
+      "actual": "36.776",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2025-04-01",
+      "training_through": "2025-01-01",
+      "predicted": "36.15051478065282648758022696",
+      "actual": "33.087",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2025-07-01",
+      "training_through": "2025-04-01",
+      "predicted": "32.33310874015897848033728812",
+      "actual": "29.917",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2025-10-01",
+      "training_through": "2025-07-01",
+      "predicted": "28.83870659279182747774783819",
+      "actual": "26.509",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2026-01-01",
+      "training_through": "2025-10-01",
+      "predicted": "25.20927694440569002667366833",
+      "actual": "20.896",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2026-04-01",
+      "training_through": "2026-01-01",
+      "predicted": "19.77688781606924106298908381",
+      "actual": "20.257",
+      "predicted_drop_5pct": true,
+      "actual_drop_5pct": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2026-07-01",
+      "training_through": "2026-04-01",
+      "predicted": "19.19490935242363282796712981",
+      "actual": "18.533",
+      "predicted_drop_5pct": true,
+      "actual_drop_5pct": true
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2026-10-01",
+      "training_through": "2026-07-01",
+      "predicted": "17.61088341148098391365046131",
+      "actual": "21.083",
+      "predicted_drop_5pct": false,
+      "actual_drop_5pct": false
+    }
+  ],
+  "input_sha256": "26d23236b09da05668e04248126b31fb1d0f5f452f22c237b61d4b67e671ba48",
+  "algorithm_sha256": "bcc5a9b8033627842b3c6cc0cdcc71b1d5c687053e3554b2c638938623fb9d80"
+}

@@ -1,0 +1,98 @@
+{
+  "run_id": "deteriorated",
+  "input_sha256": "6d733af442a7e45043c4d3f522d721eaa79b111166ba7e494a92085f4345307d",
+  "replayed": false,
+  "alerts": [
+    {
+      "case_id": "SYNTHETIC-MARKET-1",
+      "kind": "risk_started",
+      "decision": "manual_review",
+      "recommended_quote_id": null,
+      "review_quote_id": "A",
+      "base_contribution": "100.00",
+      "downside_contribution": "-50.00",
+      "base_economic_contribution": "100.00",
+      "downside_economic_contribution": "-50.00",
+      "reasons": [
+        "downside_below_minimum"
+      ],
+      "requires_human_review": true
+    }
+  ],
+  "reports": [
+    {
+      "best_obtainable_quote_id": "A",
+      "algorithm_version": "marginguard-1.0",
+      "case_id": "SYNTHETIC-MARKET-1",
+      "decision_date": "2026-10-05",
+      "service_date": "2026-10-15",
+      "ndc": "00000111122",
+      "decision": "manual_review",
+      "recommended_quote_id": null,
+      "quotes": [
+        {
+          "quote_id": "A",
+          "supplier": "SYNTHETIC-A",
+          "eligible": false,
+          "reasons": [
+            "downside_below_minimum"
+          ],
+          "packages_to_buy": "1",
+          "purchase_cash": "900.00",
+          "consumed_inventory_cost": "900.00",
+          "base_collectible": "1000.00",
+          "downside_collectible": "850.00",
+          "base_contribution": "100.00",
+          "downside_contribution": "-50.00",
+          "financing_cost": "0.00",
+          "downside_financing_cost": "0.00",
+          "base_economic_contribution": "100.00",
+          "downside_economic_contribution": "-50.00",
+          "unallocated_purchase_units": "0"
+        },
+        {
+          "quote_id": "B",
+          "supplier": "SYNTHETIC-B",
+          "eligible": false,
+          "reasons": [
+            "downside_below_minimum"
+          ],
+          "packages_to_buy": "1",
+          "purchase_cash": "950.00",
+          "consumed_inventory_cost": "950.00",
+          "base_collectible": "1000.00",
+          "downside_collectible": "850.00",
+          "base_contribution": "50.00",
+          "downside_contribution": "-100.00",
+          "financing_cost": "0.00",
+          "downside_financing_cost": "0.00",
+          "base_economic_contribution": "50.00",
+          "downside_economic_contribution": "-100.00",
+          "unallocated_purchase_units": "0"
+        }
+      ],
+      "assumptions": {
+        "net_collectible_per_unit": "100",
+        "downside_net_collectible_per_unit": "85",
+        "minimum_contribution": "0",
+        "capital_limit": "1500",
+        "annual_cost_of_capital": "0",
+        "base_capital_days": "0",
+        "downside_capital_days": "0",
+        "financing_explicitly_supplied": false
+      },
+      "review_quote_id": "A",
+      "selected_base_contribution": "100.00",
+      "selected_downside_contribution": "-50.00",
+      "selected_base_economic_contribution": "100.00",
+      "selected_downside_economic_contribution": "-50.00"
+    }
+  ],
+  "summary": {
+    "scheduled_cases": 1,
+    "manual_review_cases": 1,
+    "purchase_cash_for_eligible_cases": "0",
+    "base_contribution_for_eligible_cases": "0",
+    "scope": "Sum of independently reserved case inputs; not a shared-inventory or shared-capital optimizer."
+  }
+}

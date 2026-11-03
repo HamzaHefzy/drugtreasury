@@ -1,0 +1,26 @@
+name: backend-tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python -m drugtreasury --db /tmp/demo.sqlite3 demo
+      - run: python -m drugtreasury evaluate fixtures/market_case.json
+      - run: python -m drugtreasury backtest fixtures/backtest.json
+      - run: python -m drugtreasury pilot fixtures/pilot_cases.csv fixtures/pilot_quotes.csv /tmp/pilot --outcomes fixtures/pilot_outcomes.csv
+      - run: python -m drugtreasury showcase /tmp/showcase
+      - run: python -m drugtreasury compare-models data/public/cms_history.csv /tmp/research
+      - run: python -m drugtreasury build-demo /tmp/demo-dist
+      - run: python -m drugtreasury --db /tmp/demo.sqlite3 backtest-collections fixtures/collection_validation.json fixtures/collection_episodes.json --as-of 2026-11-02
+      - run: python -m drugtreasury cash-calendar fixtures/cash_calendar.json
+      - run: python -m drugtreasury plan-portfolio fixtures/funded_portfolio.json
+      - run: python -m drugtreasury purchase-review fixtures/purchase_review.json
+      - run: python -m drugtreasury decline-research data/public/cms_history.csv /tmp/decline-research.json

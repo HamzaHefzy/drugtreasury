@@ -1,0 +1,926 @@
+{
+  "version": "decline-logistic-shadow-1.0",
+  "observations": 112,
+  "true_positives": 17,
+  "false_positives": 32,
+  "false_negatives": 5,
+  "recall": "0.7727272727272727272727272727",
+  "precision": "0.3469387755102040816326530612",
+  "threshold": 0.1,
+  "regularization": 1.0,
+  "features": [
+    "last_return",
+    "previous_return",
+    "mean_4",
+    "min_4",
+    "min_8",
+    "volatility_8",
+    "large_drop_fraction_8",
+    "negative_fraction_4"
+  ],
+  "independent_validation": false,
+  "operational_approval": false,
+  "limitations": [
+    "Challenger designed after exploration of these outcomes; retrospective comparisons are not a new held-out test.",
+    "Labeled training samples precede each target quarter; source files still contain later revisions.",
+    "Higher specificity may miss additional declines; scores are not calibrated probabilities."
+  ],
+  "rows": [
+    {
+      "hcpcs": "J0129",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.02216121,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.02007048,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.0797213,
+      "warning": false,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.04845307,
+      "warning": false,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.02932459,
+      "warning": false,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.03505246,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.01832221,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.03845118,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.7155575,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.2320926,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.12299734,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.60983521,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.39494466,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2025-01-01",
+      "trained_through": "2024-10-01",
+      "score": 0.07040754,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.05295492,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.03854972,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.098621,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.09295607,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.06503343,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.04841953,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.04667889,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.06268865,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.08032909,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.36406626,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.30574742,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.10393126,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.2570986,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2025-04-01",
+      "trained_through": "2025-01-01",
+      "score": 0.12056682,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.04327728,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.02783759,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.48101426,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.13939668,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.12307945,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.04455735,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.05003196,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.06953169,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.9180503,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.22528644,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.35942342,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.14250708,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.31429908,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2025-07-01",
+      "trained_through": "2025-04-01",
+      "score": 0.14043642,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.05566803,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.03188249,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.1433222,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.07085267,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.08477095,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.0537612,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.04430583,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.07424371,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.0354435,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.10676996,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.11899575,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.04633248,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.18405783,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2025-10-01",
+      "trained_through": "2025-07-01",
+      "score": 0.25788838,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.04499152,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.03139761,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.10860181,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.06821091,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.09457446,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.06870098,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.04584568,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.07395036,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.08511353,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.28335379,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.36301509,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.03467014,
+      "warning": false,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.1101302,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2026-01-01",
+      "trained_through": "2025-10-01",
+      "score": 0.30999638,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.06149222,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.04521352,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.35959358,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.06884874,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.08433151,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.07519662,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.07615894,
+      "warning": false,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.07265125,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.16569836,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.1052214,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.32416058,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.64266876,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.16580128,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2026-04-01",
+      "trained_through": "2026-01-01",
+      "score": 0.52628529,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.05526496,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.03893792,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.18491439,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.052566,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.06539531,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.08811085,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.12003722,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.08203616,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.02204815,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.11368798,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.16646291,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.95047831,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.05706908,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2026-07-01",
+      "trained_through": "2026-04-01",
+      "score": 0.66247944,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J0129",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.0630133,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0490",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.03777349,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J0717",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.2473695,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J1602",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.08989103,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J1745",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.10194969,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J3262",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.09840932,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "J3358",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.16921643,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "J9312",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.09635203,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5103",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.04434413,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5104",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.12812527,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5115",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.13730779,
+      "warning": true,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5119",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.19054975,
+      "warning": true,
+      "actual_large_decline": true
+    },
+    {
+      "hcpcs": "Q5121",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.04291288,
+      "warning": false,
+      "actual_large_decline": false
+    },
+    {
+      "hcpcs": "Q5123",
+      "quarter": "2026-10-01",
+      "trained_through": "2026-07-01",
+      "score": 0.43778856,
+      "warning": true,
+      "actual_large_decline": false
+    }
+  ]
+}

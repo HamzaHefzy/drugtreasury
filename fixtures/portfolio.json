@@ -1,0 +1,51 @@
+{
+  "decision_date": "2026-10-05",
+  "capital_limit": "140",
+  "cases": [
+    {
+      "ndc": "00000111122",
+      "units_per_package": "10",
+      "consumed_units": "10",
+      "billable_units": "10",
+      "minimum_contribution": "0",
+      "case_id": "early",
+      "service_date": "2026-10-10",
+      "net_collectible_per_unit": "10",
+      "downside_net_collectible_per_unit": "10"
+    },
+    {
+      "ndc": "00000111122",
+      "units_per_package": "10",
+      "consumed_units": "10",
+      "billable_units": "10",
+      "minimum_contribution": "0",
+      "case_id": "late",
+      "service_date": "2026-10-20",
+      "net_collectible_per_unit": "7",
+      "downside_net_collectible_per_unit": "7"
+    }
+  ],
+  "quotes": [
+    {
+      "ndc": "00000111122",
+      "units_per_package": "10",
+      "available_packages": "1",
+      "quoted_date": "2026-10-01",
+      "valid_through": "2026-10-08",
+      "available_date": "2026-10-05",
+      "quote_id": "cheap",
+      "landed_cost_per_package": "60"
+    },
+    {
+      "ndc": "00000111122",
+      "units_per_package": "10",
+      "available_packages": "1",
+      "quoted_date": "2026-10-01",
+      "valid_through": "2026-10-08",
+      "available_date": "2026-10-05",
+      "quote_id": "early-only",
+      "landed_cost_per_package": "80",
+      "expiry_date": "2026-10-15"
+    }
+  ]
+}

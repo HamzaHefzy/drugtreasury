@@ -1,0 +1,76 @@
+{
+  "sources": {
+    "prices": {
+      "id": 1,
+      "kind": "prices",
+      "sha256": "508fba376a29e09994d840f42abd3c4c2dab78e91b4d1256fdb064f2cc5d213f",
+      "origin": "https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip#section 508 version of October 2026 Medicare Part B Payment Limit File 091626.csv",
+      "start": "2026-10-01",
+      "end": "2026-12-31",
+      "archive_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "publication_date_operator_verified": "2026-09-17"
+    },
+    "mappings": {
+      "id": 2,
+      "kind": "mappings",
+      "sha256": "5cb78f0c2ee786ba70ddafb76879e754bc867db93c8cb691a2474c10dd437606",
+      "origin": "https://www.cms.gov/files/zip/october-2026-ndc-hcpcs-crosswalk-final.zip#section 508 version of October 2026 ASP NDC-HCPCS Crosswalk 091126.csv",
+      "start": "2026-10-01",
+      "end": "2026-12-31",
+      "archive_sha256": "e6bbf7c61e6d8bbbe83cac1272772ef7e5ff2ff2dc7029a75eede77201ef5ab1",
+      "publication_date_operator_verified": "2026-09-17"
+    }
+  },
+  "products": {
+    "00003218713": {
+      "ndc": "00003218713",
+      "hcpcs": "J0129",
+      "units_per_package": "25",
+      "payment_limit": "45.937",
+      "price_sha256": "508fba376a29e09994d840f42abd3c4c2dab78e91b4d1256fdb064f2cc5d213f",
+      "mapping_sha256": "5cb78f0c2ee786ba70ddafb76879e754bc867db93c8cb691a2474c10dd437606",
+      "effective_start": "2026-10-01",
+      "effective_end": "2026-12-31"
+    },
+    "57894003001": {
+      "ndc": "57894003001",
+      "hcpcs": "J1745",
+      "units_per_package": "10",
+      "payment_limit": "29.856",
+      "price_sha256": "508fba376a29e09994d840f42abd3c4c2dab78e91b4d1256fdb064f2cc5d213f",
+      "mapping_sha256": "5cb78f0c2ee786ba70ddafb76879e754bc867db93c8cb691a2474c10dd437606",
+      "effective_start": "2026-10-01",
+      "effective_end": "2026-12-31"
+    },
+    "50242013501": {
+      "ndc": "50242013501",
+      "hcpcs": "J3262",
+      "units_per_package": "80",
+      "payment_limit": "5.325",
+      "price_sha256": "508fba376a29e09994d840f42abd3c4c2dab78e91b4d1256fdb064f2cc5d213f",
+      "mapping_sha256": "5cb78f0c2ee786ba70ddafb76879e754bc867db93c8cb691a2474c10dd437606",
+      "effective_start": "2026-10-01",
+      "effective_end": "2026-12-31"
+    },
+    "49401010101": {
+      "ndc": "49401010101",
+      "hcpcs": "J0490",
+      "units_per_package": "12",
+      "payment_limit": "58.333",
+      "price_sha256": "508fba376a29e09994d840f42abd3c4c2dab78e91b4d1256fdb064f2cc5d213f",
+      "mapping_sha256": "5cb78f0c2ee786ba70ddafb76879e754bc867db93c8cb691a2474c10dd437606",
+      "effective_start": "2026-10-01",
+      "effective_end": "2026-12-31"
+    },
+    "00069023801": {
+      "ndc": "00069023801",
+      "hcpcs": "Q5119",
+      "units_per_package": "10",
+      "payment_limit": "5.792",
+      "price_sha256": "508fba376a29e09994d840f42abd3c4c2dab78e91b4d1256fdb064f2cc5d213f",
+      "mapping_sha256": "5cb78f0c2ee786ba70ddafb76879e754bc867db93c8cb691a2474c10dd437606",
+      "effective_start": "2026-10-01",
+      "effective_end": "2026-12-31"
+    }
+  }
+}
