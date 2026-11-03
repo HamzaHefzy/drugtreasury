@@ -1,0 +1,2 @@
+invoice_line_id,invoice_date,ndc,packages,cost_per_package
+SYNTHETIC-INVOICE-1,2026-10-05,00000111122,1,900.00
