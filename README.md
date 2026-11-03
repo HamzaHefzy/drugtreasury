@@ -10,9 +10,13 @@ From the repository, run:
 python3 -m drugtreasury web-demo
 ```
 
-Open http://127.0.0.1:8765. The five-view workspace includes editable treatment economics, exact shared-supply purchasing, invoice-to-cash reconciliation and source evidence. See [DEMO.md](DEMO.md) for a three-minute walkthrough. All practice data is fictional; CMS benchmark rates and NDC conversions are real frozen Q4 2026 references.
+Open http://127.0.0.1:8765. The eleven-area workspace includes editable treatment economics, exact shared-supply purchasing, invoice-to-cash reconciliation and source evidence. See [DEMO.md](DEMO.md) for a three-minute walkthrough. All practice data is fictional; CMS benchmark rates and NDC conversions are real frozen Q4 2026 references.
 
-The local demo runs the Python engine directly. `build-demo` produces a hosted static version that executes the **same Python source** through Pyodide in a browser worker; there is no separate JavaScript financial calculator. Initial figures are Python-generated snapshots until the runtime connects. Hosted loading needs the pinned Pyodide CDN; calculations then occur in the browser. The demo cannot open a practice ledger or accept practice file uploads.
+The local demo runs the Python engine directly. `build-demo` produces a hosted static version that executes the **same Python source** through Pyodide in a browser worker; there is no separate JavaScript financial calculator. Initial figures are Python-generated snapshots until the runtime connects. Hosted loading needs the pinned Pyodide CDN; calculations then occur in the browser. The demo cannot open a practice ledger. Quote intake is for example data; keep private practice files in the approved local backend.
+
+## Supplier prediction and procedure economics
+
+Pilot 0.4 adds an exact-context supplier quote predictor, a procedure economics workbench and an append-only local supplier trial. The calculator reports expected/downside profit, full-package waste, staff/supplies/overhead, financing, cash reserve and a conditional package-price ceiling. Quote forecasts remain exploratory and require actual supplier history. See [SUPPLIER_PROCEDURE.md](SUPPLIER_PROCEDURE.md) for runnable examples, clinic CSV fields and prospective test instructions. [MODEL_RESEARCH.md](MODEL_RESEARCH.md) documents the CatBoost/LightGBM research order; neither is a trained or deployed model.
 
 ## Run now
 

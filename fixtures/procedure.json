@@ -1,0 +1,50 @@
+{
+  "procedure_id": "EXAMPLE-RUXIENCE-INFUSION",
+  "decision_date": "2026-11-03",
+  "service_date": "2026-11-17",
+  "ndc": "00069023801",
+  "units_required": "100",
+  "units_per_package": "10",
+  "on_hand_units": "0",
+  "on_hand_cost_per_unit": "0",
+  "evidence_type": "synthetic",
+  "pricing": {
+    "kind": "firm_quote",
+    "source_reference": "FICTIONAL supplier B current quote",
+    "ndc": "00069023801",
+    "units_per_package": "10",
+    "price_per_package": "45.00",
+    "quoted_on": "2026-11-02",
+    "valid_through": "2026-11-05",
+    "delivery_on": "2026-11-08",
+    "available_packages": "50"
+  },
+  "collections": {
+    "base_drug_cash": "550.24",
+    "downside_drug_cash": "463.36",
+    "base_administration_cash": "160",
+    "downside_administration_cash": "128",
+    "source_reference": "FICTIONAL net payer and patient cash; no billing-code entitlement"
+  },
+  "costs": {
+    "staff_minutes": "60",
+    "loaded_hourly_cost": "40",
+    "supplies": "25",
+    "other_variable_cost": "0",
+    "allocated_overhead": "60",
+    "source_reference": "FICTIONAL staffing, supplies and overhead allocation"
+  },
+  "funding": {
+    "annual_rate": ".08",
+    "base_gap_days": "45",
+    "downside_gap_days": "90",
+    "available_cash": "2000",
+    "minimum_reserve": "500",
+    "source_reference": "FICTIONAL cash, reserve and annual financing assumptions"
+  },
+  "minimum_profit": "0",
+  "stock_evidence": {
+    "counted_on": "2026-11-03",
+    "source_reference": "FICTIONAL usable stock count and invoice-backed unit cost"
+  }
+}

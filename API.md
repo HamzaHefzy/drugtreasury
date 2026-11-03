@@ -85,3 +85,17 @@ All require the existing token and an outer `{"request":...}` payload:
 See tests/test_pilot.py for complete synthetic requests. Clinical records remain in clinic control; these routes do not make this application a production EHR, full EDI processor or bank integration.
 
 `POST /v1/purchase-batch` accepts `cases` (current single-case request objects), `capital_limit,opening_cash,minimum_reserve,supplier_due_date,terms_source_reference,collection_source_reference`. It returns the exact funded portfolio result and its complete constructed request. The adapter rejects duplicate NDCs, mixed decision dates, partial-package stock and imprecise invoice package costs rather than invent shared supply or precision. It is a portal planning adapter, not an order API.
+
+## Supplier prediction, procedure economics and private quote trial — 0.4
+
+All routes use the existing bearer token and strict outer JSON schema. Financial amounts are decimal strings.
+
+| Route | Outer payload | Behavior |
+| --- | --- | --- |
+| `/v1/supplier-forecast` | `{"request":...}` matching `fixtures/supplier_forecast.json` | Stateless exact-cohort shadow forecast, chronology-based historical errors and last-quote comparison |
+| `/v1/procedure-estimate` | `{"request":...}` matching `fixtures/procedure.json` | Stateless full procedure base/downside economics, quote checks, cash screen and conditional cent ceiling |
+| `/v1/supplier-trial/freeze` | `{"request":...}` | Append-only original request/result; current timestamp and genuinely future target required |
+| `/v1/supplier-trial/outcome` | `{"prediction_id":"...","observation":...}` | One supplier-history observation; first comparable received target quote stays primary |
+| `/v1/supplier-trial/report` | `{}` | Separate protocol/cohort/horizon/evidence groups and frozen baseline errors |
+
+The trial uses the configured local database. These endpoints do not obtain or verify supplier quotes. Browser drafts are not trial freezes. See [SUPPLIER_PROCEDURE.md](SUPPLIER_PROCEDURE.md) for all required context fields, evidence boundaries and CLI equivalents.

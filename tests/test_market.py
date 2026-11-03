@@ -19,7 +19,7 @@ class MarketTests(unittest.TestCase):
         for r in self.history:
             if r['quarter']=='2026-10-01':writer.writerow([r['hcpcs'],str(Decimal(r['payment_limit'])*Decimal(str(multiplier))),dosage or r['dosage']])
         out=io.BytesIO()
-        with zipfile.ZipFile(out,'w') as z:z.writestr('section 508 Medicare Part B Payment Limit File test.csv',f.getvalue())
+        with zipfile.ZipFile(out,'w') as z:z.writestr(zipfile.ZipInfo('section 508 Medicare Part B Payment Limit File test.csv',date_time=(2026,1,1,0,0,0)),f.getvalue())
         return out.getvalue()
     def seed(self):
         self.registry.capture(self.archive(),'https://www.cms.gov/files/zip/synthetic.zip','2026-10-01','2026-11-03T14:00:00+00:00')

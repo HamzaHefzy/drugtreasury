@@ -3,6 +3,10 @@ import os
 import csv
 import json
 from pathlib import Path
+from datetime import datetime, timezone
+from .quote_trial import QuoteTrial
+from .supplier import forecast as supplier_forecast, load_csv as load_supplier_csv
+from .procedure import estimate as procedure_estimate
 from .core import Ledger
 from .inventory import Inventory
 from .monitor import Monitor
@@ -90,7 +94,29 @@ def main():
     review=sub.add_parser('purchase-review');review.add_argument('file',type=Path)
     stress=sub.add_parser('decline-research');stress.add_argument('history',type=Path);stress.add_argument('output',type=Path)
     market=sub.add_parser('market-monitor');market.add_argument('--history',type=Path,default=Path('data/public/cms_history.csv'));market.add_argument('--state-dir',type=Path,default=Path('data/market'))
+    for command in ('supplier-forecast','procedure-estimate'):
+        parser=sub.add_parser(command);parser.add_argument('file',type=Path)
+        if command=='supplier-forecast':parser.add_argument('--history',type=Path)
+    freeze=sub.add_parser('freeze-supplier');freeze.add_argument('file',type=Path);freeze.add_argument('--decision-now',action='store_true')
+    outcome=sub.add_parser('record-supplier-outcome');outcome.add_argument('prediction_id');outcome.add_argument('file',type=Path)
+    sub.add_parser('supplier-trial-report')
     a = p.parse_args()
+    if a.command in ('freeze-supplier','record-supplier-outcome','supplier-trial-report'):
+        trial=QuoteTrial(a.db)
+        try:
+            if a.command=='freeze-supplier':
+                request=json.loads(a.file.read_text())
+                if a.decision_now:request['decision_at']=datetime.now(timezone.utc).isoformat()
+                result=trial.freeze(request)
+            elif a.command=='record-supplier-outcome':result=trial.record(a.prediction_id,json.loads(a.file.read_text()))
+            else:result=trial.report()
+        finally:trial.close()
+        print(json.dumps(result,indent=2));return
+    if a.command in ('supplier-forecast','procedure-estimate'):
+        request=json.loads(a.file.read_text())
+        if a.command=='supplier-forecast' and a.history:request['observations']=load_supplier_csv(a.history.read_text())
+        operation=supplier_forecast if a.command=='supplier-forecast' else procedure_estimate
+        print(json.dumps(operation(request),indent=2));return
     if a.command=='market-monitor':
         result=monitor_market(a.history,a.state_dir)
         print(json.dumps({k:v for k,v in result.items() if k not in ['predictions','sources']},indent=2));return

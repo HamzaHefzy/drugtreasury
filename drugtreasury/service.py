@@ -5,6 +5,9 @@ import sqlite3
 import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from .quote_trial import QuoteTrial
+from .supplier import forecast as supplier_forecast
+from .procedure import estimate as procedure_estimate
 from .algorithm import evaluate, evaluate_published_cms
 from .contracts import ContractBook, FIELDS
 from .core import Ledger
@@ -16,9 +19,14 @@ from .calibration import profile, evaluate_calibrated, backtest_calibrated
 from .opportunities import review_batch
 from .pilot import stock_position, reconcile_purchase, reconcile_payment, import_quotes, plan_purchase_batch
 
-VERSION='0.3.0'
+VERSION='0.4.0'
 MAX_BODY=1024*1024
 OPERATIONS={
+ '/v1/supplier-trial/freeze':({'request'},set()),
+ '/v1/supplier-trial/outcome':({'prediction_id','observation'},set()),
+ '/v1/supplier-trial/report':(set(),set()),
+ '/v1/supplier-forecast':({'request'},set()),
+ '/v1/procedure-estimate':({'request'},set()),
  '/v1/purchase-batch':({'request'},set()),
  '/v1/quote-import':({'request'},set()),
  '/v1/stock-position':({'request'},set()),
@@ -56,6 +64,15 @@ def execute(db_path,path,payload):
         allowed={'minimum_cases','window_days','downside_quantile','shift_threshold'}
         if not isinstance(configuration,dict) or configuration.keys()-allowed:raise ValueError('Invalid calibration configuration')
     if path=='/v1/collection-profile':return profile(payload['episodes'],payload['payer_id'],payload['hcpcs'],payload['billing_unit'],payload['decision_date'],**configuration)
+    if path.startswith('/v1/supplier-trial/'):
+        trial=QuoteTrial(db_path)
+        try:
+            if path.endswith('/freeze'):return trial.freeze(payload['request'])
+            if path.endswith('/outcome'):return trial.record(payload['prediction_id'],payload['observation'])
+            return trial.report()
+        finally:trial.close()
+    if path=='/v1/supplier-forecast':return supplier_forecast(payload['request'])
+    if path=='/v1/procedure-estimate':return procedure_estimate(payload['request'])
     if path=='/v1/cash-calendar':return cash_calendar(payload['request'])
     if path=='/v1/evaluate':return evaluate(payload['case'])
     if path=='/v1/purchase-review':return review_batch(payload['request'])

@@ -67,3 +67,9 @@ Export only a practice-approved non-identifying aggregate summary for the pilot 
 - [ ] Date to reconcile results and discuss a priced continuation based on verified value.
 
 The first result should be a short action: approve a feasible order, request a documented price, or resolve a specific missing input. Report quoted opportunity, invoice-verified savings, cash timing and outstanding collections separately.
+
+## Additional inputs for supplier prediction and full procedure economics
+
+Ask purchasing for 6–12 months of received quotes, with exact supplier/site/contract/NDC/package/quantity tier, quote date, original receipt timestamp with timezone, all-in package price, source reference and changes in terms. Use the exact [supplier history template](data/intake/supplier_history_template.csv). Invoices alone cannot establish historical quote availability. Keep private commercial history local.
+
+Ask the practice manager for procedure-level staff minutes and loaded hourly costs, supplies, other variable costs, the explicit overhead allocation method, net administration collections and supporting payer terms, cash reserve and financing assumptions. Keep drug and administration collections distinct; billed charges do not establish collectible cash. [The new workbench guide](SUPPLIER_PROCEDURE.md) provides the export method and prospective freeze/score instructions.
