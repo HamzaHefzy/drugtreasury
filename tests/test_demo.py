@@ -97,4 +97,15 @@ class DemoTest(unittest.TestCase):
         with self.assertRaises(HTTPError) as caught:self.post('/api/evaluate',case)
         self.assertEqual(caught.exception.code,422);caught.exception.close()
 
+    def test_portal_operations_share_python_calculations(self):
+        case=demo_context()['cases'][0]['case']
+        r=self.post('/api/stock',{'case':case,'baseline_quote_id':'A','position':{'ndc':case['ndc'],'usable_unreserved_units':'50','cost_per_billing_unit':'4.5','counted_on':'2026-10-05','source_reference':'SYNTHETIC count'}})
+        self.assertEqual(r['review']['modeled_purchase_cash_difference'],'175.00')
+        r=self.post('/api/payment',{'charge':'1500','payer_reported_cash':'800','patient_reported_cash':'0','remaining_receivable':'200','contractual_adjustment':'500','drug_cost':'900'})
+        self.assertTrue(r['balanced']);self.assertFalse(r['bank_confirmed'])
+        context=json.load(urlopen(self.base+'/bootstrap.json'))
+        self.assertEqual(context['market']['frozen_predictions'],14)
+        for asset in ['/logo.svg','/portal.js']:
+            with urlopen(self.base+asset) as response:self.assertEqual(response.status,200)
+
 if __name__=='__main__':unittest.main()

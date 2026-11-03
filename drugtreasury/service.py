@@ -14,10 +14,15 @@ from .portfolio import plan_portfolio
 from .treasury import cash_calendar
 from .calibration import profile, evaluate_calibrated, backtest_calibrated
 from .opportunities import review_batch
+from .pilot import stock_position, reconcile_purchase, reconcile_payment, import_quotes
 
-VERSION='0.2.0'
+VERSION='0.3.0'
 MAX_BODY=1024*1024
 OPERATIONS={
+ '/v1/quote-import':({'request'},set()),
+ '/v1/stock-position':({'request'},set()),
+ '/v1/purchase-outcome':({'request'},set()),
+ '/v1/payment-worksheet':({'request'},set()),
  '/v1/purchase-review':({'request'},set()),
  '/v1/cash-calendar':({'request'},set()),
  '/v1/collection-profile':({'episodes','payer_id','hcpcs','billing_unit','decision_date'},{'configuration'}),
@@ -53,6 +58,10 @@ def execute(db_path,path,payload):
     if path=='/v1/cash-calendar':return cash_calendar(payload['request'])
     if path=='/v1/evaluate':return evaluate(payload['case'])
     if path=='/v1/purchase-review':return review_batch(payload['request'])
+    if path=='/v1/quote-import':return import_quotes(payload['request'])
+    if path=='/v1/stock-position':return stock_position(payload['request'])
+    if path=='/v1/purchase-outcome':return reconcile_purchase(payload['request'])
+    if path=='/v1/payment-worksheet':return reconcile_payment(payload['request'])
     if path=='/v1/portfolio-plan':return plan_portfolio(payload['request'])
     ledger=Ledger(db_path)
     try:

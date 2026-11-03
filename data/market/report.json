@@ -1,0 +1,1143 @@
+{
+  "mode": "prospective_shadow_only",
+  "frozen_predictions": 14,
+  "awaiting_outcomes": 14,
+  "scored_outcomes": 0,
+  "outcome_policy": "First captured matching-unit vintage; subsequent revisions retained separately.",
+  "unmatched_published_targets": 0,
+  "published_changes": [
+    {
+      "hcpcs": "J0129",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "45.859",
+      "published_limit": "45.937",
+      "change_percent": "0.17",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "J0490",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "58.296",
+      "published_limit": "58.333",
+      "change_percent": "0.06",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "J0717",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "3.444",
+      "published_limit": "3.140",
+      "change_percent": "-8.83",
+      "dosage": "1 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "J1602",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "11.035",
+      "published_limit": "10.978",
+      "change_percent": "-0.52",
+      "dosage": "1 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "J1745",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "31.479",
+      "published_limit": "29.856",
+      "change_percent": "-5.16",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "J3262",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "5.408",
+      "published_limit": "5.325",
+      "change_percent": "-1.53",
+      "dosage": "1 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "J3358",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "11.356",
+      "published_limit": "10.249",
+      "change_percent": "-9.75",
+      "dosage": "1 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "J9312",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "73.278",
+      "published_limit": "72.094",
+      "change_percent": "-1.62",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "Q5103",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "27.710",
+      "published_limit": "28.456",
+      "change_percent": "2.69",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "Q5104",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "26.615",
+      "published_limit": "25.649",
+      "change_percent": "-3.63",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "Q5115",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "34.563",
+      "published_limit": "35.988",
+      "change_percent": "4.12",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "Q5119",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "16.160",
+      "published_limit": "5.792",
+      "change_percent": "-64.16",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "Q5121",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "30.830",
+      "published_limit": "34.686",
+      "change_percent": "12.51",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    },
+    {
+      "hcpcs": "Q5123",
+      "previous_quarter": "2026-07-01",
+      "quarter": "2026-10-01",
+      "previous_limit": "18.533",
+      "published_limit": "21.083",
+      "change_percent": "13.76",
+      "dosage": "10 MG",
+      "source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "type": "observed_published_change_not_prediction"
+    }
+  ],
+  "metrics_protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+  "unique_target_events": 14,
+  "metrics": {
+    "tail_warning": {
+      "scored": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null
+    },
+    "challenger_warning": {
+      "scored": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null
+    },
+    "no_change_warning": {
+      "scored": 0,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": null,
+      "recall": null
+    }
+  },
+  "predictions": [
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.04357853,
+        "threshold": 0.1,
+        "warning": false
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "J0129",
+      "id": "cc9fe7f5859cb6ca5109923a6078db43e526cf9f89fbd3f345f96e36f959e54d",
+      "last_payment_limit": "45.937",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "45.937",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": false,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.03376961,
+        "threshold": 0.1,
+        "warning": false
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "J0490",
+      "id": "d5c8ad615acebc1c8cd2ef057f2e7514825eec3671a141482cab71d46ad90596",
+      "last_payment_limit": "58.333",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "58.333",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": false,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.36068436,
+        "threshold": 0.1,
+        "warning": true
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "1 MG",
+      "hcpcs": "J0717",
+      "id": "3d0d63a678e938c20e60343a0974dc25a84e10926d8b938b1ad356ba9bf955a7",
+      "last_payment_limit": "3.140",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "3.140",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.11748186,
+        "threshold": 0.1,
+        "warning": true
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "1 MG",
+      "hcpcs": "J1602",
+      "id": "85bec6f10d399eba5638a61a198b5f8af217af7978429b63c12d623275603bba",
+      "last_payment_limit": "10.978",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "10.978",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.10117082,
+        "threshold": 0.1,
+        "warning": true
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "J1745",
+      "id": "f71b8f477c984e2fcfa032e0585af6d55b339dd44cade50a8021945d591688d6",
+      "last_payment_limit": "29.856",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "29.856",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.11003854,
+        "threshold": 0.1,
+        "warning": true
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "1 MG",
+      "hcpcs": "J3262",
+      "id": "46c8c55e62263affce844a7ec2a11b40eda50bfc4e590285b427b63fc4e05abc",
+      "last_payment_limit": "5.325",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "5.325",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": false,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.1945901,
+        "threshold": 0.1,
+        "warning": true
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "1 MG",
+      "hcpcs": "J3358",
+      "id": "7bad004baebf9def16a684176ed5746ce71180c4b4413b2bc4b75e2bb1bcb157",
+      "last_payment_limit": "10.249",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "10.249",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.10354496,
+        "threshold": 0.1,
+        "warning": true
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "J9312",
+      "id": "091c209916328965b1a3087ee1a379f91c5b9c420a679058c7c5cfc5d0a0795c",
+      "last_payment_limit": "72.094",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "72.094",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": false,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.04336284,
+        "threshold": 0.1,
+        "warning": false
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "Q5103",
+      "id": "9093a36288287015cebafbce8bfc11e506310492077eeba86d6cede4bf26188a",
+      "last_payment_limit": "28.456",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "28.456",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.11459204,
+        "threshold": 0.1,
+        "warning": true
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "Q5104",
+      "id": "fe4a6cc47252f892421dc4c70c27d892b00b1ad074547f8b6c7849e37d6f5ccd",
+      "last_payment_limit": "25.649",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "25.649",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.06343161,
+        "threshold": 0.1,
+        "warning": false
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "Q5115",
+      "id": "83be15eca73073f257c96742ab7d92f56cb1ecbf8c9d7b815fc4c83e358d3bb6",
+      "last_payment_limit": "35.988",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "35.988",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.16727814,
+        "threshold": 0.1,
+        "warning": true
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "Q5119",
+      "id": "755cd6aad8cc5b238c1deb8964b0c6c3938ed2c440c4b962c536b7b5988ddcb8",
+      "last_payment_limit": "5.792",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "5.792",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.03456297,
+        "threshold": 0.1,
+        "warning": false
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "Q5121",
+      "id": "893f94cf38376324530476501a237c44ba88449ea052a86c54919948a7b72501",
+      "last_payment_limit": "34.686",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "34.686",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    },
+    {
+      "anchor_source_sha256": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "challenger": {
+        "calibrated_probability": false,
+        "score": 0.60054088,
+        "threshold": 0.1,
+        "warning": true
+      },
+      "created_at": "2026-11-03T14:27:21.081479+00:00",
+      "dosage": "10 MG",
+      "hcpcs": "Q5123",
+      "id": "cbec26cfa364e9598a7a02f74d4f0ad44a965cd76896a8d53b11aa4ec7c1d74d",
+      "last_payment_limit": "21.083",
+      "mode": "prospective_shadow_only",
+      "model": {
+        "means": [
+          -0.015643720137706395,
+          -0.019993659997285026,
+          -0.019280279246933537,
+          -0.07368172283135856,
+          -0.09229064561132244,
+          0.04844419313920043,
+          0.2595556972789116,
+          0.6633184523809523
+        ],
+        "scales": [
+          0.08206654733696617,
+          0.08176147008733267,
+          0.0526484462240998,
+          0.08450380376857769,
+          0.08763093945919051,
+          0.05457916841683845,
+          0.2929524864078353,
+          0.33373480254440185
+        ],
+        "trained_through": "2026-10-01",
+        "training_observations": 224,
+        "weights": [
+          -1.6573775081228275,
+          0.2270503062069477,
+          -0.25716600510437,
+          -0.07722482625571299,
+          -0.22362986196034984,
+          -0.10474446201769069,
+          0.02888857160455755,
+          0.6190288666656432,
+          0.35106509924348367
+        ]
+      },
+      "no_change_prediction": "21.083",
+      "protocol": {
+        "regularization": 1.0,
+        "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+        "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+        "target_drop": ".05",
+        "threshold": 0.1,
+        "version": "decline-logistic-shadow-1.0"
+      },
+      "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+      "tail_warning": true,
+      "target_quarter": "2027-01-01",
+      "training_sha256": "0000dd76dac78f81c38f95df8fd0159993e32a5c743fb7a698fef8931dd428ab",
+      "training_through": "2026-10-01",
+      "outcome": null,
+      "outcome_status": "awaiting_publication"
+    }
+  ],
+  "sources": [
+    {
+      "sha": "a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417",
+      "quarter": "2026-10-01",
+      "captured_at": "2026-11-03T14:27:21.069096+00:00",
+      "url": "https://www.cms.gov/files/zip/october-2026-medicare-part-b-payment-limit-files-final.zip"
+    }
+  ],
+  "last_check": {
+    "id": 4,
+    "checked_at": "2026-11-03T14:43:52.466535+00:00",
+    "status": "ok",
+    "payload": "{\"captures\":[{\"new\":false,\"quarter\":\"2026-10-01\",\"sha\":\"a9b7afa80aae96c43cf84bf0b18648f1974429de2913e2e29d8342747174c417\"}],\"freeze\":{\"created\":0,\"protocol_sha256\":\"75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0\",\"skipped_codes\":[],\"target_quarter\":\"2027-01-01\"},\"new_outcomes\":0}"
+  },
+  "screening_gate": {
+    "status": "collecting_new_evidence",
+    "minimum_scored": 30,
+    "minimum_target_quarters": 3,
+    "minimum_declines": 10,
+    "precision_target": ".50",
+    "recall_target": ".80",
+    "distinct_scored_quarters": 0,
+    "automatic_approval": false
+  },
+  "operational_approval": false
+}

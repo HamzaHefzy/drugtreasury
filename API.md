@@ -1,4 +1,4 @@
-# Local pilot API v0.2
+# Local pilot API v0.3
 
 Start `python3 -m drugtreasury --db data/private/pilot.sqlite3 serve --port 8000` with a random `DRUGTREASURY_API_TOKEN` already set in your environment. Create the parent directory first. The API is local to this computer. Send `Authorization: Bearer <your token>` and `Content-Type: application/json`; do not place tokens in a URL or repository.
 
@@ -70,3 +70,16 @@ Both `/v1/portfolio-plan` and `/v1/portfolio-contract-plan` now accept `request.
 `POST /v1/purchase-review` accepts `{"request":{"items":[{"case":...,"baseline_quote_id":"A"}]}}`, matching `fixtures/purchase_review.json`. The CLI equivalent is `purchase-review fixtures/purchase_review.json`.
 
 Each unique case requires an explicit baseline. Invalid/unavailable baselines are refreshed rather than counted; expired, unavailable, late or financially failing alternatives do not contribute a modeled purchase cash difference. Whole-package purchase cash is counted once per case, distinct from consumed COGS and financing. The output reports comparison, negotiation or retain-current actions, exact price ceilings and input hashes. It always reports $0 verified realized savings because this read-only operation has no matched execution evidence. These are independent case reviews, not a reservation of shared supply or cash; use the portfolio solver for a complete constrained basket.
+
+## Pilot portal operations
+
+All require the existing token and an outer `{"request":...}` payload:
+
+| Route | Request | Boundary |
+| --- | --- | --- |
+| `/v1/quote-import` | `cases` (existing case objects), `csv` (exact template header) | Atomic validation; appends unique comparable planning quotes |
+| `/v1/stock-position` | `case,baseline_quote_id,position` | Usable unreserved units, billing-unit cost, count date and source; returns recalculated planning case |
+| `/v1/purchase-outcome` | `case,baseline_quote_id,outcome` | Entered comparable invoice/baseline evidence, credits, rebates and labor; provisional/final entered status, never system-verified cash |
+| `/v1/payment-worksheet` | `charge,payer_reported_cash,patient_reported_cash,remaining_receivable,contractual_adjustment,drug_cost` | Preserves signed imbalance and drug cash contribution; does not post ledger entries |
+
+See tests/test_pilot.py for complete synthetic requests. Clinical records remain in clinic control; these routes do not make this application a production EHR, full EDI processor or bank integration.

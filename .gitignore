@@ -7,3 +7,5 @@ __pycache__/
 .env
 data/raw/
 data/private/
+data/market/sources/
+data/market/listing-last.html

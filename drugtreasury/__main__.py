@@ -20,6 +20,7 @@ from .benchmarks import build_public_research
 from .intake import run_pilot
 from .opportunities import review_batch
 from .decline_guard import save_research
+from .market import monitor as monitor_market
 
 def main():
     p = argparse.ArgumentParser()
@@ -88,7 +89,11 @@ def main():
     calendar=sub.add_parser('cash-calendar');calendar.add_argument('file',type=Path)
     review=sub.add_parser('purchase-review');review.add_argument('file',type=Path)
     stress=sub.add_parser('decline-research');stress.add_argument('history',type=Path);stress.add_argument('output',type=Path)
+    market=sub.add_parser('market-monitor');market.add_argument('--history',type=Path,default=Path('data/public/cms_history.csv'));market.add_argument('--state-dir',type=Path,default=Path('data/market'))
     a = p.parse_args()
+    if a.command=='market-monitor':
+        result=monitor_market(a.history,a.state_dir)
+        print(json.dumps({k:v for k,v in result.items() if k not in ['predictions','sources']},indent=2));return
     if a.command=='purchase-review':
         print(json.dumps(review_batch(json.loads(a.file.read_text())),indent=2));return
     if a.command=='decline-research':

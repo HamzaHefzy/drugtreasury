@@ -1,0 +1,44 @@
+{
+  "registered_on": "2026-11-03",
+  "purpose": "Prospective public-CMS benchmark shadow test; clinic purchase economics evaluated separately",
+  "protocol": {
+    "regularization": 1.0,
+    "source_sha256": "82268f5fffb1fadd3d911ed5bc994f7f35b6518600dff9119348a6b85ba2309e",
+    "tail_source_sha256": "a64a955d85eda948eb59ef4f05efc172d2c0e054e50cd5e848b31709693e3f5f",
+    "target_drop": ".05",
+    "threshold": 0.1,
+    "version": "decline-logistic-shadow-1.0"
+  },
+  "protocol_sha256": "75aec762d00544a7ba5ace0b094b1206c420fc29de96a01810c0d1548e658bc0",
+  "initial_prediction_ids": [
+    "cc9fe7f5859cb6ca5109923a6078db43e526cf9f89fbd3f345f96e36f959e54d",
+    "d5c8ad615acebc1c8cd2ef057f2e7514825eec3671a141482cab71d46ad90596",
+    "3d0d63a678e938c20e60343a0974dc25a84e10926d8b938b1ad356ba9bf955a7",
+    "85bec6f10d399eba5638a61a198b5f8af217af7978429b63c12d623275603bba",
+    "f71b8f477c984e2fcfa032e0585af6d55b339dd44cade50a8021945d591688d6",
+    "46c8c55e62263affce844a7ec2a11b40eda50bfc4e590285b427b63fc4e05abc",
+    "7bad004baebf9def16a684176ed5746ce71180c4b4413b2bc4b75e2bb1bcb157",
+    "091c209916328965b1a3087ee1a379f91c5b9c420a679058c7c5cfc5d0a0795c",
+    "9093a36288287015cebafbce8bfc11e506310492077eeba86d6cede4bf26188a",
+    "fe4a6cc47252f892421dc4c70c27d892b00b1ad074547f8b6c7849e37d6f5ccd",
+    "83be15eca73073f257c96742ab7d92f56cb1ecbf8c9d7b815fc4c83e358d3bb6",
+    "755cd6aad8cc5b238c1deb8964b0c6c3938ed2c440c4b962c536b7b5988ddcb8",
+    "893f94cf38376324530476501a237c44ba88449ea052a86c54919948a7b72501",
+    "cbec26cfa364e9598a7a02f74d4f0ad44a965cd76896a8d53b11aa4ec7c1d74d"
+  ],
+  "initial_target_quarter": "2027-01-01",
+  "scoring_policy": "First actually captured future target source; exact HCPCS and dosage; revisions separate; published unmatched codes/units counted explicitly; current-protocol metrics not pooled across versions.",
+  "screening_targets": {
+    "minimum_scored": 30,
+    "minimum_target_quarters": 3,
+    "minimum_declines": 10,
+    "precision": ".50",
+    "recall": ".80",
+    "automatic_operational_approval": false
+  },
+  "limitations": [
+    "Retrospective model design was exploratory on revised data; only new frozen outcomes are prospective.",
+    "Code-level outcomes within a quarter can be correlated; small samples do not establish independent efficacy.",
+    "No alert does not imply safety; no benchmark result proves clinic savings."
+  ]
+}

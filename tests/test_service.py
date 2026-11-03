@@ -98,3 +98,7 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(result['funding']['cash_calendar']['downside']['unfunded_after_committed_credit'],'0.00')
         request['quotes'][1]['payment_terms_source']=''
         self.assertEqual(self.request('POST','/v1/portfolio-plan',{'request':request})[0],422)
+    def test_portal_payment_worksheet_over_authenticated_api(self):
+        status,result=self.request('POST','/v1/payment-worksheet',{'request':{'charge':'1500','payer_reported_cash':'800','patient_reported_cash':'0','remaining_receivable':'200','contractual_adjustment':'500','drug_cost':'900'}})
+        self.assertEqual(status,200);self.assertEqual(result['reported_cash_less_drug_cost'],'-100.00')
+        self.assertFalse(result['bank_confirmed'])

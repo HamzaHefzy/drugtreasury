@@ -11,6 +11,7 @@ from .algorithm import evaluate, VERSION
 from .portfolio import plan_portfolio
 from .core import Ledger
 from .opportunities import review_batch
+from .pilot import stock_position, reconcile_purchase, reconcile_payment, import_quotes
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'web'
@@ -45,10 +46,13 @@ def demo_context():
     try:remittance=temporary_ledger.remittance((ROOT/'fixtures/remittance.835').read_text(),'DEMO')[0]
     finally:temporary_ledger.close()
     return {'title':'DrugTreasury · MarginGuard','scenario_date':'2026-10-05','data_type':'Demonstration — synthetic practice data, real CMS benchmarks',
-        'cases':cases,'portfolio_request':plan,'portfolio_report':plan_portfolio(plan),
+        'cases':cases,'public_history':history,'portfolio_request':plan,'portfolio_report':plan_portfolio(plan),
         'purchase_review':review_batch({'items':[{'case':c['case'],'baseline_quote_id':'A'} for c in cases]}),
         'funded_request':funded,'funded_report':plan_portfolio(funded),
         'decline_guard':json.loads((ROOT/'data/public/decline_guard.json').read_text()),
+        'challenger':json.loads((ROOT/'data/public/risk_challenger.json').read_text()),
+        'market':json.loads((ROOT/'data/market/report.json').read_text()),
+        'build_version':'0.3 · Portal pilot · November 3, 2026',
         'research':json.loads((ROOT/'data/public/model_tournament.json').read_text()),
         'frequency':json.loads((ROOT/'data/public/price_change_frequency.json').read_text()),
         'reconciliation':json.loads((ROOT/'data/public/showcase/showcase.json').read_text())['invoice_to_cash'],
@@ -58,12 +62,13 @@ def demo_context():
 
 def build_demo(directory):
     target=Path(directory);target.mkdir(parents=True,exist_ok=True)
-    for name in ['index.html','app.css','app.js','engine-worker.js']:
+    for name in ['index.html','app.css','app.js','portal.js','logo.svg','engine-worker.js']:
         shutil.copyfile(WEB/name,target/name)
+    for source,name in [('CLINIC_CHECKLIST.md','clinic-meeting-checklist.md'),('PROSPECTIVE_TEST.md','prospective-market-test.md'),('PORTAL.md','portal-guide.md')]:shutil.copyfile(ROOT/source,target/name)
     context=demo_context();context['runtime_mode']='browser'
     (target/'bootstrap.json').write_text(json.dumps(context,indent=2)+'\n')
     # These exact source files also execute in browser Python for the hosted demo.
-    sources={name:(ROOT/'drugtreasury'/name).read_text() for name in ['__init__.py','arithmetic.py','algorithm.py','portfolio.py','funding.py','treasury.py','opportunities.py']}
+    sources={name:(ROOT/'drugtreasury'/name).read_text() for name in ['__init__.py','arithmetic.py','algorithm.py','portfolio.py','funding.py','treasury.py','opportunities.py','pilot.py']}
     (target/'engine.json').write_text(json.dumps(sources)+'\n')
     hashes={name:hashlib.sha256(text.encode()).hexdigest() for name,text in sources.items()}
     (target/'engine-manifest.json').write_text(json.dumps({'source_sha256':hashes,'runtime':'Python Decimal, shared with backend'},indent=2)+'\n')
@@ -87,8 +92,10 @@ def create_demo_server(port=8765):
             if not self.host_ok():return self.respond(403,b'{}')
             path=self.path.split('?')[0]
             if path=='/bootstrap.json':return self.respond(200,json.dumps(context).encode())
+            documents={'/clinic-meeting-checklist.md':'CLINIC_CHECKLIST.md','/prospective-market-test.md':'PROSPECTIVE_TEST.md','/portal-guide.md':'PORTAL.md'}
+            if path in documents:return self.respond(200,(ROOT/documents[path]).read_bytes(),'text/markdown; charset=utf-8')
             if path=='/api/health':return self.respond(200,b'{"engine":"python","data":"synthetic"}')
-            name={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/app.js':'app.js','/engine-worker.js':'engine-worker.js'}.get(path)
+            name={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/app.js':'app.js','/portal.js':'portal.js','/logo.svg':'logo.svg','/engine-worker.js':'engine-worker.js'}.get(path)
             if name is None:return self.respond(404,b'{}')
             self.respond(200,(WEB/name).read_bytes(),mimetypes.guess_type(name)[0] or 'application/octet-stream')
         def do_POST(self):
@@ -102,6 +109,10 @@ def create_demo_server(port=8765):
                 if self.path=='/api/evaluate':result=evaluate(data)
                 elif self.path=='/api/portfolio':result=plan_portfolio(data)
                 elif self.path=='/api/review':result=review_batch(data)
+                elif self.path=='/api/stock':result=stock_position(data)
+                elif self.path=='/api/outcome':result=reconcile_purchase(data)
+                elif self.path=='/api/payment':result=reconcile_payment(data)
+                elif self.path=='/api/import-quotes':result=import_quotes(data)
                 else:return self.respond(404,b'{}')
                 self.respond(200,json.dumps(result).encode())
             except (ValueError,KeyError,TypeError,ArithmeticError):self.respond(422,b'{"error":"Check the amounts, dates and required inputs."}')
