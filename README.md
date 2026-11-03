@@ -117,3 +117,17 @@ python3 -m drugtreasury --db data/private/pilot.sqlite3 serve --port 8000
 Create the ignored `data/private/` directory first. Requests require `Authorization: Bearer ...`. The service binds only to loopback and rejects non-JSON, oversized, duplicate-key or invalid requests. `GET /v1/schema` exposes endpoint fields. [API.md](API.md) documents the routes and reproducible contract setup. This API remains a local pilot service, without production identity management or a production EDI receiver.
 
 The ten-model CMS research tournament is **research only**. Its selection model missed 21 of 22 evaluation declines of at least 5%, despite a modest average-error improvement. These forecasts do not drive purchase eligibility. Known published rates and explicit collection assumptions drive the operational calculation.
+
+## Payment outcomes and further algorithm development
+
+The experimental collection-calibration layer now derives exact payer/code/unit base and downside ratios from completed episodes captured before each decision. It rejects sparse or mixed data, flags recent collection shifts, retains source hashes and exposes a forward evaluator with an explicit evaluation date. Later outcomes cannot alter earlier predictions. It remains `shadow_test_only`; no predictive savings are claimed. See [CALIBRATION.md](CALIBRATION.md) for the exact export method and runnable examples.
+
+## Research implemented: price limits and dated funding
+
+MarginGuard 1.1 computes the exact highest cent-denominated landed package price that satisfies both contribution floors and the purchase-cash limit, using the same inventory allocation and cent rounding as quote evaluation. The treatment worksheet shows this ceiling; quote results expose price headroom. Sixty seeded scenarios are compared with independent cent-by-cent enumeration. A favorable price still fails eligibility when supply, timing or source requirements fail.
+
+```sh
+python3 -m drugtreasury cash-calendar fixtures/cash_calendar.json
+```
+
+The new treasury model projects dated outstanding supplier obligations and base/downside collections. It shows first funding date, peak reserve shortfall, intraday exposure and amounts beyond the horizon. Its synthetic example needs no extra funding under base timing but $3,000 under delayed collections, despite a positive base closing cash balance. Forty randomized projections verify conservation and event-order invariance. The API exposes the same operation. Cash events are explicit practice inputs, not inferred from CMS prices or bank access.

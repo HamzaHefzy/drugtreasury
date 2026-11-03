@@ -118,3 +118,11 @@ The exact bounded planner adds finite supply, unopened inventory lots, arrival/e
 Effective-dated payer contracts now separate allowed amounts from payer/patient collection fractions and retain decision-time source evidence. They do not establish eligibility, prior authorization, deductible status or guaranteed collections. The ledger also prevents duplicate cash posting when the same primary remittance is renamed.
 
 A ten-model chronological tournament records 2024 selection and 2025–2026 evaluation. The selected half-median-return model missed **21 of 22 declines of at least 5%**. Its modest MAPE advantage is insufficient for an operational loss-warning model. No forecasting candidate drives current purchase decisions. Revised publication vintages and prior dataset exploration prevent an independent prospective accuracy claim. See `data/public/model_tournament.json` for all candidates, drop precision/recall and source/code hashes.
+
+## Collection model to test next
+
+`CALIBRATION.md` documents the new empirical payer/code/unit model, source-availability and completion cutoffs, recent-shift review, and forward replay against a captured practice baseline. It is shadow-only. The synthetic three-case evaluation intentionally shows a missed loss and an outcome below its downside scenario. Success on average error alone does not demonstrate an effective loss-warning product. Capture the full prospective case cohort and retain unavailable outcomes in reported counts.
+
+## Additional product hypotheses now executable
+
+Supplier-price ceilings and dated funding calculations are implemented. The ceiling uses a monotone search over cent-denominated offers and the actual rounded evaluator; it is tested against independent exhaustive price enumeration. The funding calendar distinguishes economic contribution from the timing of outstanding supplier obligations and remaining collections, including same-day debit-before-credit exposure and delayed receipts. Both are concrete workflows for prospective practice interviews and pilots. Neither feature is claimed to be exclusive or to establish verified savings.

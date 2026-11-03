@@ -4,10 +4,10 @@ No learned probabilities. All payment assumptions are explicit net collectible
 amounts supplied by a practice's payer contract model, not inferred from CMS.
 """
 from datetime import date
-from decimal import Decimal, ROUND_CEILING
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP
 from .arithmetic import money, ndc, number
 
-VERSION = 'marginguard-1.0'
+VERSION = 'marginguard-1.1'
 
 
 def evaluate(case):
@@ -47,6 +47,30 @@ def evaluate(case):
     used_on_hand = min(on_hand, consumed)
     needed = consumed-used_on_hand
     packages = (needed/package_units).to_integral_value(rounding=ROUND_CEILING)
+    # Exact cent-denominated offer ceiling. Use the same rounding and financing
+    # as the quote evaluation; an algebraic unrounded threshold can be wrong by a cent.
+    def financial_fit(cents):
+        candidate=Decimal(cents)/100
+        cost=money(used_on_hand*on_hand_cost+needed*candidate/package_units)
+        cash=money(packages*candidate)
+        finance=money(cash*annual*base_days/Decimal(365))
+        stress_finance=money(cash*annual*downside_days/Decimal(365))
+        return cash<=capital_limit and base-cost-finance>=minimum and downside-cost-stress_finance>=minimum
+    ceiling=None
+    if not packages:
+        ceiling_status='no_incremental_purchase'
+    elif not financial_fit(0):
+        ceiling_status='no_price_meets_floors'
+    else:
+        low=0;high=int((capital_limit*100/packages).to_integral_value(rounding=ROUND_FLOOR))
+        while low<high:
+            middle=(low+high+1)//2
+            if financial_fit(middle):low=middle
+            else:high=middle-1
+        ceiling=str(money(Decimal(low)/100));ceiling_status='cent_exact_ceiling'
+    price_limit={'status':ceiling_status,'max_landed_cost_per_package':ceiling,
+        'increment':'0.01','scope':'Financial floors and purchase cash only; availability and unit evidence remain separate checks.',
+        'minimum_contribution':str(minimum),'includes_financing':bool(provided)}
     seen, rows = set(), []
     for quote in case['quotes']:
         quote_id = quote['quote_id']
@@ -77,7 +101,7 @@ def evaluate(case):
         if economic < minimum: reasons.append('base_below_minimum')
         if downside_economic < minimum: reasons.append('downside_below_minimum')
         rows.append({'quote_id':quote_id,'supplier':quote['supplier'], 'eligible':not reasons,
-                     'reasons':reasons,'packages_to_buy':str(packages), 'purchase_cash':str(outlay),
+                     'reasons':reasons,'price_headroom_per_package':str((Decimal(ceiling)-package_cost).quantize(Decimal('.01'),rounding=ROUND_HALF_UP)) if ceiling is not None else None,'packages_to_buy':str(packages), 'purchase_cash':str(outlay),
                      'consumed_inventory_cost':str(cost), 'base_collectible':str(base),
                      'downside_collectible':str(downside), 'base_contribution':str(contribution),
                      'downside_contribution':str(stressed), 'financing_cost':str(financing),
@@ -92,7 +116,7 @@ def evaluate(case):
     obtainable=sorted((r for r in rows if set(r['reasons']) <= {'base_below_minimum','downside_below_minimum'}),
                       key=lambda r:(Decimal(r['consumed_inventory_cost'])+Decimal(r['financing_cost']),Decimal(r['purchase_cash']),r['quote_id']))
     return {'best_obtainable_quote_id':obtainable[0]['quote_id'] if obtainable else None,
-            'algorithm_version':VERSION, 'case_id':case['case_id'],
+            'algorithm_version':VERSION,'purchase_price_limit':price_limit, 'case_id':case['case_id'],
             'decision_date':case['decision_date'],'service_date':case['service_date'],'ndc':product,
             'decision':'eligible_quote' if eligible else 'manual_review',
             'recommended_quote_id':eligible[0]['quote_id'] if eligible else None,

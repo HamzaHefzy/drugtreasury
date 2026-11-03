@@ -12,6 +12,8 @@ from .service import create_server
 from .showcase import showcase
 from .tournament import run_tournament
 from .demo import build_demo, create_demo_server
+from .treasury import cash_calendar
+from .calibration import profile, load_episodes, evaluate_calibrated, backtest_calibrated
 from .cms import import_zip
 from .algorithm import evaluate, backtest, evaluate_published_cms
 from .benchmarks import build_public_research
@@ -72,7 +74,32 @@ def main():
     browser.add_argument('--port',type=int,default=8765)
     build=sub.add_parser('build-demo')
     build.add_argument('directory',type=Path)
+    calibration=sub.add_parser('calibrate-collections')
+    calibration.add_argument('episodes',type=Path)
+    for key in ['payer-id','hcpcs','billing-unit','decision-date']:calibration.add_argument('--'+key,required=True)
+    calibration_commands=[calibration]
+    for command in ['evaluate-calibrated','backtest-collections']:
+        parser=sub.add_parser(command);parser.add_argument('file',type=Path);parser.add_argument('episodes',type=Path);calibration_commands.append(parser)
+        if command=='backtest-collections':parser.add_argument('--as-of',required=True)
+    for parser in calibration_commands:
+        for key,default in [('minimum-cases','20'),('window-days','365'),('downside-quantile','0.10'),('shift-threshold','0.10')]:parser.add_argument('--'+key,default=default)
+    calendar=sub.add_parser('cash-calendar');calendar.add_argument('file',type=Path)
     a = p.parse_args()
+    if a.command=='cash-calendar':
+        print(json.dumps(cash_calendar(json.loads(a.file.read_text())),indent=2));return
+    if a.command in ['calibrate-collections','evaluate-calibrated','backtest-collections']:
+        configuration={key:getattr(a,key) for key in ['minimum_cases','window_days','downside_quantile','shift_threshold']}
+        episodes=load_episodes(a.episodes)
+        if a.command=='calibrate-collections':
+            result=profile(episodes,a.payer_id,a.hcpcs,a.billing_unit,a.decision_date,**configuration)
+        else:
+            ledger=Ledger(a.db)
+            try:
+                operation=evaluate_calibrated if a.command=='evaluate-calibrated' else backtest_calibrated
+                extra={'evaluation_date':a.as_of} if a.command=='backtest-collections' else {}
+                result=operation(ledger,json.loads(a.file.read_text()),episodes,**extra,**configuration)
+            finally:ledger.close()
+        print(json.dumps(result,indent=2));return
     if a.command == 'build-demo':
         print(json.dumps(build_demo(a.directory),indent=2));return
     if a.command == 'web-demo':

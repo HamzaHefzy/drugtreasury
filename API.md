@@ -42,3 +42,21 @@ Cases verify NDC/package conversion for the service date and require an operator
 ## Demonstration boundary
 
 `web-demo` is a separate stateless server on port 8765 with only synthetic data and public reference snapshots. It cannot open the persistent pilot ledger. The hosted static demo similarly has no private database or upload endpoint.
+
+## Experimental collection calibration
+
+All three routes require the same authentication and return shadow-test results. `configuration` optionally accepts `minimum_cases`, `window_days`, `downside_quantile`, `shift_threshold` as decimal strings; see [CALIBRATION.md](CALIBRATION.md).
+
+| POST route | Required JSON fields |
+| --- | --- |
+| `/v1/collection-profile` | `episodes,payer_id,hcpcs,billing_unit,decision_date` |
+| `/v1/evaluate-calibrated` | `case,episodes` |
+| `/v1/backtest-collections` | `records,episodes,evaluation_date` |
+
+Profile availability uses both `finalized_on` and `available_on` strictly before the decision. An explicit evaluation date bounds held-out outcomes, and unavailable outcomes remain counted as abstentions. These routes do not write orders, replace payer coverage checks or promote the empirical model to production.
+
+## Dated cash funding projection
+
+`POST /v1/cash-calendar` accepts `{"request": ...}` matching `fixtures/cash_calendar.json`. `cash-calendar fixtures/cash_calendar.json` runs the same model from the CLI. Supply beginning-of-start-date opening cash, a reserve, outstanding supplier obligations, and remaining base/downside expected receipts with their dated sources. Optional committed credit is reported as funding capacity, never invented as a cash deposit.
+
+The result includes daily balances, conservative within-day minima, peak reserve-preserving funding, first funding date, overdue obligations and amounts outside the horizon. Supplier obligations are assumed paid before same-day receipts. An already-overdue uncollected receipt estimate must be updated; it is not silently credited today. Keep paid invoices and previously received cash out of the event inputs because they are already reflected in opening cash. This projection does not draw credit, place orders, forecast bank settlement or include financing fees.

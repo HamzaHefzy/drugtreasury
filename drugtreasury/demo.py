@@ -7,8 +7,9 @@ import shutil
 from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from .algorithm import evaluate
+from .algorithm import evaluate, VERSION
 from .portfolio import plan_portfolio
+from .core import Ledger
 
 ROOT=Path(__file__).resolve().parent.parent
 WEB=ROOT/'web'
@@ -38,12 +39,16 @@ def demo_context():
         cases.append({'id':identity,'name':name,'generic':generic,'hcpcs':code,'slot':slot,'suite':suite,'case':case,
             'reference':ref,'report':evaluate(case),'history':[r for r in history if r['hcpcs']==code]})
     plan=json.loads((ROOT/'fixtures/portfolio.json').read_text())
+    temporary_ledger=Ledger()
+    try:remittance=temporary_ledger.remittance((ROOT/'fixtures/remittance.835').read_text(),'DEMO')[0]
+    finally:temporary_ledger.close()
     return {'title':'DrugTreasury · MarginGuard','scenario_date':'2026-10-05','data_type':'Demonstration — synthetic practice data, real CMS benchmarks',
         'cases':cases,'portfolio_request':plan,'portfolio_report':plan_portfolio(plan),
         'research':json.loads((ROOT/'data/public/model_tournament.json').read_text()),
         'frequency':json.loads((ROOT/'data/public/price_change_frequency.json').read_text()),
         'reconciliation':json.loads((ROOT/'data/public/showcase/showcase.json').read_text())['invoice_to_cash'],
-        'source_evidence':reference['sources'],'engine_version':'marginguard-1.0 / portfolio-exact-1.0'}
+        'remittance_evidence':remittance,'remittance_sha256':hashlib.sha256((ROOT/'fixtures/remittance.835').read_bytes()).hexdigest(),
+        'source_evidence':reference['sources'],'engine_version':VERSION+' / portfolio-exact-1.0'}
 
 
 def build_demo(directory):

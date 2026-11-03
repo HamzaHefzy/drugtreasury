@@ -59,3 +59,27 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(self.request('POST','/v1/not-real',{})[0],404)
     def test_requires_nontrivial_token(self):
         with self.assertRaises(ValueError):create_server('unused.db','short')
+
+    def test_calibrated_profile_decision_and_forward_replay_over_http(self):
+        for kind in ('prices','mappings'):
+            self.assertEqual(self.request('POST','/v1/reference/import-csv',{'kind':kind,'csv':(F/(kind+'.csv')).read_text(),'start':'2026-10-01','end':'2026-12-31','origin':'SYNTHETIC HTTP test'})[0],200)
+        episodes=json.loads((F/'collection_episodes.json').read_text())
+        case=json.loads((F/'calibrated_case.json').read_text())
+        status,result=self.request('POST','/v1/collection-profile',{'episodes':episodes,'payer_id':case['payer_id'],'hcpcs':case['hcpcs'],'billing_unit':case['billing_unit'],'decision_date':case['decision_date']})
+        self.assertEqual(status,200);self.assertEqual(result['training_cases'],30)
+        status,result=self.request('POST','/v1/evaluate-calibrated',{'case':case,'episodes':episodes})
+        self.assertEqual(status,200);self.assertEqual(result['usage_status'],'shadow_test_only')
+        self.assertEqual(result['quotes'][0]['base_collectible'],'960.98')
+        records=json.loads((F/'collection_validation.json').read_text())
+        status,result=self.request('POST','/v1/backtest-collections',{'records':records,'episodes':episodes,'evaluation_date':'2026-11-02'})
+        self.assertEqual(status,200);self.assertEqual(result['scored_cases'],3)
+        self.assertEqual(result['underwater_recall'],'0')
+        self.assertFalse(result['counterfactual_savings_claim'])
+
+    def test_dated_cash_calendar_over_http(self):
+        request=json.loads((F/'cash_calendar.json').read_text())
+        status,result=self.request('POST','/v1/cash-calendar',{'request':request})
+        self.assertEqual(status,200)
+        self.assertEqual(result['base']['additional_funding_to_preserve_reserve'],'0.00')
+        self.assertEqual(result['downside']['additional_funding_to_preserve_reserve'],'3000.00')
+        self.assertTrue(result['downside']['cash_conservation_check'])

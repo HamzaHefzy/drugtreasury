@@ -19,3 +19,5 @@ jobs:
       - run: python -m drugtreasury showcase /tmp/showcase
       - run: python -m drugtreasury compare-models data/public/cms_history.csv /tmp/research
       - run: python -m drugtreasury build-demo /tmp/demo-dist
+      - run: python -m drugtreasury --db /tmp/demo.sqlite3 backtest-collections fixtures/collection_validation.json fixtures/collection_episodes.json --as-of 2026-11-02
+      - run: python -m drugtreasury cash-calendar fixtures/cash_calendar.json

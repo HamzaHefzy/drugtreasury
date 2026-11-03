@@ -11,10 +11,16 @@ from .core import Ledger
 from .inventory import Inventory
 from .monitor import Monitor
 from .portfolio import plan_portfolio
+from .treasury import cash_calendar
+from .calibration import profile, evaluate_calibrated, backtest_calibrated
 
 VERSION='0.2.0'
 MAX_BODY=1024*1024
 OPERATIONS={
+ '/v1/cash-calendar':({'request'},set()),
+ '/v1/collection-profile':({'episodes','payer_id','hcpcs','billing_unit','decision_date'},{'configuration'}),
+ '/v1/evaluate-calibrated':({'case','episodes'},{'configuration'}),
+ '/v1/backtest-collections':({'records','episodes','evaluation_date'},{'configuration'}),
  '/v1/evaluate':({'case'},set()),
  '/v1/evaluate-cms':({'case'},set()),
  '/v1/portfolio-plan':({'request'},set()),
@@ -37,11 +43,19 @@ def execute(db_path,path,payload):
     required,optional=OPERATIONS[path]
     if not isinstance(payload,dict) or not required<=payload.keys() or payload.keys()-required-optional:
         raise ValueError('Request fields do not match endpoint schema')
+    if path in ('/v1/collection-profile','/v1/evaluate-calibrated','/v1/backtest-collections'):
+        configuration=payload.get('configuration',{})
+        allowed={'minimum_cases','window_days','downside_quantile','shift_threshold'}
+        if not isinstance(configuration,dict) or configuration.keys()-allowed:raise ValueError('Invalid calibration configuration')
+    if path=='/v1/collection-profile':return profile(payload['episodes'],payload['payer_id'],payload['hcpcs'],payload['billing_unit'],payload['decision_date'],**configuration)
+    if path=='/v1/cash-calendar':return cash_calendar(payload['request'])
     if path=='/v1/evaluate':return evaluate(payload['case'])
     if path=='/v1/portfolio-plan':return plan_portfolio(payload['request'])
     ledger=Ledger(db_path)
     try:
         inventory=Inventory(ledger)
+        if path=='/v1/evaluate-calibrated':return evaluate_calibrated(ledger,payload['case'],payload['episodes'],**configuration)
+        if path=='/v1/backtest-collections':return backtest_calibrated(ledger,payload['records'],payload['episodes'],payload['evaluation_date'],**configuration)
         if path=='/v1/portfolio-contract-plan':return ContractBook(ledger).portfolio(payload['request'])
         if path=='/v1/evaluate-cms':return evaluate_published_cms(ledger,payload['case'])
         if path=='/v1/contracts':return ContractBook(ledger).save(payload)

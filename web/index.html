@@ -1,35 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="DrugTreasury MarginGuard — understand drug economics before purchase and reconcile them after payment.">
-  <title>DrugTreasury — MarginGuard</title><link rel="stylesheet" href="/app.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23153434'/%3E%3Cpath d='M12 11h8a9 9 0 0 1 0 18h-8zm5 5v8h3a4 4 0 0 0 0-8z' fill='%23dcf0bf'/%3E%3C/svg%3E">
-  <script src="/app.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DrugTreasury: a detailed rheumatology purchasing and reimbursement workbench.">
+<title>DrugTreasury | Rheumatology economics</title>
+<link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%231d2733'/%3E%3Cpath d='M10 10h8a10 10 0 0 1 0 20h-8zm5 5v10h3a5 5 0 0 0 0-10z' fill='white'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip" href="#main">Skip to workspace</a>
-<div class="shell">
-  <aside class="sidebar">
-    <a class="brand" href="#overview" aria-label="DrugTreasury home"><span class="brandmark">D<span></span></span><span>DrugTreasury<small>MARGIN GUARD</small></span></a>
-    <div class="workspace-label">PRACTICE WORKSPACE</div>
-    <nav aria-label="Main navigation">
-      <a href="#overview" data-view="overview" class="active"><span class="navicon">◫</span>Overview<span class="nav-count" id="risk-count">2</span></a>
-      <a href="#treatments" data-view="treatments"><span class="navicon">☷</span>Treatment review</a>
-      <a href="#purchasing" data-view="purchasing"><span class="navicon">⇄</span>Purchase planning</a>
-      <a href="#reconciliation" data-view="reconciliation"><span class="navicon">≋</span>Payment reconciliation</a>
-      <a href="#evidence" data-view="evidence"><span class="navicon">⌁</span>Evidence & sources</a>
-    </nav>
-    <div class="sidebar-bottom"><div class="engine-dot"></div><div><strong id="engine-status">Connecting calculation engine</strong><small>Deterministic · Traceable</small></div></div>
-    <div class="practice-avatar"><span>DT</span><div>Demonstration practice<small>Isolated sample workspace</small></div></div>
-  </aside>
-  <div class="workspace">
-    <header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="slash">/</span><span id="current-section">Overview</span></div><div class="topbar-right"><span class="live-indicator"></span>CMS Q4 2026<span class="avatar">HZ</span></div></header>
-    <div class="demo-banner"><span class="demo-tag">DEMO</span><span>Real CMS benchmarks. Fictional quotes, collections and treatment schedules.</span><a href="#evidence">View evidence <span>↗</span></a></div>
-    <main id="main" tabindex="-1"><div class="initial-loading">Preparing your workspace…</div></main>
-    <footer><span>DrugTreasury <span class="muted">/</span> MarginGuard</span><span>Calculation review only · Treatment remains physician selected</span><span>Scenario as of October 5, 2026</span></footer>
-  </div>
-</div>
+<a class="skip" href="#main">Skip to treatment workbench</a>
+<header class="app-header"><div class="product"><a href="#overview" class="brand"><span class="brand-symbol">D<span>₮</span></span>DrugTreasury</a><span class="product-divider"></span><div class="practice-label">Rheumatology <span>Purchase & payment intelligence</span></div></div><div class="header-meta"><span id="engine-status">Connecting Python engine</span><span class="version">MG 0.2</span></div></header>
+<nav class="main-nav" aria-label="Main navigation"><a href="#overview" data-view="overview" class="active">Treatment ledger <span id="risk-count" class="nav-count">4</span></a><a href="#treatments" data-view="treatments">Quote analysis</a><a href="#purchasing" data-view="purchasing">Purchase plan</a><a href="#reconciliation" data-view="reconciliation">Cash reconciliation</a><a href="#evidence" data-view="evidence">Reference & research</a><div class="nav-period">Scenario: Oct 5, 2026 <span>·</span> CMS Q4 2026</div></nav>
+<div class="context-strip"><strong>DEMONSTRATION</strong><span>Official CMS benchmarks and NDC mappings. Fictional supplier quotes, collections and schedules.</span><a href="#evidence">Source details ↗</a></div>
+<div class="location-strip"><span id="current-section">Treatment ledger</span><span>Data effective Oct 1 – Dec 31, 2026</span></div>
+<main id="main" tabindex="-1"><div class="initial-loading">Loading reference data and treatment ledger…</div></main>
+<footer><span>DrugTreasury / MarginGuard</span><span>Review purchasing economics for physician-selected treatments. No automatic orders.</span><span>Exact decimal arithmetic · Source-linked decisions</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="detail"><div id="detail-content"></div></dialog>
 </body></html>

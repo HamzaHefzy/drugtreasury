@@ -26,3 +26,7 @@ python3 -m drugtreasury build-demo /path/to/site/dist
 ```
 
 The build writes public reference data, UI assets and the exact backend Python arithmetic/evaluation/planning source. A manifest records source SHA-256 hashes. Pyodide 0.29.5 loads from the official project’s documented jsDelivr distribution. No private ledger, token, email log or practice export is bundled. The runtime may take a few seconds to connect on first load; controls indicate readiness.
+
+## Dense treatment workbench
+
+The current layout uses a full-width treatment ledger, exact NDC/unit columns and side-by-side financial outcomes. Quote Analysis expands all ten supplier quotes. Cash Reconciliation shows the $1,500 charge separated into $800 payer-reported cash, $200 patient receivable and $500 adjustment, with zero service-line imbalance. The quote worksheet now shows the exact maximum package price: in the initial Ruxience scenario, $45.44 meets the downside floor after financing; $45.45 fails it. Both still require valid supply and source evidence.
