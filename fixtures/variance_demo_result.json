@@ -1,0 +1,28 @@
+{
+  "evidence_type": "synthetic",
+  "input_sha256": "79dbcd63e5adbce5c39de5c11472c286f581e6aac6fcbe7b7f423472c82dc413",
+  "source_verification": "caller_supplied_unverified",
+  "version": "invoice-variance-1",
+  "status": "checked",
+  "issues": [],
+  "selected_reference": "SYNTHETIC-QUOTE-001",
+  "invoice_reference": "SYNTHETIC-INVOICE-001",
+  "currency": "USD",
+  "contingent_rebates_excluded": {
+    "selected": "50.00",
+    "invoice": "50.00"
+  },
+  "expected_all_in_cost": "1015.00",
+  "invoiced_all_in_cost": "1070.00",
+  "signed_invoice_minus_expected": "55.00",
+  "potential_overcharge": "55.00",
+  "documented_issued_credit": "20.00",
+  "remaining_potential_overcharge": "35.00",
+  "credit_exceeding_potential_overcharge": "0.00",
+  "limitations": [
+    "Source evidence is supplied by the caller; not independently verified.",
+    "Potential discrepancies are not savings or entitlement to recovery.",
+    "Issued credits are not proof of cash receipt or bank verification.",
+    "No lower-purchase savings are calculated or added to credits."
+  ]
+}

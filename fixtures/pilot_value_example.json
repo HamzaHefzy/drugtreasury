@@ -1,0 +1,76 @@
+{
+  "cycle_id": "synthetic-cycle-1",
+  "synthetic": true,
+  "cycle_started_at": "2026-10-01T00:00:00Z",
+  "acceptance": {
+    "agreed_at": "2026-09-30T00:00:00Z",
+    "minimum_net_value": "100",
+    "minimum_execution_coverage": "1",
+    "minimum_evidenced_executions": "1"
+  },
+  "program_costs": {
+    "staff": [
+      {
+        "minutes": "30",
+        "loaded_hourly_rate": "60"
+      }
+    ],
+    "incremental_fees": "20",
+    "setup_allocation": "10"
+  },
+  "changed_spend": "1000",
+  "cash_released": "5000",
+  "purchases": [
+    {
+      "event_id": "purchase-1",
+      "status": "executed",
+      "purchase_reference": "SYNTHETIC-INVOICE-1",
+      "advice_at": "2026-10-02T12:00:00Z",
+      "executed_at": "2026-10-03T12:00:00Z",
+      "counterfactual": {
+        "source": "SYNTHETIC prior plan",
+        "recorded_at": "2026-10-02T10:00:00Z",
+        "ndc": "00069023801",
+        "package": "one vial",
+        "quantity": "1",
+        "all_in_complete": true,
+        "all_in_cost": "1000",
+        "units_per_package": "1",
+        "uom": "vial",
+        "currency": "USD"
+      },
+      "actual": {
+        "ndc": "00069023801",
+        "package": "one vial",
+        "quantity": "1",
+        "all_in_complete": true,
+        "all_in_cost": "800",
+        "units_per_package": "1",
+        "uom": "vial",
+        "currency": "USD",
+        "eligible": true,
+        "eligibility_source": "SYNTHETIC dated supplier eligibility confirmation",
+        "eligibility_effective_at": "2026-10-01T00:00:00Z",
+        "eligibility_expires_at": "2026-10-31T23:59:59Z"
+      }
+    }
+  ],
+  "recovered_credits": [
+    {
+      "credit_id": "credit-1",
+      "status": "posted",
+      "reference": "SYNTHETIC credit memo",
+      "amount": "50",
+      "posted_at": "2026-10-05T00:00:00Z",
+      "purchase_reference": "SYNTHETIC-PRIOR-INVOICE",
+      "purchase_at": "2026-09-20T00:00:00Z"
+    }
+  ],
+  "estimated_opportunities": [
+    {
+      "event_id": "unexecuted-1",
+      "estimated_value": "900"
+    }
+  ],
+  "cycle_ended_at": "2026-10-31T23:59:59Z"
+}
