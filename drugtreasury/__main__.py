@@ -111,7 +111,29 @@ def main():
         parser=sub.add_parser(command);parser.add_argument('file',type=Path)
     evidence_report=sub.add_parser('pilot-evidence-report');evidence_report.add_argument('practice_id');evidence_report.add_argument('--cycle-id')
     audit=sub.add_parser('audit-packet');audit.add_argument('file',type=Path);audit.add_argument('output',type=Path)
+    clinic_user=sub.add_parser('clinic-user')
+    clinic_user.add_argument('email')
+    clinic_serve=sub.add_parser('clinic-serve')
+    clinic_serve.add_argument('--port',type=int,default=8766)
     a = p.parse_args()
+    if a.command=='clinic-user':
+        import getpass
+        from .clinic_workspace import Workspace
+        password=getpass.getpass('New local user password (at least 14 characters): ')
+        if password!=getpass.getpass('Confirm password: '):
+            raise ValueError('Passwords do not match')
+        workspace=Workspace(a.db)
+        try: print(json.dumps(workspace.add_user(a.email,password)))
+        finally: workspace.close()
+        return
+    if a.command=='clinic-serve':
+        from .clinic_server import create_clinic_server
+        server=create_clinic_server(a.db,a.port)
+        print(f'DrugTreasury clinic workspace: http://127.0.0.1:{server.server_port}',flush=True)
+        try:server.serve_forever()
+        except KeyboardInterrupt:pass
+        finally:server.server_close()
+        return
     if a.command=='audit-packet':
         if a.output.suffix.lower() not in ('.html','.htm') or a.output.resolve()==a.file.resolve():raise ValueError('Choose a separate HTML output file')
         result=assemble_audit(json.loads(a.file.read_text()))
