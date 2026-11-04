@@ -92,6 +92,11 @@ def build_demo(directory):
     target=Path(directory);target.mkdir(parents=True,exist_ok=True)
     for name in ['index.html','app.css','desk.css','app.js','portal.js','economics.js','logo.svg','engine-worker.js','intake.js','intake.css','invoice.js','value.js','recovery.js','recovery.css']:
         shutil.copyfile(WEB/name,target/name)
+    shutil.copyfile(WEB/'index.html',target/'demo.html')
+    for name in ('home.html','home.css','entry.css','home-route.js','portal-entry.html'):
+        shutil.copyfile(WEB/name,target/name)
+    shutil.copyfile(WEB/'home.html',target/'index.html')
+    shutil.copyfile(ROOT/'CLINIC_WORKSPACES.md',target/'clinic-workspace-guide.md')
     shutil.copytree(WEB/'fonts',target/'fonts',dirs_exist_ok=True)
     for source,name in [('CLINIC_CHECKLIST.md','clinic-meeting-checklist.md'),('PROSPECTIVE_TEST.md','prospective-market-test.md'),('PORTAL.md','portal-guide.md'),('CLINIC_MEETING_BRIEF.md','clinic-meeting-data-request.md'),('SUPPLIER_PROCEDURE.md','supplier-procedure-guide.md'),('MODEL_RESEARCH.md','model-research.md'),('BUSINESS_ASSESSMENT.md','business-test.md'),('EXPORT_ADAPTER.md','export-adapter.md'),('INVOICE_VARIANCE.md','invoice-audit.md'),('PILOT_VALUE.md','pilot-value.md'),('UNDERPAYMENTS.md','underpayments-guide.md'),('REBATE_TRACKER.md','rebate-guide.md'),('docs/PAID_PILOT_OFFERS.md','pilot-offers.md'),('CLINIC_MVP_DATA.md','clinic-audit-data-request.md')]:shutil.copyfile(ROOT/source,target/name)
     audit=assemble_audit(json.loads((ROOT/'fixtures/audit_packet.json').read_text()))
@@ -124,13 +129,13 @@ def create_demo_server(port=8765):
             if not self.host_ok():return self.respond(403,b'{}')
             path=self.path.split('?')[0]
             if path=='/bootstrap.json':return self.respond(200,json.dumps(context).encode())
-            documents={'/clinic-meeting-checklist.md':'CLINIC_CHECKLIST.md','/prospective-market-test.md':'PROSPECTIVE_TEST.md','/portal-guide.md':'PORTAL.md','/clinic-meeting-data-request.md':'CLINIC_MEETING_BRIEF.md','/supplier-procedure-guide.md':'SUPPLIER_PROCEDURE.md','/model-research.md':'MODEL_RESEARCH.md','/business-test.md':'BUSINESS_ASSESSMENT.md','/export-adapter.md':'EXPORT_ADAPTER.md','/invoice-audit.md':'INVOICE_VARIANCE.md','/pilot-value.md':'PILOT_VALUE.md','/underpayments-guide.md':'UNDERPAYMENTS.md','/rebate-guide.md':'REBATE_TRACKER.md','/pilot-offers.md':'docs/PAID_PILOT_OFFERS.md','/clinic-audit-data-request.md':'CLINIC_MVP_DATA.md'}
+            documents={'/clinic-meeting-checklist.md':'CLINIC_CHECKLIST.md','/prospective-market-test.md':'PROSPECTIVE_TEST.md','/portal-guide.md':'PORTAL.md','/clinic-meeting-data-request.md':'CLINIC_MEETING_BRIEF.md','/supplier-procedure-guide.md':'SUPPLIER_PROCEDURE.md','/model-research.md':'MODEL_RESEARCH.md','/business-test.md':'BUSINESS_ASSESSMENT.md','/export-adapter.md':'EXPORT_ADAPTER.md','/invoice-audit.md':'INVOICE_VARIANCE.md','/pilot-value.md':'PILOT_VALUE.md','/underpayments-guide.md':'UNDERPAYMENTS.md','/rebate-guide.md':'REBATE_TRACKER.md','/pilot-offers.md':'docs/PAID_PILOT_OFFERS.md','/clinic-audit-data-request.md':'CLINIC_MVP_DATA.md','/clinic-workspace-guide.md':'CLINIC_WORKSPACES.md'}
             if path in documents:return self.respond(200,(ROOT/documents[path]).read_bytes(),'text/markdown; charset=utf-8')
             if path in ('/example-audit.html','/example-audit.json'):
                 audit=assemble_audit(json.loads((ROOT/'fixtures/audit_packet.json').read_text()))
                 return self.respond(200,(render_audit(audit) if path.endswith('.html') else json.dumps(audit,indent=2)).encode(),'text/html; charset=utf-8' if path.endswith('.html') else 'application/json; charset=utf-8')
             if path=='/api/health':return self.respond(200,b'{"engine":"python","data":"synthetic"}')
-            name={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/desk.css':'desk.css','/app.js':'app.js','/portal.js':'portal.js','/economics.js':'economics.js','/logo.svg':'logo.svg','/engine-worker.js':'engine-worker.js','/intake.js':'intake.js','/intake.css':'intake.css','/invoice.js':'invoice.js','/value.js':'value.js','/recovery.js':'recovery.js','/recovery.css':'recovery.css'}.get(path)
+            name={'/':'home.html','/index.html':'home.html','/home.html':'home.html','/home.css':'home.css','/entry.css':'entry.css','/home-route.js':'home-route.js','/portal-entry.html':'portal-entry.html','/demo.html':'index.html','/app.css':'app.css','/desk.css':'desk.css','/app.js':'app.js','/portal.js':'portal.js','/economics.js':'economics.js','/logo.svg':'logo.svg','/engine-worker.js':'engine-worker.js','/intake.js':'intake.js','/intake.css':'intake.css','/invoice.js':'invoice.js','/value.js':'value.js','/recovery.js':'recovery.js','/recovery.css':'recovery.css'}.get(path)
             if path in ('/fonts/newsreader-latin.woff2','/fonts/ibm-plex-sans-latin.woff2'):
                 name=path[1:]
             if name is None:return self.respond(404,b'{}')
