@@ -1,5 +1,11 @@
 # Change history
 
+## Unreleased · Local evidence registry
+
+- Immutable server-received intended orders before advice and completed scorecard snapshots.
+- Atomic cross-cycle invoice-line/credit identity reservations, strict idempotent replay and practice-scoped retrieval.
+- Authenticated local API/CLI access; not exposed to the hosted example worker. Local timestamps are not independently attested; production tenant authorization remains separate.
+
 ## 0.5.0 · Evidence pilot · November 3, 2026
 
 - Explicit original-CSV mapping, atomic validation preview and source/mapping/normalized provenance.

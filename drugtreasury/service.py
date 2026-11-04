@@ -5,6 +5,7 @@ import sqlite3
 import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from .evidence_book import EvidenceBook
 from .export_adapter import preview_export
 from .invoice_variance import check_invoice
 from .pilot_value import score_pilot
@@ -25,6 +26,9 @@ from .pilot import stock_position, reconcile_purchase, reconcile_payment, import
 VERSION='0.5.0'
 MAX_BODY=1024*1024
 OPERATIONS={
+ '/v1/pilot-evidence/intents':({'practice_id','event_id','counterfactual','advice_at'},set()),
+ '/v1/pilot-evidence/cycles':({'practice_id','request','intent_ids'},set()),
+ '/v1/pilot-evidence/report':({'practice_id'},{'cycle_id'}),
  '/v1/export-preview':({'request'},set()),
  '/v1/invoice-check':({'request'},set()),
  '/v1/pilot-value':({'request'},set()),
@@ -70,6 +74,13 @@ def execute(db_path,path,payload):
         allowed={'minimum_cases','window_days','downside_quantile','shift_threshold'}
         if not isinstance(configuration,dict) or configuration.keys()-allowed:raise ValueError('Invalid calibration configuration')
     if path=='/v1/collection-profile':return profile(payload['episodes'],payload['payer_id'],payload['hcpcs'],payload['billing_unit'],payload['decision_date'],**configuration)
+    if path.startswith('/v1/pilot-evidence/'):
+        book=EvidenceBook(db_path)
+        try:
+            if path.endswith('/intents'):return book.freeze(**payload)
+            if path.endswith('/cycles'):return book.record(**payload)
+            return book.report(**payload)
+        finally:book.close()
     if path.startswith('/v1/supplier-trial/'):
         trial=QuoteTrial(db_path)
         try:
