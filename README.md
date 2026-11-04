@@ -184,3 +184,7 @@ See [DEMO.md](DEMO.md) for the walkthrough, [PURCHASE_REVIEW_BUSINESS.md](PURCHA
 Open the nine-section portal at `http://127.0.0.1:8765/#dashboard` after running `python3 -m drugtreasury web-demo`. Add/import comparable quotes, update planning stock, recalculate purchases, test dated funding, enter invoice outcomes and staff cost, check payment balances, prepare the clinic meeting, and inspect market evidence. The build version appears in the portal header. See [PORTAL.md](PORTAL.md), [CLINIC_CHECKLIST.md](CLINIC_CHECKLIST.md), and [PROSPECTIVE_TEST.md](PROSPECTIVE_TEST.md).
 
 `python3 -m drugtreasury market-monitor` runs the actual CMS source check, preserving immutable original predictions and source vintages. `data/market/report.json` holds the public scorecard; `state.json` restores an empty registry from the retained public evidence. Initial November 3 records contain fourteen Q1 2027 predictions awaiting actual publication. The scheduled Codex check runs Fridays for ten runs. No real clinic data, private ledger, token or patient information is published in the portal.
+
+## Persistent clinic workspace
+
+Individual local accounts, separate clinic profiles, validated file staging, explicit atomic commits and saved financial reviews are available with `clinic-user` and `clinic-serve`. See [CLINIC_WORKSPACES.md](CLINIC_WORKSPACES.md) for setup, supported formats and the production deployment boundary. The hosted public demo does not receive clinic uploads.
