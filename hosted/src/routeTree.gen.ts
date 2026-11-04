@@ -29,6 +29,7 @@ import { Route as ResearchIndexRouteImport } from './routes/research.index'
 import { Route as ResearchBenchmarksRouteImport } from './routes/research.benchmarks'
 import { Route as ResearchSupplierForecastsRouteImport } from './routes/research.supplier-forecasts'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app.index'
+import { Route as AuthenticatedAppFinancialReviewsRouteImport } from './routes/_authenticated/app.financial-reviews'
 import { Route as AuthenticatedAppImportsRouteImport } from './routes/_authenticated/app.imports'
 import { Route as AuthenticatedAppOnboardingRouteImport } from './routes/_authenticated/app.onboarding'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/app.profile'
@@ -134,6 +135,12 @@ const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
   path: '/app/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAppFinancialReviewsRoute =
+  AuthenticatedAppFinancialReviewsRouteImport.update({
+    id: '/app/financial-reviews',
+    path: '/app/financial-reviews',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAppImportsRoute = AuthenticatedAppImportsRouteImport.update({
   id: '/app/imports',
   path: '/app/imports',
@@ -176,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/research/supplier-forecasts': typeof ResearchSupplierForecastsRoute
   '/purchasing/': typeof PurchasingIndexRoute
   '/research/': typeof ResearchIndexRoute
+  '/app/financial-reviews': typeof AuthenticatedAppFinancialReviewsRoute
   '/app/imports': typeof AuthenticatedAppImportsRoute
   '/app/onboarding': typeof AuthenticatedAppOnboardingRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
@@ -199,6 +207,7 @@ export interface FileRoutesByTo {
   '/research/supplier-forecasts': typeof ResearchSupplierForecastsRoute
   '/purchasing': typeof PurchasingIndexRoute
   '/research': typeof ResearchIndexRoute
+  '/app/financial-reviews': typeof AuthenticatedAppFinancialReviewsRoute
   '/app/imports': typeof AuthenticatedAppImportsRoute
   '/app/onboarding': typeof AuthenticatedAppOnboardingRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
@@ -226,6 +235,7 @@ export interface FileRoutesById {
   '/research/supplier-forecasts': typeof ResearchSupplierForecastsRoute
   '/purchasing/': typeof PurchasingIndexRoute
   '/research/': typeof ResearchIndexRoute
+  '/_authenticated/app/financial-reviews': typeof AuthenticatedAppFinancialReviewsRoute
   '/_authenticated/app/imports': typeof AuthenticatedAppImportsRoute
   '/_authenticated/app/onboarding': typeof AuthenticatedAppOnboardingRoute
   '/_authenticated/app/profile': typeof AuthenticatedAppProfileRoute
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/research/supplier-forecasts'
     | '/purchasing/'
     | '/research/'
+    | '/app/financial-reviews'
     | '/app/imports'
     | '/app/onboarding'
     | '/app/profile'
@@ -276,6 +287,7 @@ export interface FileRouteTypes {
     | '/research/supplier-forecasts'
     | '/purchasing'
     | '/research'
+    | '/app/financial-reviews'
     | '/app/imports'
     | '/app/onboarding'
     | '/app/profile'
@@ -302,6 +314,7 @@ export interface FileRouteTypes {
     | '/research/supplier-forecasts'
     | '/purchasing/'
     | '/research/'
+    | '/_authenticated/app/financial-reviews'
     | '/_authenticated/app/imports'
     | '/_authenticated/app/onboarding'
     | '/_authenticated/app/profile'
@@ -465,6 +478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/app/financial-reviews': {
+      id: '/_authenticated/app/financial-reviews'
+      path: '/app/financial-reviews'
+      fullPath: '/app/financial-reviews'
+      preLoaderRoute: typeof AuthenticatedAppFinancialReviewsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/app/imports': {
       id: '/_authenticated/app/imports'
       path: '/app/imports'
@@ -497,6 +517,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAppFinancialReviewsRoute: typeof AuthenticatedAppFinancialReviewsRoute
   AuthenticatedAppImportsRoute: typeof AuthenticatedAppImportsRoute
   AuthenticatedAppOnboardingRoute: typeof AuthenticatedAppOnboardingRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
@@ -505,6 +526,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAppFinancialReviewsRoute: AuthenticatedAppFinancialReviewsRoute,
   AuthenticatedAppImportsRoute: AuthenticatedAppImportsRoute,
   AuthenticatedAppOnboardingRoute: AuthenticatedAppOnboardingRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,

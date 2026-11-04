@@ -74,12 +74,15 @@ function WorkspaceHeader() {
             </select>
           </label>
         )}
-        <nav aria-label="Workspace" className="flex gap-5">
+        <nav aria-label="Workspace" className="flex flex-wrap gap-x-5 gap-y-2">
           <Link to="/app" activeOptions={{ exact: true }} className={nav} activeProps={active}>
             Overview
           </Link>
           <Link to="/app/imports" className={nav} activeProps={active}>
             Imports
+          </Link>
+          <Link to="/app/financial-reviews" className={nav} activeProps={active}>
+            Financial reviews
           </Link>
           <Link to="/app/onboarding" className={nav} activeProps={active}>
             New clinic

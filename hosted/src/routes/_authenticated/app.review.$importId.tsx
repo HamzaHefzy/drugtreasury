@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { downloadSource, MissingSourceError } from "@/lib/source-files";
 import { diagnostics, importRows } from "@/lib/financial-imports";
 import { KIND_LABEL, useWorkspace } from "@/lib/workspace";
 import { Alert, STATUS_CLS, WsButton, WsHeading, fmtDate } from "@/components/workspace-ui";
@@ -28,6 +29,8 @@ function Review() {
   const { importId } = Route.useParams();
   const { clinic } = useWorkspace();
   const qc = useQueryClient();
+  const [sourceMessage, setSourceMessage] = useState<string | null>(null);
+  const [sourceBusy, setSourceBusy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
 
@@ -51,6 +54,7 @@ function Review() {
     setBusy(true);
     setMsg(null);
     try {
+      await downloadSource(clinic.id, importId, q.data.kind);
       const { data, error } = await supabase.rpc("commit_financial_import", { p_import: importId });
       if (error) throw error;
       const result = data as {
@@ -87,6 +91,34 @@ function Review() {
     }
   }
 
+  async function downloadOriginal() {
+    if (!clinic || !q.data || q.data.clinic_id !== clinic.id) return;
+    setSourceBusy(true);
+    setSourceMessage(null);
+    try {
+      const blob = await downloadSource(clinic.id, importId, q.data.kind);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = ["cases", "quotes", "outcomes"].includes(q.data.kind)
+        ? "source.csv"
+        : "source.json";
+      link.click();
+      URL.revokeObjectURL(url);
+      setSourceMessage("Retained original downloaded through your signed-in clinic membership.");
+    } catch (error) {
+      setSourceMessage(
+        error instanceof MissingSourceError
+          ? error.message
+          : error instanceof Error
+            ? error.message
+            : "Original download failed; canonical records remain available below.",
+      );
+    } finally {
+      setSourceBusy(false);
+    }
+  }
+
   if (q.isLoading) return <p className="text-muted-foreground">Loading…</p>;
   if (q.error) return <Alert>{(q.error as Error).message}</Alert>;
   const imp = q.data;
@@ -114,6 +146,19 @@ function Review() {
         </span>
       </WsHeading>
 
+      <div className="mb-6 space-y-2">
+        <WsButton
+          disabled={sourceBusy || !clinic || clinic.id !== imp.clinic_id}
+          onClick={downloadOriginal}
+        >
+          {sourceBusy ? "Downloading…" : "Download retained original"}
+        </WsButton>
+        <p className="text-sm text-muted-foreground">
+          Original storage is separate from canonical records. Historical imports may have no
+          retained original. Downloads require current clinic membership.
+        </p>
+        {sourceMessage && <Alert tone="info">{sourceMessage}</Alert>}
+      </div>
       {msg && (
         <div className="mb-6">
           <Alert tone={msg.tone}>{msg.text}</Alert>

@@ -4,6 +4,8 @@ import { prepareFinancialImport, diagnostics, importRows } from "@/lib/financial
 import { KIND_LABEL, TEMPLATES } from "@/lib/workspace";
 
 const mocks = vi.hoisted(() => ({
+  upload: vi.fn(),
+  download: vi.fn(),
   run: vi.fn(),
   rpc: vi.fn(),
   navigate: vi.fn(),
@@ -13,7 +15,9 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/workspace", async (original) => ({
   ...(await original<typeof import("@/lib/workspace")>()),
-  useWorkspace: () => ({ clinic: { id: "clinic-A", name: "Test clinic" } }),
+  useWorkspace: () => ({
+    clinic: { id: "11111111-1111-4111-8111-111111111111", name: "Test clinic" },
+  }),
 }));
 vi.mock("@/lib/engine", () => ({
   useEngine: () => ({ status: mocks.engineStatus, run: mocks.run }),
@@ -30,7 +34,12 @@ vi.mock("@tanstack/react-router", async (original) => ({
     <a href={to}>{children}</a>
   ),
 }));
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { rpc: mocks.rpc } }));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    rpc: mocks.rpc,
+    storage: { from: () => ({ upload: mocks.upload, download: mocks.download }) },
+  },
+}));
 import { Route } from "@/routes/_authenticated/app.imports";
 import { Route as ReviewRoute } from "@/routes/_authenticated/app.review.$importId";
 
@@ -40,6 +49,9 @@ function mount() {
 }
 function chooseFile() {
   const file = new File(["original CSV"], "cases.csv", { type: "text/csv" });
+  Object.defineProperty(file, "arrayBuffer", {
+    value: async () => new Uint8Array([1, 2, 3]).buffer,
+  });
   Object.defineProperty(file, "text", { value: async () => "original CSV" });
   fireEvent.change(screen.getByLabelText("File", { exact: false }), { target: { files: [file] } });
   fireEvent.submit(screen.getByRole("button", { name: "Check and stage file" }).closest("form")!);
@@ -49,6 +61,9 @@ beforeEach(() => {
   mocks.engineStatus = "ready";
   mocks.queryData = [];
   mocks.invalidate.mockResolvedValue(undefined);
+  mocks.upload.mockResolvedValue({ data: {}, error: null });
+  mocks.download.mockResolvedValue({ data: new Blob(["original"]), error: null });
+  vi.stubGlobal("crypto", { subtle: { digest: async () => new Uint8Array(32).buffer } });
 });
 afterEach(cleanup);
 
@@ -76,7 +91,12 @@ describe("Canonical hosted imports", () => {
       canonical_content: '[{"case_id":"C-1"}]',
     });
     mocks.rpc.mockResolvedValue({
-      data: { import_id: "import-A", status: "staged", duplicate: false, diagnostics: [] },
+      data: {
+        import_id: "22222222-2222-4222-8222-222222222222",
+        status: "staged",
+        duplicate: false,
+        diagnostics: [],
+      },
       error: null,
     });
     mount();
@@ -87,11 +107,56 @@ describe("Canonical hosted imports", () => {
       content: "original CSV",
     });
     expect(mocks.rpc).toHaveBeenCalledWith("stage_financial_import", {
-      p_clinic: "clinic-A",
+      p_clinic: "11111111-1111-4111-8111-111111111111",
       p_kind: "cases",
       p_filename: "cases.csv",
       p_content: '[{"case_id":"C-1"}]',
     });
+  });
+  it("retains a staged batch and exposes retry instructions after original upload failure", async () => {
+    mocks.run.mockResolvedValue({
+      status: "validated",
+      diagnostics: [],
+      row_count: 1,
+      canonical_content: "[]",
+    });
+    mocks.rpc.mockResolvedValue({
+      data: {
+        import_id: "22222222-2222-4222-8222-222222222222",
+        status: "staged",
+        duplicate: false,
+        diagnostics: [],
+      },
+      error: null,
+    });
+    mocks.upload.mockResolvedValue({ error: { statusCode: "403", message: "denied" } });
+    mount();
+    chooseFile();
+    await screen.findByText(/is staged, but the original file was not preserved/);
+    expect(mocks.navigate).not.toHaveBeenCalled();
+    expect(mocks.rpc).toHaveBeenCalledTimes(1);
+  });
+  it("does not upload or claim a new original for committed canonical duplicates", async () => {
+    mocks.run.mockResolvedValue({
+      status: "validated",
+      diagnostics: [],
+      row_count: 1,
+      canonical_content: "[]",
+    });
+    mocks.rpc.mockResolvedValue({
+      data: {
+        import_id: "22222222-2222-4222-8222-222222222222",
+        status: "committed",
+        duplicate: true,
+        diagnostics: [],
+      },
+      error: null,
+    });
+    mount();
+    chooseFile();
+    await screen.findByText(/This canonical batch already exists/);
+    expect(mocks.upload).not.toHaveBeenCalled();
+    expect(mocks.navigate).not.toHaveBeenCalled();
   });
   it("does not stage blocked files and reports row diagnostics", async () => {
     mocks.run.mockResolvedValue({
@@ -147,10 +212,12 @@ describe("Canonical hosted imports", () => {
 
 describe("Canonical staged review", () => {
   function mountReview() {
-    vi.spyOn(ReviewRoute, "useParams").mockReturnValue({ importId: "import-A" });
+    vi.spyOn(ReviewRoute, "useParams").mockReturnValue({
+      importId: "22222222-2222-4222-8222-222222222222",
+    });
     mocks.queryData = {
-      id: "import-A",
-      clinic_id: "clinic-A",
+      id: "22222222-2222-4222-8222-222222222222",
+      clinic_id: "11111111-1111-4111-8111-111111111111",
       kind: "invoice",
       filename: "invoice.json",
       status: "staged",
@@ -171,7 +238,20 @@ describe("Canonical staged review", () => {
     expect(screen.queryByRole("button", { name: "Discard" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Commit all rows" }));
     await screen.findByText("Committed 1 records to the clinic.");
-    expect(mocks.rpc).toHaveBeenCalledWith("commit_financial_import", { p_import: "import-A" });
+    expect(mocks.rpc).toHaveBeenCalledWith("commit_financial_import", {
+      p_import: "22222222-2222-4222-8222-222222222222",
+    });
+  });
+  it("does not commit when the original is missing and leaves canonical evidence visible", async () => {
+    mocks.download.mockResolvedValue({
+      data: null,
+      error: { statusCode: "404", message: "Object not found" },
+    });
+    mountReview();
+    fireEvent.click(screen.getByRole("button", { name: "Commit all rows" }));
+    await screen.findByText(/No original file is available/);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(screen.getByText(/"unit_price": "100.00"/)).toBeTruthy();
   });
   it("shows atomic rejection diagnostics rather than claiming success", async () => {
     mocks.rpc.mockResolvedValue({
