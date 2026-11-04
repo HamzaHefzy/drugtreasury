@@ -74,3 +74,7 @@ The deployed root now serves the company homepage. `/demo.html#dashboard` is the
 The local link opens `http://127.0.0.1:8766` on the visitor's own computer and requires the application to be running. This is a navigational connection, not hosted backend integration or shared sign-on. Remote clinic hosting remains unconfigured. Private clinic assets, databases, accounts and uploads are excluded from the static Site build. The Site retains its existing audience; a homepage does not change access permissions.
 
 Homepage navigation, FAQ, clinic entry, legacy redirects and three representative routes at actual 390px viewport were checked; viewport restored afterward. Publication evidence is recorded in the focused homepage PR.
+
+### Flagship design revision
+
+The current homepage adapts the portable design built in Lovable project `e3131447-8dcc-4524-9e8b-e04943cd9861`, design commit `ba64c49c38adb5618697728f71eb233b54bd1701`. It uses flat institutional typography, plain workflow rows, a worked financial example and native mobile navigation/FAQs. Generic floating cards, decorative process mockups and repeated abstract slogans were removed. Product copy was corrected against the Python engines: contract reviews compare allowed amounts rather than payer cash, unsupported amounts are withheld, and an issued credit does not establish incremental realized value. The original custom ledger logo and self-hosted fonts are preserved. The clinic-entry page keeps its own stylesheet.
