@@ -68,6 +68,16 @@ class EvidenceBook:
                 self._db.execute(f'''CREATE TRIGGER IF NOT EXISTS {table}_{operation.lower()}_immutable
                     BEFORE {operation} ON {table} BEGIN SELECT RAISE(ABORT,'Evidence is append-only'); END''')
 
+        conflicts = {
+            'evidence_intents': '(practice_id=NEW.practice_id AND event_id=NEW.event_id) OR (practice_id=NEW.practice_id AND intent_id=NEW.intent_id)',
+            'evidence_cycles': 'practice_id=NEW.practice_id AND cycle_id=NEW.cycle_id',
+            'evidence_claims': 'practice_id=NEW.practice_id AND namespace=NEW.namespace AND token=NEW.token',
+        }
+        for table, predicate in conflicts.items():
+            self._db.execute(f"""CREATE TRIGGER IF NOT EXISTS {table}_replace_immutable
+                BEFORE INSERT ON {table} WHEN EXISTS(SELECT 1 FROM {table} WHERE {predicate})
+                BEGIN SELECT RAISE(ABORT,'Evidence replacement is forbidden'); END""")
+
     def close(self):
         self._db.close()
 
