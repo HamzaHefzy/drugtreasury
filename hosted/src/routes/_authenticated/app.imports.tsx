@@ -3,13 +3,23 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { KIND_LABEL, MAX_SOURCE_BYTES, TEMPLATES, useWorkspace } from "@/lib/workspace";
+import { useEngine } from "@/lib/engine";
+import {
+  prepareFinancialImport,
+  type Diagnostic,
+  type ImportPreview,
+  type StageResult,
+} from "@/lib/financial-imports";
 import { Alert, Field, STATUS_CLS, WsButton, WsHeading, fmtDate } from "@/components/workspace-ui";
 
 export const Route = createFileRoute("/_authenticated/app/imports")({
   head: () => ({
     meta: [
       { title: "Imports — DrugTreasury workspace" },
-      { name: "description", content: "Upload canonical CSV and JSON source files and review import history." },
+      {
+        name: "description",
+        content: "Upload canonical CSV and JSON source files and review import history.",
+      },
       { property: "og:title", content: "Imports — DrugTreasury workspace" },
       { property: "og:description", content: "Source file imports for a DrugTreasury clinic." },
       { property: "og:type", content: "website" },
@@ -20,10 +30,10 @@ export const Route = createFileRoute("/_authenticated/app/imports")({
   component: Imports,
 });
 
-type StageResult = { import_id: string; status: string; duplicate: boolean; errors: string[] };
-
 function Imports() {
   const { clinic } = useWorkspace();
+  const engine = useEngine();
+  const [validation, setValidation] = useState<Diagnostic[]>([]);
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [kind, setKind] = useState("cases");
@@ -37,8 +47,10 @@ function Imports() {
     queryKey: ["imports", clinic?.id],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("imports")
-        .select("id, kind, filename, source_sha256, byte_size, status, row_count, created_at")
+        .from("financial_imports")
+        .select(
+          "id, kind, filename, source_sha256, normalized_sha256, status, row_count, created_at",
+        )
         .eq("clinic_id", clinic!.id)
         .order("created_at", { ascending: false })
         .limit(100);
@@ -62,19 +74,33 @@ function Imports() {
     if (!file || !clinic) return;
     setError(null);
     setResult(null);
-    if (file.size > MAX_SOURCE_BYTES) return setError("This file is larger than 1 MiB. Split it and import each part.");
+    setValidation([]);
+    if (file.size > MAX_SOURCE_BYTES)
+      return setError("This file is larger than 1 MiB. Split it and import each part.");
     setBusy(true);
     try {
       const text = await file.text();
-      const { data, error } = await supabase.rpc("stage_import", { p_clinic: clinic.id, p_kind: kind, p_filename: file.name.slice(0, 200), p_content: text });
+      const preview = await prepareFinancialImport(
+        (input) => engine.run<ImportPreview>("clinic-import-preview", input),
+        kind,
+        text,
+      );
+      if (preview.status !== "validated" || !preview.canonical_content) {
+        setValidation(preview.diagnostics);
+        setError("The Python engine blocked this file. Nothing was staged.");
+        return;
+      }
+      const { data, error } = await supabase.rpc("stage_financial_import", {
+        p_clinic: clinic.id,
+        p_kind: kind,
+        p_filename: file.name.slice(0, 200),
+        p_content: preview.canonical_content,
+      });
       if (error) throw error;
       const r = data as unknown as StageResult;
-      if (r.status === "staged" && !r.duplicate) {
-        const up = await supabase.storage.from("sources").upload(`${clinic.id}/${r.import_id}`, file, { contentType: file.type || "text/plain" });
-        if (up.error) setError(`The records are staged, but the original file copy could not be stored (${up.error.message}).`);
-      }
       await qc.invalidateQueries({ queryKey: ["imports", clinic.id] });
-      if (r.status === "staged" && !r.duplicate) navigate({ to: "/app/review/$importId", params: { importId: r.import_id } });
+      if (r.status === "staged" && !r.duplicate)
+        navigate({ to: "/app/review/$importId", params: { importId: r.import_id } });
       else setResult(r);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Import failed.");
@@ -86,7 +112,10 @@ function Imports() {
   return (
     <div>
       <WsHeading eyebrow={clinic.name} title="Imports">
-        Files are checked by the server against the canonical format. Valid files are staged for your review; nothing is saved to the clinic's records until you commit.
+        The shared Python engine validates your file and converts CSV to canonical JSON. The server
+        then checks structure and stages the batch; clinic records change only when you commit.
+        Canonical JSON and its hash are retained; original uploaded CSV bytes are not stored by this
+        workflow.
       </WsHeading>
       <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
         <form onSubmit={submit} className="space-y-5">
@@ -99,29 +128,64 @@ function Imports() {
               ))}
             </select>
           </Field>
-          <Field label="File" hint="Up to 1 MiB. CSV: plain comma-separated, no quoted fields, exact headers. JSON: an array of documents with every amount as a decimal string.">
-            <input className="field" type="file" required accept={kind === "cases" || kind === "quotes" ? ".csv,text/csv" : ".json,application/json"} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          <Field
+            label="File"
+            hint="Up to 1 MiB. CSV: exact canonical headers with standard quoted fields supported. JSON: one evidence request object; every amount is a decimal string. No patient identifiers."
+          >
+            <input
+              className="field"
+              type="file"
+              required
+              accept={
+                ["cases", "quotes", "outcomes"].includes(kind)
+                  ? ".csv,text/csv"
+                  : ".json,application/json"
+              }
+              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            />
           </Field>
           {error && <Alert>{error}</Alert>}
+          {engine.status !== "ready" && (
+            <Alert tone="info">
+              {engine.status === "failed"
+                ? "The Python engine failed to load. Refresh before importing."
+                : "Loading the Python validator…"}
+            </Alert>
+          )}
+          {validation.length > 0 && (
+            <ul className="list-disc pl-5 text-sm" aria-label="Validation diagnostics">
+              {validation.map((d, index) => (
+                <li key={index}>
+                  Row {d.row}: {d.message}
+                </li>
+              ))}
+            </ul>
+          )}
           {result?.duplicate && (
             <Alert tone="info">
               This exact file was already imported ({result.status}).{" "}
-              <Link to="/app/review/$importId" params={{ importId: result.import_id }} className="underline">
+              <Link
+                to="/app/review/$importId"
+                params={{ importId: result.import_id }}
+                className="underline"
+              >
                 Open it
               </Link>
             </Alert>
           )}
           {result?.status === "rejected" && (
             <Alert>
-              <p className="font-semibold">File rejected. Nothing was saved.</p>
+              <p className="font-semibold">Batch rejected. No clinic records were committed.</p>
               <ul className="mt-2 list-disc pl-5">
-                {result.errors.map((e) => (
-                  <li key={e}>{e}</li>
+                {result.diagnostics.map((e, index) => (
+                  <li key={index}>
+                    Row {e.row}: {e.message}
+                  </li>
                 ))}
               </ul>
             </Alert>
           )}
-          <WsButton type="submit" disabled={busy || !file}>
+          <WsButton type="submit" disabled={busy || !file || engine.status !== "ready"}>
             {busy ? "Checking…" : "Check and stage file"}
           </WsButton>
         </form>
@@ -129,7 +193,9 @@ function Imports() {
           <summary className="cursor-pointer font-medium">Format for {KIND_LABEL[kind]}</summary>
           <pre className="mt-3 overflow-x-auto whitespace-pre text-xs">{TEMPLATES[kind]}</pre>
           <p className="mt-3 text-xs text-muted-foreground">
-            IDs are your own opaque references (letters, digits, - and _), never patient identifiers. NDC is the exact 11-digit code. Unknown columns or fields cause rejection.
+            These are synthetic examples, not your clinic records. IDs are your own opaque
+            references, never patient identifiers. NDC is the exact 11-digit code. Unknown columns
+            or fields cause rejection.
           </p>
         </details>
       </div>
@@ -152,7 +218,11 @@ function Imports() {
             {history.data?.map((i) => (
               <tr key={i.id} className="border-b border-rule">
                 <td className="py-2 pr-4">
-                  <Link to="/app/review/$importId" params={{ importId: i.id }} className="text-primary underline">
+                  <Link
+                    to="/app/review/$importId"
+                    params={{ importId: i.id }}
+                    className="text-primary underline"
+                  >
                     {i.filename}
                   </Link>
                 </td>
@@ -178,4 +248,3 @@ function Imports() {
     </div>
   );
 }
-
