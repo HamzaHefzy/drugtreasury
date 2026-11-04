@@ -4,6 +4,7 @@ import csv
 import json
 from pathlib import Path
 from datetime import datetime, timezone
+from .evidence_book import EvidenceBook
 from .export_adapter import preview_export
 from .invoice_variance import check_invoice
 from .pilot_value import score_pilot
@@ -103,7 +104,21 @@ def main():
     freeze=sub.add_parser('freeze-supplier');freeze.add_argument('file',type=Path);freeze.add_argument('--decision-now',action='store_true')
     outcome=sub.add_parser('record-supplier-outcome');outcome.add_argument('prediction_id');outcome.add_argument('file',type=Path)
     sub.add_parser('supplier-trial-report')
+    for command in ('freeze-purchase-intent','record-pilot-cycle'):
+        parser=sub.add_parser(command);parser.add_argument('file',type=Path)
+    evidence_report=sub.add_parser('pilot-evidence-report');evidence_report.add_argument('practice_id');evidence_report.add_argument('--cycle-id')
     a = p.parse_args()
+    if a.command in ('freeze-purchase-intent','record-pilot-cycle','pilot-evidence-report'):
+        book=EvidenceBook(a.db)
+        try:
+            if a.command=='pilot-evidence-report':result=book.report(a.practice_id,a.cycle_id)
+            else:
+                payload=json.loads(a.file.read_text())
+                expected={'practice_id','event_id','counterfactual','advice_at'} if a.command=='freeze-purchase-intent' else {'practice_id','request','intent_ids'}
+                if not isinstance(payload,dict) or set(payload)!=expected:raise ValueError('Evidence request fields do not match operation schema')
+                result=(book.freeze if a.command=='freeze-purchase-intent' else book.record)(**payload)
+        finally:book.close()
+        print(json.dumps(result,indent=2));return
     if a.command in ('freeze-supplier','record-supplier-outcome','supplier-trial-report'):
         trial=QuoteTrial(a.db)
         try:

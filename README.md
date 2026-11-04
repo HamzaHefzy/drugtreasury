@@ -33,6 +33,10 @@ Start with a supplier export, review a same-product purchase, then reconcile its
 
 Track scoped work in [Issues](https://github.com/HamzaHefzy/drugtreasury/issues) and [pull requests](https://github.com/HamzaHefzy/drugtreasury/pulls?q=is%3Apr). The initial foundation is merged; subsequent backend, portal and process work has separate PRs. Real-clinic value remains open in [#3](https://github.com/HamzaHefzy/drugtreasury/issues/3). Read [contribution guidance](CONTRIBUTING.md), [security reporting](SECURITY.md), and [release readiness](docs/RELEASE_READINESS.md) before contributing or making production claims.
 
+## Freeze the intended order before advice
+
+The local [evidence registry](EVIDENCE_BOOK.md) preserves immutable purchase intents and completed cycle inputs/results. It uses server receipt time and reserves evidenced invoice-line and credit identities across cycles, so replay or a different credit ID cannot reuse the same memo. Corrections are not silent edits. The hosted example portal does not write this database; authenticated local API and CLI operations do. The local administrator token does not provide production tenant roles.
+
 ## Supplier prediction and procedure economics
 
 Pilot 0.4 adds an exact-context supplier quote predictor, a procedure economics workbench and an append-only local supplier trial. The calculator reports expected/downside profit, full-package waste, staff/supplies/overhead, financing, cash reserve and a conditional package-price ceiling. Quote forecasts remain exploratory and require actual supplier history. See [SUPPLIER_PROCEDURE.md](SUPPLIER_PROCEDURE.md) for runnable examples, clinic CSV fields and prospective test instructions. [MODEL_RESEARCH.md](MODEL_RESEARCH.md) documents the CatBoost/LightGBM research order; neither is a trained or deployed model.

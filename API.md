@@ -112,3 +112,14 @@ These authenticated stateless endpoints use the same functions as the CLI and ho
 | `POST /v1/pilot-value` | [Pilot scorecard](PILOT_VALUE.md) | Calculate entered cycle cost value after staff time, fees and setup; exclude missing evidence and duplicate credit references. |
 
 CLI equivalents: `python3 -m drugtreasury export-preview request.json`, `invoice-check fixtures/variance_demo.json`, and `pilot-value fixtures/pilot_value_example.json`. Decimal inputs are strings; invoice whole-package counts are JSON integers. Input schemas differ deliberately and are documented in their guides. Source references and hashes provide traceability, not external document verification. A stateless scorecard is not a persistent cross-cycle ledger: retain original records and canonical identities locally.
+
+
+## Frozen local pilot evidence
+
+`POST /v1/pilot-evidence/intents` accepts exactly `practice_id`, `event_id`, `counterfactual`, and future `advice_at`. The backend records receipt time and freezes the intended purchase; callers cannot supply its `recorded_at`.
+
+`POST /v1/pilot-evidence/cycles` accepts exactly `practice_id`, a completed scorecard `request`, and `intent_ids` mapping purchase event IDs to their frozen intents. The backend uses those immutable counterfactuals and atomically stores the original inputs/report and cross-cycle purchase/credit reservations. A conflicting reuse is rejected; identical replay returns the stored snapshot.
+
+`POST /v1/pilot-evidence/report` requires `practice_id`, with optional `cycle_id`. These persistent operations use the configured local SQLite database and require the existing API token. Practice IDs scope records; the local token is an administrator credential, not production per-user tenant authorization. This registry is not exposed through the hosted example worker.
+
+CLI equivalents: `--db pilot.sqlite3 freeze-purchase-intent intent.json`, `--db pilot.sqlite3 record-pilot-cycle cycle.json`, and `--db pilot.sqlite3 pilot-evidence-report PRACTICE_ID [--cycle-id CYCLE_ID]`. See [Evidence registry](EVIDENCE_BOOK.md) for exact identity, chronology, replay and correction rules. Local clock/source references are not external attestations, and historical records cannot be retroactively turned into frozen pre-advice intents.
