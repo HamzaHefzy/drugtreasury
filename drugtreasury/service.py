@@ -44,6 +44,9 @@ OPERATIONS={
  '/v1/supplier-trial/outcome':({'prediction_id','observation'},set()),
  '/v1/supplier-trial/report':(set(),set()),
  '/v1/clinic-map-preview':({'request'},set()),
+ '/v1/quote-ml-trial/freeze':({'request'},set()),
+ '/v1/quote-ml-trial/outcome':({'prediction_id','observation'},set()),
+ '/v1/quote-ml-trial/report':(set(),set()),
  '/v1/supplier-ml-forecast':({'request'},set()),
  '/v1/supplier-forecast':({'request'},set()),
  '/v1/procedure-estimate':({'request'},set()),
@@ -104,6 +107,14 @@ def execute(db_path,path,payload):
     if path=='/v1/export-preview':return preview_export(payload['request'])
     if path=='/v1/invoice-check':return check_invoice(payload['request'])
     if path=='/v1/pilot-value':return score_pilot(payload['request'])
+    if path.startswith('/v1/quote-ml-trial/'):
+        from .quote_ml_trial import QuoteMLTrial
+        trial=QuoteMLTrial(db_path)
+        try:
+            if path.endswith('/freeze'):return trial.freeze(payload['request'])
+            if path.endswith('/outcome'):return trial.record(payload['prediction_id'],payload['observation'])
+            return trial.report()
+        finally:trial.close()
     if path=='/v1/clinic-map-preview':return preview_clinic_csv(payload['request'])
     if path=='/v1/supplier-ml-forecast':return supplier_ml_forecast(payload['request'])
     if path=='/v1/supplier-forecast':return supplier_forecast(payload['request'])

@@ -2,9 +2,17 @@
 
 [![Backend tests](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml/badge.svg)](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml)
 
-A purchasing and financial evidence desk for independent rheumatology practices. **Pilot software**
+Financial operations for infusion practices. **Pilot software.**
 
-An executable first backend for MarginGuard: deterministic drug economics, effective-dated CMS reference data, and a balanced financial subledger. Includes an interactive browser demo, a local authenticated API, effective-dated payer contracts and a shared purchasing planner. Python 3.11+; no third-party backend runtime dependencies.
+The DrugTreasury backend provides deterministic drug economics, effective-dated CMS reference data, and a balanced financial subledger. Includes an interactive browser demo, a local authenticated API, effective-dated payer contracts and a shared purchasing planner. Python 3.11+; the deterministic backend uses the standard library. The optional ML challenger uses scikit-learn.
+
+## Choose the right workspace
+
+- **Company website and fictional demo:** [DrugTreasury](https://drugtreasury-marginguard.hz321.chatgpt.site/). Current audience is restricted; a live URL does not establish anonymous access.
+- **Clinic financial records:** use the installed local clinic workspace. [Set up an account](CLINIC_WORKSPACES.md), then [enter one treatment or map a CSV](docs/CLINIC_DATA_ENTRY.md). Names, charts and patient identifiers are not requested.
+- **Follow-through:** [Review work queue](docs/CLINIC_WORK_QUEUE.md) with assignment and evidence history; task closure is not verified recovery.
+- **Predictive model:** [Implemented model and evaluation boundaries](docs/PREDICTIVE_MODEL_SELECTION.md), [prospective frozen trial](docs/ML_PROSPECTIVE_TRIAL.md).
+- **New engineer:** [Start here](docs/ENGINEER_START_HERE.md). Hosted release remains gated by [live migration, authentication and integration checks](docs/HOSTED_RELEASE_CHECKLIST.md).
 
 ## Open the live product demo
 

@@ -107,6 +107,9 @@ def main():
     freeze=sub.add_parser('freeze-supplier');freeze.add_argument('file',type=Path);freeze.add_argument('--decision-now',action='store_true')
     outcome=sub.add_parser('record-supplier-outcome');outcome.add_argument('prediction_id');outcome.add_argument('file',type=Path)
     sub.add_parser('supplier-trial-report')
+    ml_freeze=sub.add_parser('freeze-ml-quote');ml_freeze.add_argument('file',type=Path)
+    ml_outcome=sub.add_parser('record-ml-quote-outcome');ml_outcome.add_argument('prediction_id');ml_outcome.add_argument('file',type=Path)
+    sub.add_parser('ml-quote-trial-report')
     for command in ('freeze-purchase-intent','record-pilot-cycle'):
         parser=sub.add_parser(command);parser.add_argument('file',type=Path)
     evidence_report=sub.add_parser('pilot-evidence-report');evidence_report.add_argument('practice_id');evidence_report.add_argument('--cycle-id')
@@ -173,6 +176,15 @@ def main():
     if a.command in ('export-preview','invoice-check','pilot-value','underpayment-review','rebate-review'):
         operation={'underpayment-review':review_underpayments,'rebate-review':evaluate_rebates,'export-preview':preview_export,'invoice-check':check_invoice,'pilot-value':score_pilot}[a.command]
         print(json.dumps(operation(json.loads(a.file.read_text())),indent=2));return
+    if a.command in ('freeze-ml-quote','record-ml-quote-outcome','ml-quote-trial-report'):
+        from .quote_ml_trial import QuoteMLTrial
+        trial=QuoteMLTrial(a.db)
+        try:
+            if a.command=='freeze-ml-quote':result=trial.freeze(json.loads(a.file.read_text()))
+            elif a.command=='record-ml-quote-outcome':result=trial.record(a.prediction_id,json.loads(a.file.read_text()))
+            else:result=trial.report()
+        finally:trial.close()
+        print(json.dumps(result,indent=2));return
     if a.command=='supplier-ml-forecast':
         from .quote_ml import forecast
         print(json.dumps(forecast(json.loads(a.file.read_text())),indent=2));return
