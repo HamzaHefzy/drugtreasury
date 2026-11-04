@@ -140,12 +140,18 @@ function Overview() {
           </p>
 
           <div className="mt-10 border-l-2 border-caution pl-5">
-            <h2 className="text-lg font-semibold">Analysis pending</h2>
+            <h2 className="text-lg font-semibold">Review committed evidence</h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              Canonical records are validated inputs. This overview reports record counts only;
-              saved financial reviews and work queues are not yet connected in this hosted
-              workspace. No calculated totals, shortfall amounts or savings are shown here. Legacy
-              tables and fictional example pages do not supply these counts.
+              Canonical records are validated inputs. This overview reports record counts only; open
+              financial reviews for saved Python decisions, evidence checks and pending items.
+              Hosted task assignment is not connected. No calculated totals, shortfall amounts or
+              savings are shown here. Legacy tables and fictional example pages do not supply these
+              counts.
+            </p>
+            <p className="mt-3 text-sm">
+              <Link to="/app/financial-reviews" className="text-primary underline">
+                Open financial reviews
+              </Link>
             </p>
             <p className="mt-3 text-sm">
               <a href={PYTHON_EXAMPLE_URL} className="text-primary underline">

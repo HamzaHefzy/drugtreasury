@@ -106,7 +106,7 @@ def build_demo(directory):
     context=demo_context();context['runtime_mode']='browser'
     (target/'bootstrap.json').write_text(json.dumps(context,indent=2)+'\n')
     # These exact source files also execute in browser Python for the hosted demo.
-    sources={name:(ROOT/'drugtreasury'/name).read_text() for name in ['__init__.py','arithmetic.py','algorithm.py','portfolio.py','funding.py','treasury.py','opportunities.py','pilot.py','supplier.py','procedure.py','intake.py','export_adapter.py','invoice_variance.py','pilot_value.py','underpayments.py','rebate_tracker.py','clinic_imports.py','clinic_mapping.py']}
+    sources={name:(ROOT/'drugtreasury'/name).read_text() for name in ['__init__.py','arithmetic.py','algorithm.py','portfolio.py','funding.py','treasury.py','opportunities.py','pilot.py','supplier.py','procedure.py','intake.py','export_adapter.py','invoice_variance.py','pilot_value.py','underpayments.py','rebate_tracker.py','clinic_imports.py','clinic_mapping.py','clinic_review.py']}
     (target/'engine.json').write_text(json.dumps(sources)+'\n')
     hashes={name:hashlib.sha256(text.encode()).hexdigest() for name,text in sources.items()}
     (target/'engine-manifest.json').write_text(json.dumps({'source_sha256':hashes,'runtime':'Python Decimal, shared with backend'},indent=2)+'\n')

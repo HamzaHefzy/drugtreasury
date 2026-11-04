@@ -24,7 +24,8 @@ export type EngineOp =
   | "supplier-forecast"
   | "procedure-estimate"
   | "import-quotes"
-  | "clinic-import-preview";
+  | "clinic-import-preview"
+  | "clinic-financial-review";
 
 type Pending = { resolve: (v: unknown) => void; reject: (e: Error) => void };
 

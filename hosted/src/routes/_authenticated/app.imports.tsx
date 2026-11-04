@@ -10,6 +10,7 @@ import {
   type ImportPreview,
   type StageResult,
 } from "@/lib/financial-imports";
+import { preserveSource } from "@/lib/source-files";
 import { Alert, Field, STATUS_CLS, WsButton, WsHeading, fmtDate } from "@/components/workspace-ui";
 
 export const Route = createFileRoute("/_authenticated/app/imports")({
@@ -99,9 +100,23 @@ function Imports() {
       if (error) throw error;
       const r = data as unknown as StageResult;
       await qc.invalidateQueries({ queryKey: ["imports", clinic.id] });
-      if (r.status === "staged" && !r.duplicate)
-        navigate({ to: "/app/review/$importId", params: { importId: r.import_id } });
-      else setResult(r);
+      setResult(r);
+      if (r.status === "staged") {
+        try {
+          const source = await preserveSource(clinic.id, r, kind, file);
+          if (source.status === "already_exists") {
+            setError(
+              "An original source already exists for this canonical import. It was not replaced; this selected file was not newly stored. Open the import to download the retained original.",
+            );
+            return;
+          }
+          await navigate({ to: "/app/review/$importId", params: { importId: r.import_id } });
+        } catch (sourceError) {
+          setError(
+            `Canonical import ${r.import_id} is staged, but the original file was not preserved. ${sourceError instanceof Error ? sourceError.message : "Retry with the same file."} Nothing was committed or discarded.`,
+          );
+        }
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Import failed.");
     } finally {
@@ -114,8 +129,9 @@ function Imports() {
       <WsHeading eyebrow={clinic.name} title="Imports">
         The shared Python engine validates your file and converts CSV to canonical JSON. The server
         then checks structure and stages the batch; clinic records change only when you commit.
-        Canonical JSON and its hash are retained; original uploaded CSV bytes are not stored by this
-        workflow.
+        Original file bytes are uploaded separately to private clinic storage before review. If that
+        upload fails, the staged import remains available for retry; nothing is committed
+        automatically.
       </WsHeading>
       <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
         <form onSubmit={submit} className="space-y-5">
@@ -163,7 +179,8 @@ function Imports() {
           )}
           {result?.duplicate && (
             <Alert tone="info">
-              This exact file was already imported ({result.status}).{" "}
+              This canonical batch already exists ({result.status}). Any previously retained
+              original remains unchanged. This selected file was not stored.{" "}
               <Link
                 to="/app/review/$importId"
                 params={{ importId: result.import_id }}
