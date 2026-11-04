@@ -26,6 +26,7 @@ begin
   perform pg_temp.assert_true(not has_function_privilege('service_role','public.dt_financial_object(jsonb,text,boolean)','execute'),'default service helper execute revoked');
   perform pg_temp.assert_true(not has_function_privilege('authenticated','public.dt_financial_json_guard(json,integer)','execute'),'JSON helper execute revoked');
   perform pg_temp.assert_true(not has_table_privilege('authenticated','public.financial_records','INSERT'),'no direct canonical writes');
+  perform pg_temp.assert_true(not has_function_privilege('anon','public.stage_financial_import(uuid,text,text,text)','execute'),'anonymous staging RPC denied');
   perform pg_temp.assert_true(not has_table_privilege('service_role','public.financial_imports','UPDATE'),'no ambient service writes');
   begin perform public.dt_audit(clinic,'forged','{}'); raise exception 'Audit call unexpectedly allowed'; exception when insufficient_privilege then null; end;
   begin perform public.stage_financial_import(other,'cases','wrong.json',current_setting('dt.fixture_cases')); raise exception 'Other clinic stage allowed'; exception when insufficient_privilege then null; end;
@@ -33,6 +34,7 @@ begin
   perform pg_temp.assert_true(staged->>'status'='staged','canonical case fixture stages');
   perform pg_temp.assert_true(staged->>'validation_scope'='structure_only','structure only label');
   perform set_config('dt.cases_import',staged->>'import_id',true);
+  perform pg_temp.assert_true((select source_text=current_setting('dt.fixture_cases') and source_sha256=encode(sha256(convert_to(source_text,'UTF8')),'hex') and normalized_sha256=encode(sha256(convert_to(normalized_payload::text,'UTF8')),'hex') from public.financial_imports where id=(staged->>'import_id')::uuid),'server source and normalized provenance hashes');
   again:=public.stage_financial_import(clinic,'cases','alias.json',(current_setting('dt.fixture_cases')::jsonb)::text);
   perform pg_temp.assert_true(again->>'import_id'=staged->>'import_id' and (again->>'duplicate')::boolean,'normalized whitespace/key-order alias dedup');
   perform pg_temp.assert_true(public.can_upload_source(clinic::text||'/'||(staged->>'import_id')||'/cases.json'),'canonical staged private upload');
@@ -119,6 +121,7 @@ begin
   rid:=public.save_financial_review(clinic,'{"financial_engine_status":"withheld"}','test-engine',repeat('a',64),repeat('b',64),array[current_setting('dt.cases_import')::uuid]);
   perform pg_temp.assert_true((select externally_verified=false from public.financial_reviews where id=rid),'review forced unverified');
   begin perform public.save_financial_review(clinic,'{"externally_verified":true}','test-engine',repeat('a',64),repeat('b',64),array[current_setting('dt.cases_import')::uuid]); raise exception 'Client verification accepted'; exception when raise_exception then if sqlerrm='Client verification accepted' then raise; end if; end;
+  begin perform public.save_financial_review(clinic,'{"nested":{"externally_verified":true}}','test-engine',repeat('a',64),repeat('b',64),array[current_setting('dt.cases_import')::uuid]); raise exception 'Nested verification accepted'; exception when raise_exception then if sqlerrm='Nested verification accepted' then raise; end if; end;
   begin perform public.save_financial_review(clinic,'{}','test-engine',repeat('a',64),repeat('b',64),array[(staged->>'import_id')::uuid]); raise exception 'Staged source accepted'; exception when insufficient_privilege then null; end;
 end $$;
 -- A second actual JWT principal sees no first-clinic rows and cannot commit its imports.
