@@ -8,7 +8,20 @@
       "when": 1793829339585,
       "tag": "0000_clinic_workspace",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793833028607,
+      "tag": "0001_internal_privileges",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793833028608,
+      "tag": "0002_canonical_financial_records",
+      "breakpoints": true
     }
   ]
 }
-
