@@ -151,3 +151,19 @@ class EvidenceBookTests(unittest.TestCase):
         self.finish()
         with self.assertRaisesRegex(ValueError,'within this cycle'):self.book.record('p',q,ids)
         self.assertEqual(self.book.report('p')['cycles'],[])
+
+
+    def test_sql_replace_cannot_bypass_immutability(self):
+        q,ids,_=self.prepare();self.finish();self.book.record('p',q,ids)
+        before=self.book.report('p')
+        db=sqlite3.connect(self.path)
+        try:
+            self.assertEqual(db.execute('PRAGMA recursive_triggers').fetchone()[0],0)
+            for table in ('evidence_intents','evidence_cycles','evidence_claims'):
+                record=db.execute(f'SELECT * FROM {table} LIMIT 1').fetchone()
+                placeholders=','.join('?' for _ in record)
+                with self.subTest(table=table),self.assertRaises(sqlite3.IntegrityError):
+                    db.execute(f'INSERT OR REPLACE INTO {table} VALUES({placeholders})',record)
+                db.rollback()
+        finally:db.close()
+        self.assertEqual(self.book.report('p'),before)
