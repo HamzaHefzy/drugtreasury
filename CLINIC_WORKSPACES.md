@@ -40,3 +40,21 @@ Production launch still requires managed TLS hosting, encrypted storage and back
 ## Tests
 
 `python3 -m unittest discover -s tests -q` covers the existing engines plus clinic-level isolation, HTTP access/CSRF/origin checks, session revocation/expiry, atomic rollback, duplicate quote scope, persistence and full synthetic CSV-to-review flow. Browser QA separately exercises sign-in, profile creation, file preview, commit and saved review.
+
+## Evidence coverage and recovery rehearsal
+
+The clinic overview now shows evidence gates for purchase review, completed outcomes, invoice review, contract payments and rebates. Gates are recomputed from committed payloads, not upload counts. “Available for review” does not mean a profitable order, a supported recovery or operational production readiness; blocked units remain visible.
+
+Create a consistent snapshot with the running service using SQLite's backup API:
+
+```sh
+python3 -m drugtreasury --db data/private/clinics.sqlite3 clinic-backup data/private/clinics-backup.sqlite3
+```
+
+The output includes a SHA-256 and integrity/foreign-key checks. Retain that SHA-256 separately in your approved recovery record. The destination must not already exist. To rehearse restoration to a **new** path:
+
+```sh
+python3 -m drugtreasury --db data/private/recovery-test.sqlite3 clinic-restore data/private/clinics-backup.sqlite3 --sha256 YOUR_RECORDED_SHA256
+```
+
+Restore rejects a mismatched hash, checks the database and revokes all copied sessions. Existing users must sign in again. Backups are created with owner-only file permissions, but are not encrypted or offsite. They contain sensitive records and password hashes. A managed encryption/retention/offsite policy and an actual deployment restore drill remain required. Never commit backups or include them in the hosted Site archive.

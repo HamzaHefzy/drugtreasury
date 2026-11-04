@@ -91,6 +91,7 @@ def create_clinic_server(db_path, port=8766):
                 if len(parts)>=3 and parts[:2]==['clinic-api','clinics']:
                     clinic=parts[2]
                     if len(parts)==3 and not mutation:self.send(200,book.overview(user,clinic));return
+                    if len(parts)==4 and parts[3]=='readiness' and not mutation:self.send(200,book.readiness(user,clinic));return
                     if len(parts)==4 and parts[3]=='reviews' and mutation:
                         if payload:raise ValueError('No fields expected')
                         self.send(201,book.review(user,clinic));return

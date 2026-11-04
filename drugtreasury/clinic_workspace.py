@@ -120,6 +120,14 @@ class Workspace:
         reviews=[{'review_id':r['review_id'],'created_at':r['created_at'],'result':json.loads(r['result'])} for r in self.db.execute('SELECT * FROM clinic_reviews WHERE clinic_id=? ORDER BY created_at DESC',(clinic,))]
         return {'clinic':profile,'imports':imports,'reviews':reviews,'record_counts':{r['kind']:r['count'] for r in self.db.execute('SELECT kind,count(*) AS count FROM clinic_records WHERE clinic_id=? GROUP BY kind',(clinic,))}}
 
+    def readiness(self,user,clinic):
+        from .clinic_readiness import assess_readiness
+        overview=self.overview(user,clinic)
+        records={}
+        for row in self.db.execute('SELECT kind,payload FROM clinic_records WHERE clinic_id=?',(clinic,)):
+            records.setdefault(row['kind'],[]).append(json.loads(row['payload']))
+        return assess_readiness(overview,records)
+
     @staticmethod
     def import_view(row, full=False):
         preview=json.loads(row['preview'])
