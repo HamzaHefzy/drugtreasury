@@ -27,6 +27,16 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(self.request('GET','/v1/schema',token=None)[0],401)
         self.assertEqual(self.request('POST','/v1/evaluate',{},token='wrong')[0],401)
         self.assertEqual(self.request('GET','/v1/schema')[1]['openapi'],'3.1.0')
+    def test_ml_route_authentication_and_missing_dependency(self):
+        from unittest.mock import patch
+        from drugtreasury.quote_ml import MissingMLDependency
+        payload={'request':{}}
+        self.assertEqual(self.request('POST','/v1/supplier-ml-forecast',payload,token=None)[0],401)
+        with patch('drugtreasury.service.supplier_ml_forecast',side_effect=MissingMLDependency('missing')):
+            status,result=self.request('POST','/v1/supplier-ml-forecast',payload)
+        self.assertEqual(status,503)
+        self.assertEqual(result['error'],'ml_dependency_unavailable')
+
     def test_quote_evaluation(self):
         case=json.loads((F/'market_case.json').read_text())
         status,result=self.request('POST','/v1/evaluate',{'case':case})

@@ -13,6 +13,7 @@ from .export_adapter import preview_export
 from .invoice_variance import check_invoice
 from .pilot_value import score_pilot
 from .quote_trial import QuoteTrial
+from .quote_ml import forecast as supplier_ml_forecast, MissingMLDependency
 from .supplier import forecast as supplier_forecast
 from .procedure import estimate as procedure_estimate
 from .algorithm import evaluate, evaluate_published_cms
@@ -41,6 +42,7 @@ OPERATIONS={
  '/v1/supplier-trial/freeze':({'request'},set()),
  '/v1/supplier-trial/outcome':({'prediction_id','observation'},set()),
  '/v1/supplier-trial/report':(set(),set()),
+ '/v1/supplier-ml-forecast':({'request'},set()),
  '/v1/supplier-forecast':({'request'},set()),
  '/v1/procedure-estimate':({'request'},set()),
  '/v1/purchase-batch':({'request'},set()),
@@ -100,6 +102,7 @@ def execute(db_path,path,payload):
     if path=='/v1/export-preview':return preview_export(payload['request'])
     if path=='/v1/invoice-check':return check_invoice(payload['request'])
     if path=='/v1/pilot-value':return score_pilot(payload['request'])
+    if path=='/v1/supplier-ml-forecast':return supplier_ml_forecast(payload['request'])
     if path=='/v1/supplier-forecast':return supplier_forecast(payload['request'])
     if path=='/v1/procedure-estimate':return procedure_estimate(payload['request'])
     if path=='/v1/cash-calendar':return cash_calendar(payload['request'])
@@ -196,6 +199,8 @@ def create_server(db_path,token,port=0):
                 result=execute(db_path,self.path,payload)
             except (ValueError,KeyError,TypeError,IndexError,OverflowError,UnicodeError):
                 self.reply(422,{'error':'invalid_request','detail':'Check required fields, decimal strings, dates, reference data and documented domain constraints.'});return
+            except MissingMLDependency:
+                self.reply(503,{'error':'ml_dependency_unavailable','detail':'Install requirements-ml.txt in the backend environment.'});return
             except sqlite3.IntegrityError:
                 self.reply(409,{'error':'conflicting_record'});return
             except sqlite3.OperationalError:
