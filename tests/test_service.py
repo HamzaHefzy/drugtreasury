@@ -37,6 +37,13 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(status,503)
         self.assertEqual(result['error'],'ml_dependency_unavailable')
 
+    def test_prospective_ml_trial_report_is_authenticated(self):
+        self.assertEqual(self.request('POST','/v1/quote-ml-trial/report',{},token=None)[0],401)
+        status,result=self.request('POST','/v1/quote-ml-trial/report',{})
+        self.assertEqual(status,200)
+        self.assertFalse(result.get('market_validated',False))
+        self.assertEqual(self.request('POST','/v1/quote-ml-trial/freeze',{'request':{}})[0],422)
+
     def test_quote_evaluation(self):
         case=json.loads((F/'market_case.json').read_text())
         status,result=self.request('POST','/v1/evaluate',{'case':case})
