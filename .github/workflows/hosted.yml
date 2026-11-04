@@ -1,0 +1,61 @@
+name: hosted-checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  typecheck:
+    name: Hosted TypeScript
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hosted
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: hosted/package-lock.json
+      - run: npm ci
+      - run: npm exec tsc -- --noEmit
+  test:
+    name: Hosted offline tests (live database not verified)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hosted
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: hosted/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: State live verification boundary
+        run: echo 'Live database isolation tests require a separate approved manual run; skipped tests are not a live verification pass.'
+  build:
+    name: Hosted production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hosted
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: hosted/package-lock.json
+      - run: npm ci
+      - run: npm run build
+  engine-kit:
+    name: Hosted Python engine kit parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/check_engine_kit.py

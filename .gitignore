@@ -9,3 +9,40 @@ data/raw/
 data/private/
 data/market/sources/
 data/market/listing-last.html
+
+# Private environment and credentials (keep only documented examples)
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# JavaScript dependencies, builds and caches
+node_modules/
+dist/
+dist-ssr/
+.output/
+.vinxi/
+.tanstack/
+.nitro/
+.wrangler/
+.dev.vars
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Local work and research/model artifacts
+work/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.h5
+*.hdf5
+.DS_Store
