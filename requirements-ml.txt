@@ -1,0 +1,2 @@
+# Optional research challenger; the default backend remains standard-library only.
+scikit-learn>=1.4,<2
