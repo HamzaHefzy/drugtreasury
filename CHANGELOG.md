@@ -1,5 +1,12 @@
 # Change history
 
+## Unreleased · Audit MVPs
+
+- Documented-contract payment exception queue with exact plan/network/modifier/units matching, final adjudication and source-line deduplication.
+- Rebate closeout with evidence-gated quantity/spend tiers, explicit filing deadlines and separate lifecycle stages.
+- Standalone escaped printable HTML and paired JSON audit packets; no combined recovery total.
+- Primary-source opportunity research and bounded paid-pilot pricing experiments.
+
 ## Unreleased · Local evidence registry
 
 - Immutable server-received intended orders before advice and completed scorecard snapshots.

@@ -4,6 +4,9 @@ import csv
 import json
 from pathlib import Path
 from datetime import datetime, timezone
+from .audit_report import assemble_audit, render_audit
+from .underpayments import review_underpayments
+from .rebate_tracker import evaluate_rebates
 from .evidence_book import EvidenceBook
 from .export_adapter import preview_export
 from .invoice_variance import check_invoice
@@ -98,7 +101,7 @@ def main():
     review=sub.add_parser('purchase-review');review.add_argument('file',type=Path)
     stress=sub.add_parser('decline-research');stress.add_argument('history',type=Path);stress.add_argument('output',type=Path)
     market=sub.add_parser('market-monitor');market.add_argument('--history',type=Path,default=Path('data/public/cms_history.csv'));market.add_argument('--state-dir',type=Path,default=Path('data/market'))
-    for command in ('supplier-forecast','procedure-estimate','export-preview','invoice-check','pilot-value'):
+    for command in ('supplier-forecast','procedure-estimate','export-preview','invoice-check','pilot-value','underpayment-review','rebate-review'):
         parser=sub.add_parser(command);parser.add_argument('file',type=Path)
         if command=='supplier-forecast':parser.add_argument('--history',type=Path)
     freeze=sub.add_parser('freeze-supplier');freeze.add_argument('file',type=Path);freeze.add_argument('--decision-now',action='store_true')
@@ -107,7 +110,14 @@ def main():
     for command in ('freeze-purchase-intent','record-pilot-cycle'):
         parser=sub.add_parser(command);parser.add_argument('file',type=Path)
     evidence_report=sub.add_parser('pilot-evidence-report');evidence_report.add_argument('practice_id');evidence_report.add_argument('--cycle-id')
+    audit=sub.add_parser('audit-packet');audit.add_argument('file',type=Path);audit.add_argument('output',type=Path)
     a = p.parse_args()
+    if a.command=='audit-packet':
+        if a.output.suffix.lower() not in ('.html','.htm') or a.output.resolve()==a.file.resolve():raise ValueError('Choose a separate HTML output file')
+        result=assemble_audit(json.loads(a.file.read_text()))
+        a.output.write_text(render_audit(result),encoding='utf-8')
+        a.output.with_suffix('.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps({'html':str(a.output),'json':str(a.output.with_suffix('.json')),'input_sha256':result['input_sha256']},indent=2));return
     if a.command in ('freeze-purchase-intent','record-pilot-cycle','pilot-evidence-report'):
         book=EvidenceBook(a.db)
         try:
@@ -130,8 +140,8 @@ def main():
             else:result=trial.report()
         finally:trial.close()
         print(json.dumps(result,indent=2));return
-    if a.command in ('export-preview','invoice-check','pilot-value'):
-        operation={'export-preview':preview_export,'invoice-check':check_invoice,'pilot-value':score_pilot}[a.command]
+    if a.command in ('export-preview','invoice-check','pilot-value','underpayment-review','rebate-review'):
+        operation={'underpayment-review':review_underpayments,'rebate-review':evaluate_rebates,'export-preview':preview_export,'invoice-check':check_invoice,'pilot-value':score_pilot}[a.command]
         print(json.dumps(operation(json.loads(a.file.read_text())),indent=2));return
     if a.command in ('supplier-forecast','procedure-estimate'):
         request=json.loads(a.file.read_text())

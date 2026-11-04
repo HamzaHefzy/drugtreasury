@@ -5,6 +5,9 @@ import sqlite3
 import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from .audit_report import assemble_audit
+from .underpayments import review_underpayments
+from .rebate_tracker import evaluate_rebates
 from .evidence_book import EvidenceBook
 from .export_adapter import preview_export
 from .invoice_variance import check_invoice
@@ -26,6 +29,9 @@ from .pilot import stock_position, reconcile_purchase, reconcile_payment, import
 VERSION='0.5.0'
 MAX_BODY=1024*1024
 OPERATIONS={
+ '/v1/audit-packet':({'request'},set()),
+ '/v1/underpayment-review':({'request'},set()),
+ '/v1/rebate-review':({'request'},set()),
  '/v1/pilot-evidence/intents':({'practice_id','event_id','counterfactual','advice_at'},set()),
  '/v1/pilot-evidence/cycles':({'practice_id','request','intent_ids'},set()),
  '/v1/pilot-evidence/report':({'practice_id'},{'cycle_id'}),
@@ -88,6 +94,9 @@ def execute(db_path,path,payload):
             if path.endswith('/outcome'):return trial.record(payload['prediction_id'],payload['observation'])
             return trial.report()
         finally:trial.close()
+    if path=='/v1/audit-packet':return assemble_audit(payload['request'])
+    if path=='/v1/underpayment-review':return review_underpayments(payload['request'])
+    if path=='/v1/rebate-review':return evaluate_rebates(payload['request'])
     if path=='/v1/export-preview':return preview_export(payload['request'])
     if path=='/v1/invoice-check':return check_invoice(payload['request'])
     if path=='/v1/pilot-value':return score_pilot(payload['request'])
