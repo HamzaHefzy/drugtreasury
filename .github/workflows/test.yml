@@ -1,9 +1,13 @@
 name: backend-tests
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
+    name: Python unit tests (${{ matrix.python }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.11', '3.14']
     steps:
@@ -12,15 +16,35 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
+  smoke:
+    name: CLI and static export smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: python -m drugtreasury --db /tmp/demo.sqlite3 demo
       - run: python -m drugtreasury evaluate fixtures/market_case.json
       - run: python -m drugtreasury backtest fixtures/backtest.json
       - run: python -m drugtreasury pilot fixtures/pilot_cases.csv fixtures/pilot_quotes.csv /tmp/pilot --outcomes fixtures/pilot_outcomes.csv
       - run: python -m drugtreasury showcase /tmp/showcase
-      - run: python -m drugtreasury compare-models data/public/cms_history.csv /tmp/research
       - run: python -m drugtreasury build-demo /tmp/demo-dist
-      - run: python -m drugtreasury --db /tmp/demo.sqlite3 backtest-collections fixtures/collection_validation.json fixtures/collection_episodes.json --as-of 2026-11-02
       - run: python -m drugtreasury cash-calendar fixtures/cash_calendar.json
       - run: python -m drugtreasury plan-portfolio fixtures/funded_portfolio.json
       - run: python -m drugtreasury purchase-review fixtures/purchase_review.json
+  research:
+    name: Research validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m drugtreasury compare-models data/public/cms_history.csv /tmp/research
+      # Collection calibration needs the same synthetic benchmark and exact-NDC
+      # crosswalk as its fixture cases; this job has its own fresh SQLite ledger.
+      - run: python -m drugtreasury --db /tmp/research.sqlite3 import-cms prices fixtures/prices.csv --start 2026-10-01 --end 2026-12-31 --origin SYNTHETIC
+      - run: python -m drugtreasury --db /tmp/research.sqlite3 import-cms mappings fixtures/mappings.csv --start 2026-10-01 --end 2026-12-31 --origin SYNTHETIC
+      - run: python -m drugtreasury --db /tmp/research.sqlite3 backtest-collections fixtures/collection_validation.json fixtures/collection_episodes.json --as-of 2026-11-02
       - run: python -m drugtreasury decline-research data/public/cms_history.csv /tmp/decline-research.json

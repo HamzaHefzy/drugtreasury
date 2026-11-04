@@ -1,0 +1,158 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DrugTreasury Practice Desk design system.
+ * Warm ivory canvas, deep forest green, fine rules.
+ * Display: Newsreader (serif). Controls & numbers: IBM Plex Sans (tabular).
+ */
+
+@theme inline {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ledger: var(--ledger);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(0.975 0.012 88);
+  --foreground: oklch(0.24 0.025 155);
+  --card: oklch(0.99 0.007 88);
+  --card-foreground: oklch(0.24 0.025 155);
+  --popover: oklch(0.99 0.007 88);
+  --popover-foreground: oklch(0.24 0.025 155);
+  --primary: oklch(0.36 0.06 155);
+  --primary-foreground: oklch(0.97 0.015 95);
+  --secondary: oklch(0.94 0.018 100);
+  --secondary-foreground: oklch(0.3 0.04 155);
+  --muted: oklch(0.945 0.014 92);
+  --muted-foreground: oklch(0.47 0.022 150);
+  --accent: oklch(0.92 0.03 120);
+  --accent-foreground: oklch(0.28 0.05 155);
+  --destructive: oklch(0.5 0.15 32);
+  --destructive-foreground: oklch(0.98 0.01 90);
+  --caution: oklch(0.5 0.11 60);
+  --caution-soft: oklch(0.94 0.04 80);
+  --positive: oklch(0.42 0.09 150);
+  --positive-soft: oklch(0.93 0.035 140);
+  --rule: oklch(0.88 0.015 95);
+  --rule-strong: oklch(0.78 0.02 110);
+  --ledger: oklch(0.955 0.013 92);
+  --notice: oklch(0.3 0.045 155);
+  --notice-foreground: oklch(0.93 0.03 100);
+  --border: oklch(0.88 0.015 95);
+  --input: oklch(0.82 0.018 100);
+  --ring: oklch(0.45 0.07 155);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+@utility field {
+  width: 100%;
+  border: 1px solid var(--color-input);
+  background: var(--color-card);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.6rem;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  &:focus {
+    outline: 2px solid var(--color-ring);
+    outline-offset: -1px;
+  }
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+@utility prose-guide {
+  max-width: 72ch;
+  & h1 { font-family: var(--font-display); font-size: 1.9rem; margin: 0 0 1rem; line-height: 1.15; }
+  & h2 { font-family: var(--font-display); font-size: 1.35rem; margin: 2rem 0 0.6rem; padding-top: 1rem; border-top: 1px solid var(--color-rule); }
+  & h3 { font-weight: 600; margin: 1.4rem 0 0.4rem; }
+  & p, & li { margin: 0.5rem 0; }
+  & ul { list-style: disc; padding-left: 1.3rem; }
+  & ol { list-style: decimal; padding-left: 1.3rem; }
+  & code { font-family: var(--font-mono); font-size: 0.85em; background: var(--color-ledger); padding: 0.05rem 0.3rem; border-radius: 3px; }
+  & pre { background: var(--color-ledger); border: 1px solid var(--color-rule); padding: 0.8rem; overflow-x: auto; font-size: 0.82rem; border-radius: var(--radius); }
+  & pre code { background: none; padding: 0; }
+  & table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; display: block; overflow-x: auto; }
+  & th, & td { border-bottom: 1px solid var(--color-rule); padding: 0.4rem 0.6rem 0.4rem 0; text-align: left; vertical-align: top; }
+  & th { font-weight: 600; }
+  & a { color: var(--color-primary); text-decoration: underline; }
+}
+

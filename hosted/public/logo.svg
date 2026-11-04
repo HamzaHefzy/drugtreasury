@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="DrugTreasury D ledger mark">
+  <rect width="48" height="48" rx="9" fill="#eaf3fc"/>
+  <path d="M12 10h10c10 0 16 5 16 14s-6 14-16 14H12V10zm6 6v16h4c6 0 10-3 10-8s-4-8-10-8h-4z" fill="#0757a6"/>
+  <path d="M8 19h13M8 25h13M8 31h13" fill="none" stroke="#15354f" stroke-width="2.5"/>
+</svg>
