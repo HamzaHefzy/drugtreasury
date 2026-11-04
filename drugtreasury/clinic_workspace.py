@@ -163,7 +163,7 @@ class Workspace:
             data=json.loads(row['preview'])
             keyfield={'cases':'case_id','quotes':'quote_id','outcomes':'case_id'}.get(row['kind'])
             for item in data['rows']:
-                key=json.dumps([item['case_id'],item['quote_id']]) if row['kind']=='quotes' else item[keyfield] if keyfield else identity
+                key=json.dumps([item['case_id'],item['quote_id']]) if row['kind']=='quotes' else item[keyfield] if keyfield else digest(json.dumps(item,sort_keys=True,separators=(',',':')))
                 if row['kind'] in ('quotes','outcomes'):
                     case=self.db.execute("SELECT payload FROM clinic_records WHERE clinic_id=? AND kind='cases' AND record_key=?",(clinic,item['case_id'])).fetchone()
                     if not case:raise ValueError('Import the referenced case before committing quotes or outcomes')
@@ -172,6 +172,10 @@ class Workspace:
                         if item['outcome_date']<json.loads(case['payload'])['service_date']:raise ValueError('Outcome date must not precede service date')
                         quote_key=json.dumps([item['case_id'],item['observed_quote_id']])
                         if not self.db.execute("SELECT 1 FROM clinic_records WHERE clinic_id=? AND kind='quotes' AND record_key=?",(clinic,quote_key)).fetchone():raise ValueError('Import the observed quote for this case before committing outcomes')
+                        if item['collections_complete']:
+                            case_value=json.loads(case['payload'])
+                            case_value['quotes']=[json.loads(q['payload']) for q in self.db.execute("SELECT payload FROM clinic_records WHERE clinic_id=? AND kind='quotes'",(clinic,)) if json.loads(q['payload'])['case_id']==item['case_id']]
+                            backtest([{'case':case_value,**{k:v for k,v in item.items() if k!='case_id'}}])
                 self.db.execute('INSERT INTO clinic_records VALUES(?,?,?,?,?)',(clinic,row['kind'],key,json.dumps(item,allow_nan=False),identity))
             self.db.execute("UPDATE clinic_imports SET status='committed' WHERE import_id=?",(identity,))
             self.event(user,clinic,'import_committed',identity)

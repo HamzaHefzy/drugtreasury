@@ -91,3 +91,37 @@ class WorkspaceTests(unittest.TestCase):
         review=self.book.review(self.users[0],self.clinic)
         self.assertIsNone(review['outcome_validation'])
         self.assertEqual(len(review['pending']),3)
+
+    def test_financial_json_formatting_cannot_duplicate_committed_evidence(self):
+        request=json.loads((FIXTURES/'underpayment_review.json').read_text())
+        request['lines']=request['lines'][:1]
+        first=self.stage('underpayments',json.dumps(request,separators=(',',':')))
+        self.assertEqual(first['status'],'validated')
+        self.book.commit(self.users[0],self.clinic,first['import_id'])
+        reformatted=self.stage('underpayments',json.dumps(request,indent=4,sort_keys=True))
+        self.assertNotEqual(first['import_id'],reformatted['import_id'])
+        self.assertNotEqual(first['source_sha256'],reformatted['source_sha256'])
+        self.assertEqual(reformatted['status'],'validated')
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.book.commit(self.users[0],self.clinic,reformatted['import_id'])
+        overview=self.book.overview(self.users[0],self.clinic)
+        self.assertEqual(overview['record_counts'],{'underpayments':1})
+        self.assertEqual(self.book.get_import(self.users[0],self.clinic,reformatted['import_id'])['status'],'validated')
+        self.assertEqual(self.book.get_import(self.users[0],self.clinic,first['import_id'])['status'],'committed')
+
+    def test_future_observed_quote_rejects_entire_outcome_batch(self):
+        cases=self.stage('cases');self.book.commit(self.users[0],self.clinic,cases['import_id'])
+        quotes=(FIXTURES/'pilot_quotes.csv').read_text()
+        # Change the second case, so one valid outcome is inserted before the
+        # invalid future-evidence outcome and must be rolled back with it.
+        quotes=quotes.replace('SYNTHETIC-OUTCOME-2,A,SYNTHETIC-A,00000111122,2026-10-04',
+                              'SYNTHETIC-OUTCOME-2,A,SYNTHETIC-A,00000111122,2026-10-06')
+        staged=self.stage('quotes',quotes)
+        self.assertEqual(staged['status'],'validated')
+        self.book.commit(self.users[0],self.clinic,staged['import_id'])
+        outcomes=self.stage('outcomes')
+        self.assertEqual(outcomes['status'],'validated')
+        with self.assertRaisesRegex(ValueError,'Future quote'):
+            self.book.commit(self.users[0],self.clinic,outcomes['import_id'])
+        self.assertEqual(self.book.overview(self.users[0],self.clinic)['record_counts'],{'cases':3,'quotes':6})
+        self.assertEqual(self.book.get_import(self.users[0],self.clinic,outcomes['import_id'])['status'],'validated')
