@@ -93,10 +93,11 @@ def build_demo(directory):
     for name in ['index.html','app.css','desk.css','app.js','portal.js','economics.js','logo.svg','engine-worker.js','intake.js','intake.css','invoice.js','value.js','recovery.js','recovery.css']:
         shutil.copyfile(WEB/name,target/name)
     shutil.copyfile(WEB/'index.html',target/'demo.html')
-    for name in ('home.html','home.css','entry.css','home-route.js','portal-entry.html'):
+    for name in ('home.html','home.css','entry.css','home-route.js','portal-entry.html','data-entry.html'):
         shutil.copyfile(WEB/name,target/name)
     shutil.copyfile(WEB/'home.html',target/'index.html')
     shutil.copyfile(ROOT/'CLINIC_WORKSPACES.md',target/'clinic-workspace-guide.md')
+    shutil.copyfile(ROOT/'docs/CLINIC_DATA_ENTRY.md',target/'clinic-data-entry.md')
     shutil.copytree(WEB/'fonts',target/'fonts',dirs_exist_ok=True)
     for source,name in [('CLINIC_CHECKLIST.md','clinic-meeting-checklist.md'),('PROSPECTIVE_TEST.md','prospective-market-test.md'),('PORTAL.md','portal-guide.md'),('CLINIC_MEETING_BRIEF.md','clinic-meeting-data-request.md'),('SUPPLIER_PROCEDURE.md','supplier-procedure-guide.md'),('MODEL_RESEARCH.md','model-research.md'),('BUSINESS_ASSESSMENT.md','business-test.md'),('EXPORT_ADAPTER.md','export-adapter.md'),('INVOICE_VARIANCE.md','invoice-audit.md'),('PILOT_VALUE.md','pilot-value.md'),('UNDERPAYMENTS.md','underpayments-guide.md'),('REBATE_TRACKER.md','rebate-guide.md'),('docs/PAID_PILOT_OFFERS.md','pilot-offers.md'),('CLINIC_MVP_DATA.md','clinic-audit-data-request.md')]:shutil.copyfile(ROOT/source,target/name)
     audit=assemble_audit(json.loads((ROOT/'fixtures/audit_packet.json').read_text()))
