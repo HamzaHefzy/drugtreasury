@@ -2,7 +2,7 @@
 
 [![Backend tests](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml/badge.svg)](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml)
 
-A purchasing and financial evidence desk for independent rheumatology practices. **Pilot software; hosted practice data is fictional.**
+A purchasing and financial evidence desk for independent rheumatology practices. **Pilot software**
 
 An executable first backend for MarginGuard: deterministic drug economics, effective-dated CMS reference data, and a balanced financial subledger. Includes an interactive browser demo, a local authenticated API, effective-dated payer contracts and a shared purchasing planner. Python 3.11+; no third-party backend runtime dependencies.
 
