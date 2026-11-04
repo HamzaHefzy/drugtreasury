@@ -115,7 +115,15 @@ def main():
     clinic_user.add_argument('email')
     clinic_serve=sub.add_parser('clinic-serve')
     clinic_serve.add_argument('--port',type=int,default=8766)
+    for name in ('clinic-backup','clinic-restore'):
+        recovery=sub.add_parser(name)
+        recovery.add_argument('file',type=Path)
+        if name=='clinic-restore':recovery.add_argument('--sha256',required=True)
     a = p.parse_args()
+    if a.command in ('clinic-backup','clinic-restore'):
+        from .clinic_backup import backup,restore
+        result=backup(a.db,a.file) if a.command=='clinic-backup' else restore(a.file,a.db,a.sha256)
+        print(json.dumps(result,indent=2));return
     if a.command=='clinic-user':
         import getpass
         from .clinic_workspace import Workspace

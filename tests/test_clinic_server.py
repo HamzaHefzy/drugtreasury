@@ -69,7 +69,16 @@ class ClinicServerTests(unittest.TestCase):
         content=(Path(__file__).parents[1]/'fixtures/pilot_cases.csv').read_text()
         status,staged,_=self.request('POST',base+'/imports',{'kind':'cases','filename':'cases.csv','content':content},cookie,csrf)
         self.assertEqual(status,201)
-        for method,path,payload in [('GET',base,None),('GET',base+'/imports/'+staged['import_id'],None),('POST',base+'/imports/'+staged['import_id']+'/commit',{}),('POST',base+'/reviews',{}),('POST',base+'/imports',{'kind':'cases','filename':'cases.csv','content':content})]:
+        for method,path,payload in [('GET',base,None),('GET',base+'/readiness',None),('GET',base+'/imports/'+staged['import_id'],None),('POST',base+'/imports/'+staged['import_id']+'/commit',{}),('POST',base+'/reviews',{}),('POST',base+'/imports',{'kind':'cases','filename':'cases.csv','content':content})]:
             self.assertEqual(self.request(method,path,payload,second,second_csrf)[0],404)
         self.assertEqual(self.request('POST',base+'/imports/'+staged['import_id']+'/commit',{},cookie,csrf)[0],200)
         self.assertEqual(self.request('GET',base,cookie=second)[0],404)
+
+    def test_readiness_requires_committed_payloads(self):
+        cookie,csrf=self.login('one@example.test')
+        status,clinic,_=self.request('POST','/clinic-api/clinics',{'name':'Readiness Clinic','specialty':'Rheumatology','currency':'USD'},cookie,csrf)
+        base='/clinic-api/clinics/'+clinic['clinic_id']
+        status,result,_=self.request('GET',base+'/readiness',cookie=cookie)
+        self.assertEqual(status,200)
+        self.assertEqual(result['gates']['purchasing']['status'],'blocked')
+        self.assertFalse(result['verified_market_value'])
