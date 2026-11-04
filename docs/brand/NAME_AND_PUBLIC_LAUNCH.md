@@ -40,6 +40,6 @@ The founder requested instructions on going public AFTER a name decision; do not
 
 - Name/descriptor decision.
 - Desired owned domain and DNS account access, or founder performs returned DNS edits.
-- Approved business contact channel, legal identity and reviewed privacy/terms.
+- Business inquiry channel confirmed by founder: hamza.zayed@duke.edu. No domain owned yet; founder is retaining flexibility after the pilot. Legal identity and reviewed privacy/terms remain unresolved.
 - Authorized clinic pilot data owner and agreement on what data may be supplied.
 - Actual buyer feedback and prospective financial outcome evidence; cannot manufacture either.
