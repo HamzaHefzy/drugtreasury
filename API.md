@@ -123,3 +123,14 @@ CLI equivalents: `python3 -m drugtreasury export-preview request.json`, `invoice
 `POST /v1/pilot-evidence/report` requires `practice_id`, with optional `cycle_id`. These persistent operations use the configured local SQLite database and require the existing API token. Practice IDs scope records; the local token is an administrator credential, not production per-user tenant authorization. This registry is not exposed through the hosted example worker.
 
 CLI equivalents: `--db pilot.sqlite3 freeze-purchase-intent intent.json`, `--db pilot.sqlite3 record-pilot-cycle cycle.json`, and `--db pilot.sqlite3 pilot-evidence-report PRACTICE_ID [--cycle-id CYCLE_ID]`. See [Evidence registry](EVIDENCE_BOOK.md) for exact identity, chronology, replay and correction rules. Local clock/source references are not external attestations, and historical records cannot be retroactively turned into frozen pre-advice intents.
+
+
+## Contract-payment, rebate and audit MVPs
+
+All are authenticated stateless operations with the exact wrapper `{"request": {...}}`, executed before opening a ledger:
+
+- `POST /v1/underpayment-review`: [full contract/payment input guide](UNDERPAYMENTS.md). Compares explicitly scoped final allowance with a documented applicable contract. Patient responsibility and payer-reported cash stay separate.
+- `POST /v1/rebate-review`: [rebate input guide](REBATE_TRACKER.md). Tracks eligibility, tiers, deadlines and separate claim/credit/receipt stages. Unfulfilled filing conditions withhold earned potential.
+- `POST /v1/audit-packet`: [MVP catalog](MVP_CATALOG.md). Packages invoice, contract-payment and rebate results without an additive recovery total.
+
+CLI examples: `python3 -m drugtreasury underpayment-review fixtures/underpayment_review.json`; `python3 -m drugtreasury rebate-review fixtures/rebate_tracker.json`; `python3 -m drugtreasury audit-packet fixtures/audit_packet.json /path/to/example-audit.html`. The last writes a standalone printable HTML report and paired JSON evidence report. Choose a separate HTML output path. These are evidence-review tools, not a complete 835 receiver or automatic appeal/rebate service.

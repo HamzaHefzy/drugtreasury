@@ -1,0 +1,595 @@
+{
+  "report_id": "SYNTHETIC-AUDIT-001",
+  "prepared_for": "Fictional independent practice",
+  "evidence_type": "synthetic",
+  "invoice_checks": [
+    {
+      "selected_reference": "SYNTHETIC-QUOTE-001",
+      "purchase_eligibility": {
+        "eligible": true,
+        "source_reference": "SYNTHETIC-ELIGIBILITY-001",
+        "basis": "Named site authorized for selected supplier and contract on purchase date; no conflicting obligation in this synthetic example.",
+        "effective_from": "2026-10-01",
+        "effective_through": "2026-10-31",
+        "recorded_at": "2026-10-01T00:00:00Z"
+      },
+      "selected": {
+        "kind": "firm_quote",
+        "source_reference": "SYNTHETIC-QUOTE-001",
+        "ndc": "12345678901",
+        "package_size": "10",
+        "currency": "USD",
+        "supplier": "Synthetic Supplier",
+        "contract": "SYNTHETIC-CONTRACT-A",
+        "site": "SYNTHETIC-SITE-A",
+        "packages": 10,
+        "tier_min_packages": 10,
+        "tier_max_packages": 19,
+        "effective_from": "2026-10-01",
+        "effective_through": "2026-10-31",
+        "unit_price": "100.00",
+        "freight": "20.00",
+        "fees": "5.00",
+        "unconditional_discount": "10.00",
+        "contingent_rebate": "50.00",
+        "package_unit": "single-dose vials x 100 mg",
+        "issued_on": "2026-10-01"
+      },
+      "invoice": {
+        "source_reference": "SYNTHETIC-INVOICE-001",
+        "ndc": "12345678901",
+        "package_size": "10",
+        "currency": "USD",
+        "supplier": "Synthetic Supplier",
+        "contract": "SYNTHETIC-CONTRACT-A",
+        "site": "SYNTHETIC-SITE-A",
+        "packages": 10,
+        "purchase_date": "2026-10-15",
+        "invoice_date": "2026-10-16",
+        "unit_price": "105.00",
+        "freight": "25.00",
+        "fees": "5.00",
+        "unconditional_discount": "10.00",
+        "contingent_rebate": "50.00",
+        "package_unit": "single-dose vials x 100 mg"
+      },
+      "credits": [
+        {
+          "source_reference": "SYNTHETIC-CREDIT-001",
+          "invoice_reference": "SYNTHETIC-INVOICE-001",
+          "date": "2026-10-20",
+          "currency": "USD",
+          "status": "issued",
+          "amount": "20.00"
+        }
+      ],
+      "evidence_type": "synthetic"
+    }
+  ],
+  "underpayments": {
+    "as_of": "2026-11-04",
+    "evidence_type": "synthetic",
+    "lines": [
+      {
+        "claim_id": "SYNTHETIC-CLAIM-SHORTFALL",
+        "line_id": "1",
+        "service_date": "2026-10-01",
+        "payer_id": "SYNTHETIC-PAYER",
+        "site_id": "SYNTHETIC-SITE",
+        "service_code": "J0000",
+        "billing_unit": "one documented billing unit",
+        "units": "10",
+        "currency": "USD",
+        "contract": {
+          "source": "SYNTHETIC contract SHORTFALL",
+          "source_sha256": "7b03943feece2506f84e81851086d569ea4da0ddb788e2e42f677d984c462e8a",
+          "known_on": "2026-09-01",
+          "effective_from": "2026-01-01",
+          "effective_through": "2026-12-31",
+          "expected_allowed": "1000.00",
+          "payer_id": "SYNTHETIC-PAYER",
+          "site_id": "SYNTHETIC-SITE",
+          "service_code": "J0000",
+          "billing_unit": "one documented billing unit",
+          "units": "10",
+          "currency": "USD",
+          "plan_id": "SYNTHETIC-PLAN",
+          "network_id": "SYNTHETIC-NETWORK",
+          "modifiers": [],
+          "terms_complete": true,
+          "rate_basis": "fixed_total_no_adjustments"
+        },
+        "adjudication": {
+          "source": "SYNTHETIC ERA line SHORTFALL",
+          "source_sha256": "a06a92c898107508e005e60b64d63c3bc6932f199b72caea24c208acc5600021",
+          "version": "1",
+          "adjudicated_on": "2026-10-15",
+          "known_on": "2026-10-16",
+          "status": "final",
+          "coordination_complete": true,
+          "payer_role": "primary",
+          "recoupment": false,
+          "reversal": false,
+          "allowed_amount": "900.00",
+          "payer_paid": "720.00",
+          "patient_responsibility": "180.00",
+          "service_date": "2026-10-01",
+          "payer_id": "SYNTHETIC-PAYER",
+          "site_id": "SYNTHETIC-SITE",
+          "service_code": "J0000",
+          "billing_unit": "one documented billing unit",
+          "units": "10",
+          "currency": "USD",
+          "cas": [
+            {
+              "group": "PR",
+              "reason": "2",
+              "amount": "180.00",
+              "scope": "within_allowed"
+            },
+            {
+              "group": "CO",
+              "reason": "45",
+              "amount": "100.00",
+              "scope": "outside_allowed"
+            }
+          ],
+          "denied": false,
+          "plan_id": "SYNTHETIC-PLAN",
+          "network_id": "SYNTHETIC-NETWORK",
+          "modifiers": [],
+          "claim_id": "SYNTHETIC-CLAIM-SHORTFALL",
+          "line_id": "1",
+          "source_line_reference": "SYNTHETIC-CLAIM-SHORTFALL#service-line-1"
+        },
+        "subsequent_adjustments": [
+          {
+            "source": "SYNTHETIC final allowance correction SHORTFALL",
+            "source_sha256": "eefa5f2bb4e73395241673aac5896687965d4e3f62bf14feacb1b4512ba8e06b",
+            "adjustment_id": "SYNTHETIC-ADJUSTMENT-1",
+            "claim_id": "SYNTHETIC-CLAIM-SHORTFALL",
+            "line_id": "1",
+            "adjudication_version": "1",
+            "status": "final",
+            "currency": "USD",
+            "effective_on": "2026-10-20",
+            "known_on": "2026-10-21",
+            "allowed_increase": "25.00"
+          }
+        ],
+        "filing_deadline": {
+          "source": "SYNTHETIC filing clause SHORTFALL",
+          "source_sha256": "ec18c055a5a047dbfb6457e46ecfb9f1cf043c1fbb8c93059e654e86152b8cda",
+          "date": "2026-11-15",
+          "known_on": "2026-09-01"
+        },
+        "plan_id": "SYNTHETIC-PLAN",
+        "network_id": "SYNTHETIC-NETWORK",
+        "modifiers": []
+      },
+      {
+        "claim_id": "SYNTHETIC-CLAIM-CORRECT",
+        "line_id": "1",
+        "service_date": "2026-10-01",
+        "payer_id": "SYNTHETIC-PAYER",
+        "site_id": "SYNTHETIC-SITE",
+        "service_code": "J0000",
+        "billing_unit": "one documented billing unit",
+        "units": "10",
+        "currency": "USD",
+        "contract": {
+          "source": "SYNTHETIC contract CORRECT",
+          "source_sha256": "aa7666b75433f94768c68a290384696589b4621acdeee268951564ea78618ef0",
+          "known_on": "2026-09-01",
+          "effective_from": "2026-01-01",
+          "effective_through": "2026-12-31",
+          "expected_allowed": "1000.00",
+          "payer_id": "SYNTHETIC-PAYER",
+          "site_id": "SYNTHETIC-SITE",
+          "service_code": "J0000",
+          "billing_unit": "one documented billing unit",
+          "units": "10",
+          "currency": "USD",
+          "plan_id": "SYNTHETIC-PLAN",
+          "network_id": "SYNTHETIC-NETWORK",
+          "modifiers": [],
+          "terms_complete": true,
+          "rate_basis": "fixed_total_no_adjustments"
+        },
+        "adjudication": {
+          "source": "SYNTHETIC ERA line CORRECT",
+          "source_sha256": "ce70a0bbcc8510cf6699fa342b6daf171b0026e097ad4f45c80da9b38c2e4f5c",
+          "version": "1",
+          "adjudicated_on": "2026-10-15",
+          "known_on": "2026-10-16",
+          "status": "final",
+          "coordination_complete": true,
+          "payer_role": "primary",
+          "recoupment": false,
+          "reversal": false,
+          "allowed_amount": "1000.00",
+          "payer_paid": "1000.00",
+          "patient_responsibility": "0.00",
+          "service_date": "2026-10-01",
+          "payer_id": "SYNTHETIC-PAYER",
+          "site_id": "SYNTHETIC-SITE",
+          "service_code": "J0000",
+          "billing_unit": "one documented billing unit",
+          "units": "10",
+          "currency": "USD",
+          "cas": [
+            {
+              "group": "CO",
+              "reason": "45",
+              "amount": "100.00",
+              "scope": "outside_allowed"
+            }
+          ],
+          "denied": false,
+          "plan_id": "SYNTHETIC-PLAN",
+          "network_id": "SYNTHETIC-NETWORK",
+          "modifiers": [],
+          "claim_id": "SYNTHETIC-CLAIM-CORRECT",
+          "line_id": "1",
+          "source_line_reference": "SYNTHETIC-CLAIM-CORRECT#service-line-1"
+        },
+        "subsequent_adjustments": [],
+        "filing_deadline": {
+          "source": "SYNTHETIC filing clause CORRECT",
+          "source_sha256": "8ac9adf05a6aec5fbd27e315a7fbfecf7badcd6f8f3dcb4edddfe80c7c9c1cde",
+          "date": "2027-01-01",
+          "known_on": "2026-09-01"
+        },
+        "plan_id": "SYNTHETIC-PLAN",
+        "network_id": "SYNTHETIC-NETWORK",
+        "modifiers": []
+      },
+      {
+        "claim_id": "SYNTHETIC-CLAIM-PATIENT-RESPONSIBILITY",
+        "line_id": "1",
+        "service_date": "2026-10-01",
+        "payer_id": "SYNTHETIC-PAYER",
+        "site_id": "SYNTHETIC-SITE",
+        "service_code": "J0000",
+        "billing_unit": "one documented billing unit",
+        "units": "10",
+        "currency": "USD",
+        "contract": {
+          "source": "SYNTHETIC contract PATIENT-RESPONSIBILITY",
+          "source_sha256": "66c84b9d85c51b9d34758617c9a2dbcbe2d065a451cd82320d60487075b379a7",
+          "known_on": "2026-09-01",
+          "effective_from": "2026-01-01",
+          "effective_through": "2026-12-31",
+          "expected_allowed": "1000.00",
+          "payer_id": "SYNTHETIC-PAYER",
+          "site_id": "SYNTHETIC-SITE",
+          "service_code": "J0000",
+          "billing_unit": "one documented billing unit",
+          "units": "10",
+          "currency": "USD",
+          "plan_id": "SYNTHETIC-PLAN",
+          "network_id": "SYNTHETIC-NETWORK",
+          "modifiers": [],
+          "terms_complete": true,
+          "rate_basis": "fixed_total_no_adjustments"
+        },
+        "adjudication": {
+          "source": "SYNTHETIC ERA line PATIENT-RESPONSIBILITY",
+          "source_sha256": "028b07022996d9ca2e6cfdb30213031009cda933288f31cd710cf5353c7d6e38",
+          "version": "1",
+          "adjudicated_on": "2026-10-15",
+          "known_on": "2026-10-16",
+          "status": "final",
+          "coordination_complete": true,
+          "payer_role": "primary",
+          "recoupment": false,
+          "reversal": false,
+          "allowed_amount": "1000.00",
+          "payer_paid": "800.00",
+          "patient_responsibility": "200.00",
+          "service_date": "2026-10-01",
+          "payer_id": "SYNTHETIC-PAYER",
+          "site_id": "SYNTHETIC-SITE",
+          "service_code": "J0000",
+          "billing_unit": "one documented billing unit",
+          "units": "10",
+          "currency": "USD",
+          "cas": [
+            {
+              "group": "PR",
+              "reason": "2",
+              "amount": "200.00",
+              "scope": "within_allowed"
+            },
+            {
+              "group": "CO",
+              "reason": "45",
+              "amount": "100.00",
+              "scope": "outside_allowed"
+            }
+          ],
+          "denied": false,
+          "plan_id": "SYNTHETIC-PLAN",
+          "network_id": "SYNTHETIC-NETWORK",
+          "modifiers": [],
+          "claim_id": "SYNTHETIC-CLAIM-PATIENT-RESPONSIBILITY",
+          "line_id": "1",
+          "source_line_reference": "SYNTHETIC-CLAIM-PATIENT-RESPONSIBILITY#service-line-1"
+        },
+        "subsequent_adjustments": [],
+        "filing_deadline": {
+          "source": "SYNTHETIC filing clause PATIENT-RESPONSIBILITY",
+          "source_sha256": "27f7c220583a76140bb89514d6324806558bd5d1f274702e364c9a55df4ac8df",
+          "date": "2026-11-01",
+          "known_on": "2026-09-01"
+        },
+        "plan_id": "SYNTHETIC-PLAN",
+        "network_id": "SYNTHETIC-NETWORK",
+        "modifiers": []
+      },
+      {
+        "claim_id": "SYNTHETIC-CLAIM-MISSING-CONTRACT",
+        "line_id": "1",
+        "service_date": "2026-10-01",
+        "payer_id": "SYNTHETIC-PAYER",
+        "site_id": "SYNTHETIC-SITE",
+        "service_code": "J0000",
+        "billing_unit": "one documented billing unit",
+        "units": "10",
+        "currency": "USD",
+        "contract": null,
+        "adjudication": {
+          "source": "SYNTHETIC ERA line MISSING-CONTRACT",
+          "source_sha256": "d5ac364d871c7d759ebb3331898d19564eb21459413d7ebfc9e12aa0e648db8d",
+          "version": "1",
+          "adjudicated_on": "2026-10-15",
+          "known_on": "2026-10-16",
+          "status": "final",
+          "coordination_complete": true,
+          "payer_role": "primary",
+          "recoupment": false,
+          "reversal": false,
+          "allowed_amount": "900.00",
+          "payer_paid": "720.00",
+          "patient_responsibility": "180.00",
+          "service_date": "2026-10-01",
+          "payer_id": "SYNTHETIC-PAYER",
+          "site_id": "SYNTHETIC-SITE",
+          "service_code": "J0000",
+          "billing_unit": "one documented billing unit",
+          "units": "10",
+          "currency": "USD",
+          "cas": [
+            {
+              "group": "PR",
+              "reason": "2",
+              "amount": "180.00",
+              "scope": "within_allowed"
+            },
+            {
+              "group": "CO",
+              "reason": "45",
+              "amount": "100.00",
+              "scope": "outside_allowed"
+            }
+          ],
+          "denied": false,
+          "plan_id": "SYNTHETIC-PLAN",
+          "network_id": "SYNTHETIC-NETWORK",
+          "modifiers": [],
+          "claim_id": "SYNTHETIC-CLAIM-MISSING-CONTRACT",
+          "line_id": "1",
+          "source_line_reference": "SYNTHETIC-CLAIM-MISSING-CONTRACT#service-line-1"
+        },
+        "subsequent_adjustments": [],
+        "filing_deadline": {
+          "source": "SYNTHETIC filing clause MISSING-CONTRACT",
+          "source_sha256": "8e36b8ba4bceffcb526ca8b5425908c8910ee332fe5f7325452bf16e65f9ea3e",
+          "date": "2026-12-01",
+          "known_on": "2026-09-01"
+        },
+        "plan_id": "SYNTHETIC-PLAN",
+        "network_id": "SYNTHETIC-NETWORK",
+        "modifiers": []
+      }
+    ]
+  },
+  "rebates": {
+    "as_of_date": "2026-11-04",
+    "evidence_type": "synthetic",
+    "warning_days": 14,
+    "programs": [
+      {
+        "site": "SYNTHETIC-SITE-A",
+        "supplier": "SYNTHETIC-SUPPLIER",
+        "contract_id": "SYNTHETIC-CONTRACT-A",
+        "ndc": "00069023801",
+        "units_per_package": "10",
+        "package_unit": "vial",
+        "currency": "USD",
+        "rebate_id": "SYNTHETIC-REBATE-A",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "contract_source": "SYNTHETIC-CONTRACT-A#terms",
+        "eligibility_source": "SYNTHETIC-ELIGIBILITY-A",
+        "eligibility_confirmed": true,
+        "eligibility_from": "2026-07-01",
+        "eligibility_through": "2026-09-30",
+        "terms_complete": true,
+        "aggregate_commitment": "none",
+        "minimum_paid_packages": "10",
+        "tiers": [
+          {
+            "min_packages": "10",
+            "max_packages": "100",
+            "method": "per_package",
+            "rate": "5.00"
+          }
+        ],
+        "deadline": "2026-11-10",
+        "deadline_source": "SYNTHETIC-CONTRACT-A#filing",
+        "expected_credit_by": "2026-11-01",
+        "purchases": [
+          {
+            "site": "SYNTHETIC-SITE-A",
+            "supplier": "SYNTHETIC-SUPPLIER",
+            "contract_id": "SYNTHETIC-CONTRACT-A",
+            "ndc": "00069023801",
+            "units_per_package": "10",
+            "package_unit": "vial",
+            "currency": "USD",
+            "purchase_id": "SYNTHETIC-LINE-A",
+            "source_reference": "SYNTHETIC-INVOICE-A#line1",
+            "purchased_on": "2026-08-15",
+            "paid_on": "2026-09-01",
+            "paid_packages": "20",
+            "eligible_spend": "1000.00",
+            "payment_source": "SYNTHETIC-PAYMENT-A",
+            "eligibility_source": "SYNTHETIC-ELIGIBILITY-A",
+            "eligible": true,
+            "net_of_returns": true
+          }
+        ],
+        "claim": null,
+        "credits": [],
+        "receipts": []
+      },
+      {
+        "site": "SYNTHETIC-SITE-A",
+        "supplier": "SYNTHETIC-SUPPLIER",
+        "contract_id": "SYNTHETIC-CONTRACT-A",
+        "ndc": "00069023801",
+        "units_per_package": "10",
+        "package_unit": "vial",
+        "currency": "USD",
+        "rebate_id": "SYNTHETIC-REBATE-B",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "contract_source": "SYNTHETIC-CONTRACT-B#terms",
+        "eligibility_source": "SYNTHETIC-ELIGIBILITY-B",
+        "eligibility_confirmed": true,
+        "eligibility_from": "2026-07-01",
+        "eligibility_through": "2026-09-30",
+        "terms_complete": true,
+        "aggregate_commitment": "none",
+        "minimum_paid_packages": "10",
+        "tiers": [
+          {
+            "min_packages": "10",
+            "max_packages": "100",
+            "method": "per_package",
+            "rate": "6.00"
+          }
+        ],
+        "deadline": "2026-10-15",
+        "deadline_source": "SYNTHETIC-CONTRACT-B#filing",
+        "expected_credit_by": "2026-11-01",
+        "purchases": [
+          {
+            "site": "SYNTHETIC-SITE-A",
+            "supplier": "SYNTHETIC-SUPPLIER",
+            "contract_id": "SYNTHETIC-CONTRACT-A",
+            "ndc": "00069023801",
+            "units_per_package": "10",
+            "package_unit": "vial",
+            "currency": "USD",
+            "purchase_id": "SYNTHETIC-LINE-B",
+            "source_reference": "SYNTHETIC-INVOICE-B#line1",
+            "purchased_on": "2026-08-15",
+            "paid_on": "2026-09-01",
+            "paid_packages": "20",
+            "eligible_spend": "1000.00",
+            "payment_source": "SYNTHETIC-PAYMENT-B",
+            "eligibility_source": "SYNTHETIC-ELIGIBILITY-B",
+            "eligible": true,
+            "net_of_returns": true
+          }
+        ],
+        "claim": {
+          "claim_id": "SYNTHETIC-CLAIM-B",
+          "source_reference": "SYNTHETIC-SUBMISSION-B",
+          "submitted_on": "2026-10-10",
+          "amount": "120.00"
+        },
+        "credits": [],
+        "receipts": []
+      },
+      {
+        "site": "SYNTHETIC-SITE-A",
+        "supplier": "SYNTHETIC-SUPPLIER",
+        "contract_id": "SYNTHETIC-CONTRACT-A",
+        "ndc": "00069023801",
+        "units_per_package": "10",
+        "package_unit": "vial",
+        "currency": "USD",
+        "rebate_id": "SYNTHETIC-REBATE-C",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "contract_source": "SYNTHETIC-CONTRACT-C#terms",
+        "eligibility_source": "SYNTHETIC-ELIGIBILITY-C",
+        "eligibility_confirmed": true,
+        "eligibility_from": "2026-07-01",
+        "eligibility_through": "2026-09-30",
+        "terms_complete": true,
+        "aggregate_commitment": "none",
+        "minimum_paid_packages": "10",
+        "tiers": [
+          {
+            "min_packages": "10",
+            "max_packages": "100",
+            "method": "per_package",
+            "rate": "5.00"
+          }
+        ],
+        "deadline": "2026-11-10",
+        "deadline_source": "SYNTHETIC-CONTRACT-C#filing",
+        "expected_credit_by": "2026-11-01",
+        "purchases": [
+          {
+            "site": "SYNTHETIC-SITE-A",
+            "supplier": "SYNTHETIC-SUPPLIER",
+            "contract_id": "SYNTHETIC-CONTRACT-A",
+            "ndc": "00069023801",
+            "units_per_package": "10",
+            "package_unit": "vial",
+            "currency": "USD",
+            "purchase_id": "SYNTHETIC-LINE-C",
+            "source_reference": "SYNTHETIC-INVOICE-C#line1",
+            "purchased_on": "2026-08-15",
+            "paid_on": "2026-09-01",
+            "paid_packages": "15",
+            "eligible_spend": "1000.00",
+            "payment_source": "SYNTHETIC-PAYMENT-C",
+            "eligibility_source": "SYNTHETIC-ELIGIBILITY-C",
+            "eligible": true,
+            "net_of_returns": true
+          }
+        ],
+        "claim": {
+          "claim_id": "SYNTHETIC-CLAIM-C",
+          "source_reference": "SYNTHETIC-SUBMISSION-C",
+          "submitted_on": "2026-10-10",
+          "amount": "75.00"
+        },
+        "credits": [
+          {
+            "credit_id": "SYNTHETIC-CREDIT-C",
+            "claim_id": "SYNTHETIC-CLAIM-C",
+            "source_reference": "SYNTHETIC-MEMO-C",
+            "issued_on": "2026-10-20",
+            "amount": "70.00"
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "SYNTHETIC-RECEIPT-C",
+            "credit_id": "SYNTHETIC-CREDIT-C",
+            "source_reference": "SYNTHETIC-RECEIPT-REPORT-C",
+            "received_on": "2026-10-25",
+            "amount": "70.00"
+          }
+        ]
+      }
+    ]
+  }
+}

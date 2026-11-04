@@ -1,0 +1,198 @@
+{
+  "as_of_date": "2026-11-04",
+  "evidence_type": "synthetic",
+  "warning_days": 14,
+  "programs": [
+    {
+      "site": "SYNTHETIC-SITE-A",
+      "supplier": "SYNTHETIC-SUPPLIER",
+      "contract_id": "SYNTHETIC-CONTRACT-A",
+      "ndc": "00069023801",
+      "units_per_package": "10",
+      "package_unit": "vial",
+      "currency": "USD",
+      "rebate_id": "SYNTHETIC-REBATE-A",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "contract_source": "SYNTHETIC-CONTRACT-A#terms",
+      "eligibility_source": "SYNTHETIC-ELIGIBILITY-A",
+      "eligibility_confirmed": true,
+      "eligibility_from": "2026-07-01",
+      "eligibility_through": "2026-09-30",
+      "terms_complete": true,
+      "aggregate_commitment": "none",
+      "minimum_paid_packages": "10",
+      "tiers": [
+        {
+          "min_packages": "10",
+          "max_packages": "100",
+          "method": "per_package",
+          "rate": "5.00"
+        }
+      ],
+      "deadline": "2026-11-10",
+      "deadline_source": "SYNTHETIC-CONTRACT-A#filing",
+      "expected_credit_by": "2026-11-01",
+      "purchases": [
+        {
+          "site": "SYNTHETIC-SITE-A",
+          "supplier": "SYNTHETIC-SUPPLIER",
+          "contract_id": "SYNTHETIC-CONTRACT-A",
+          "ndc": "00069023801",
+          "units_per_package": "10",
+          "package_unit": "vial",
+          "currency": "USD",
+          "purchase_id": "SYNTHETIC-LINE-A",
+          "source_reference": "SYNTHETIC-INVOICE-A#line1",
+          "purchased_on": "2026-08-15",
+          "paid_on": "2026-09-01",
+          "paid_packages": "20",
+          "eligible_spend": "1000.00",
+          "payment_source": "SYNTHETIC-PAYMENT-A",
+          "eligibility_source": "SYNTHETIC-ELIGIBILITY-A",
+          "eligible": true,
+          "net_of_returns": true
+        }
+      ],
+      "claim": null,
+      "credits": [],
+      "receipts": []
+    },
+    {
+      "site": "SYNTHETIC-SITE-A",
+      "supplier": "SYNTHETIC-SUPPLIER",
+      "contract_id": "SYNTHETIC-CONTRACT-A",
+      "ndc": "00069023801",
+      "units_per_package": "10",
+      "package_unit": "vial",
+      "currency": "USD",
+      "rebate_id": "SYNTHETIC-REBATE-B",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "contract_source": "SYNTHETIC-CONTRACT-B#terms",
+      "eligibility_source": "SYNTHETIC-ELIGIBILITY-B",
+      "eligibility_confirmed": true,
+      "eligibility_from": "2026-07-01",
+      "eligibility_through": "2026-09-30",
+      "terms_complete": true,
+      "aggregate_commitment": "none",
+      "minimum_paid_packages": "10",
+      "tiers": [
+        {
+          "min_packages": "10",
+          "max_packages": "100",
+          "method": "per_package",
+          "rate": "6.00"
+        }
+      ],
+      "deadline": "2026-10-15",
+      "deadline_source": "SYNTHETIC-CONTRACT-B#filing",
+      "expected_credit_by": "2026-11-01",
+      "purchases": [
+        {
+          "site": "SYNTHETIC-SITE-A",
+          "supplier": "SYNTHETIC-SUPPLIER",
+          "contract_id": "SYNTHETIC-CONTRACT-A",
+          "ndc": "00069023801",
+          "units_per_package": "10",
+          "package_unit": "vial",
+          "currency": "USD",
+          "purchase_id": "SYNTHETIC-LINE-B",
+          "source_reference": "SYNTHETIC-INVOICE-B#line1",
+          "purchased_on": "2026-08-15",
+          "paid_on": "2026-09-01",
+          "paid_packages": "20",
+          "eligible_spend": "1000.00",
+          "payment_source": "SYNTHETIC-PAYMENT-B",
+          "eligibility_source": "SYNTHETIC-ELIGIBILITY-B",
+          "eligible": true,
+          "net_of_returns": true
+        }
+      ],
+      "claim": {
+        "claim_id": "SYNTHETIC-CLAIM-B",
+        "source_reference": "SYNTHETIC-SUBMISSION-B",
+        "submitted_on": "2026-10-10",
+        "amount": "120.00"
+      },
+      "credits": [],
+      "receipts": []
+    },
+    {
+      "site": "SYNTHETIC-SITE-A",
+      "supplier": "SYNTHETIC-SUPPLIER",
+      "contract_id": "SYNTHETIC-CONTRACT-A",
+      "ndc": "00069023801",
+      "units_per_package": "10",
+      "package_unit": "vial",
+      "currency": "USD",
+      "rebate_id": "SYNTHETIC-REBATE-C",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "contract_source": "SYNTHETIC-CONTRACT-C#terms",
+      "eligibility_source": "SYNTHETIC-ELIGIBILITY-C",
+      "eligibility_confirmed": true,
+      "eligibility_from": "2026-07-01",
+      "eligibility_through": "2026-09-30",
+      "terms_complete": true,
+      "aggregate_commitment": "none",
+      "minimum_paid_packages": "10",
+      "tiers": [
+        {
+          "min_packages": "10",
+          "max_packages": "100",
+          "method": "per_package",
+          "rate": "5.00"
+        }
+      ],
+      "deadline": "2026-11-10",
+      "deadline_source": "SYNTHETIC-CONTRACT-C#filing",
+      "expected_credit_by": "2026-11-01",
+      "purchases": [
+        {
+          "site": "SYNTHETIC-SITE-A",
+          "supplier": "SYNTHETIC-SUPPLIER",
+          "contract_id": "SYNTHETIC-CONTRACT-A",
+          "ndc": "00069023801",
+          "units_per_package": "10",
+          "package_unit": "vial",
+          "currency": "USD",
+          "purchase_id": "SYNTHETIC-LINE-C",
+          "source_reference": "SYNTHETIC-INVOICE-C#line1",
+          "purchased_on": "2026-08-15",
+          "paid_on": "2026-09-01",
+          "paid_packages": "15",
+          "eligible_spend": "1000.00",
+          "payment_source": "SYNTHETIC-PAYMENT-C",
+          "eligibility_source": "SYNTHETIC-ELIGIBILITY-C",
+          "eligible": true,
+          "net_of_returns": true
+        }
+      ],
+      "claim": {
+        "claim_id": "SYNTHETIC-CLAIM-C",
+        "source_reference": "SYNTHETIC-SUBMISSION-C",
+        "submitted_on": "2026-10-10",
+        "amount": "75.00"
+      },
+      "credits": [
+        {
+          "credit_id": "SYNTHETIC-CREDIT-C",
+          "claim_id": "SYNTHETIC-CLAIM-C",
+          "source_reference": "SYNTHETIC-MEMO-C",
+          "issued_on": "2026-10-20",
+          "amount": "70.00"
+        }
+      ],
+      "receipts": [
+        {
+          "receipt_id": "SYNTHETIC-RECEIPT-C",
+          "credit_id": "SYNTHETIC-CREDIT-C",
+          "source_reference": "SYNTHETIC-RECEIPT-REPORT-C",
+          "received_on": "2026-10-25",
+          "amount": "70.00"
+        }
+      ]
+    }
+  ]
+}

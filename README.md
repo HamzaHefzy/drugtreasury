@@ -33,6 +33,10 @@ Start with a supplier export, review a same-product purchase, then reconcile its
 
 Track scoped work in [Issues](https://github.com/HamzaHefzy/drugtreasury/issues) and [pull requests](https://github.com/HamzaHefzy/drugtreasury/pulls?q=is%3Apr). The initial foundation is merged; subsequent backend, portal and process work has separate PRs. Real-clinic value remains open in [#3](https://github.com/HamzaHefzy/drugtreasury/issues/3). Read [contribution guidance](CONTRIBUTING.md), [security reporting](SECURITY.md), and [release readiness](docs/RELEASE_READINESS.md) before contributing or making production claims.
 
+## Three bounded audit MVPs
+
+The [MVP catalog](MVP_CATALOG.md) provides executable commands and exact data gates for quote-to-invoice review, documented contract-payment exceptions, and rebate closeout. A standalone HTML/JSON audit packet makes the results reviewable outside the portal. [Opportunity research](docs/OPPORTUNITY_RESEARCH_2026-11.md) documents competitors and failure conditions; [paid-pilot offers](docs/PAID_PILOT_OFFERS.md) define hypothetical packaging and pricing experiments, not proven demand.
+
 ## Freeze the intended order before advice
 
 The local [evidence registry](EVIDENCE_BOOK.md) preserves immutable purchase intents and completed cycle inputs/results. It uses server receipt time and reserves evidenced invoice-line and credit identities across cycles, so replay or a different credit ID cannot reuse the same memo. Corrections are not silent edits. The hosted example portal does not write this database; authenticated local API and CLI operations do. The local administrator token does not provide production tenant roles.
