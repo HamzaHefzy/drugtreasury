@@ -7,6 +7,9 @@ import shutil
 from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from .underpayments import review_underpayments
+from .rebate_tracker import evaluate_rebates
+from .audit_report import assemble_audit,render_audit
 from .export_adapter import preview_export
 from .invoice_variance import check_invoice
 from .pilot_value import score_pilot
@@ -69,6 +72,10 @@ def demo_context():
         'supplier_report':supplier_forecast(json.loads((ROOT/'fixtures/supplier_forecast.json').read_text())),
         'procedure_request':json.loads((ROOT/'fixtures/procedure.json').read_text()),
         'procedure_report':procedure_estimate(json.loads((ROOT/'fixtures/procedure.json').read_text())),
+        'underpayment_request':json.loads((ROOT/'fixtures/underpayment_review.json').read_text()),
+        'underpayment_report':review_underpayments(json.loads((ROOT/'fixtures/underpayment_review.json').read_text())),
+        'rebate_request':json.loads((ROOT/'fixtures/rebate_tracker.json').read_text()),
+        'rebate_report':evaluate_rebates(json.loads((ROOT/'fixtures/rebate_tracker.json').read_text())),
         'variance_request':json.loads((ROOT/'fixtures/variance_demo.json').read_text()),
         'variance_report':check_invoice(json.loads((ROOT/'fixtures/variance_demo.json').read_text())),
         'value_request':json.loads((ROOT/'fixtures/pilot_value_example.json').read_text()),
@@ -83,14 +90,17 @@ def demo_context():
 
 def build_demo(directory):
     target=Path(directory);target.mkdir(parents=True,exist_ok=True)
-    for name in ['index.html','app.css','desk.css','app.js','portal.js','economics.js','logo.svg','engine-worker.js','intake.js','intake.css','invoice.js','value.js']:
+    for name in ['index.html','app.css','desk.css','app.js','portal.js','economics.js','logo.svg','engine-worker.js','intake.js','intake.css','invoice.js','value.js','recovery.js','recovery.css']:
         shutil.copyfile(WEB/name,target/name)
     shutil.copytree(WEB/'fonts',target/'fonts',dirs_exist_ok=True)
-    for source,name in [('CLINIC_CHECKLIST.md','clinic-meeting-checklist.md'),('PROSPECTIVE_TEST.md','prospective-market-test.md'),('PORTAL.md','portal-guide.md'),('CLINIC_MEETING_BRIEF.md','clinic-meeting-data-request.md'),('SUPPLIER_PROCEDURE.md','supplier-procedure-guide.md'),('MODEL_RESEARCH.md','model-research.md'),('BUSINESS_ASSESSMENT.md','business-test.md'),('EXPORT_ADAPTER.md','export-adapter.md'),('INVOICE_VARIANCE.md','invoice-audit.md'),('PILOT_VALUE.md','pilot-value.md')]:shutil.copyfile(ROOT/source,target/name)
+    for source,name in [('CLINIC_CHECKLIST.md','clinic-meeting-checklist.md'),('PROSPECTIVE_TEST.md','prospective-market-test.md'),('PORTAL.md','portal-guide.md'),('CLINIC_MEETING_BRIEF.md','clinic-meeting-data-request.md'),('SUPPLIER_PROCEDURE.md','supplier-procedure-guide.md'),('MODEL_RESEARCH.md','model-research.md'),('BUSINESS_ASSESSMENT.md','business-test.md'),('EXPORT_ADAPTER.md','export-adapter.md'),('INVOICE_VARIANCE.md','invoice-audit.md'),('PILOT_VALUE.md','pilot-value.md'),('UNDERPAYMENTS.md','underpayments-guide.md'),('REBATE_TRACKER.md','rebate-guide.md'),('docs/PAID_PILOT_OFFERS.md','pilot-offers.md'),('CLINIC_MVP_DATA.md','clinic-audit-data-request.md')]:shutil.copyfile(ROOT/source,target/name)
+    audit=assemble_audit(json.loads((ROOT/'fixtures/audit_packet.json').read_text()))
+    (target/'example-audit.html').write_text(render_audit(audit))
+    (target/'example-audit.json').write_text(json.dumps(audit,indent=2)+'\n')
     context=demo_context();context['runtime_mode']='browser'
     (target/'bootstrap.json').write_text(json.dumps(context,indent=2)+'\n')
     # These exact source files also execute in browser Python for the hosted demo.
-    sources={name:(ROOT/'drugtreasury'/name).read_text() for name in ['__init__.py','arithmetic.py','algorithm.py','portfolio.py','funding.py','treasury.py','opportunities.py','pilot.py','supplier.py','procedure.py','intake.py','export_adapter.py','invoice_variance.py','pilot_value.py']}
+    sources={name:(ROOT/'drugtreasury'/name).read_text() for name in ['__init__.py','arithmetic.py','algorithm.py','portfolio.py','funding.py','treasury.py','opportunities.py','pilot.py','supplier.py','procedure.py','intake.py','export_adapter.py','invoice_variance.py','pilot_value.py','underpayments.py','rebate_tracker.py']}
     (target/'engine.json').write_text(json.dumps(sources)+'\n')
     hashes={name:hashlib.sha256(text.encode()).hexdigest() for name,text in sources.items()}
     (target/'engine-manifest.json').write_text(json.dumps({'source_sha256':hashes,'runtime':'Python Decimal, shared with backend'},indent=2)+'\n')
@@ -114,10 +124,13 @@ def create_demo_server(port=8765):
             if not self.host_ok():return self.respond(403,b'{}')
             path=self.path.split('?')[0]
             if path=='/bootstrap.json':return self.respond(200,json.dumps(context).encode())
-            documents={'/clinic-meeting-checklist.md':'CLINIC_CHECKLIST.md','/prospective-market-test.md':'PROSPECTIVE_TEST.md','/portal-guide.md':'PORTAL.md','/clinic-meeting-data-request.md':'CLINIC_MEETING_BRIEF.md','/supplier-procedure-guide.md':'SUPPLIER_PROCEDURE.md','/model-research.md':'MODEL_RESEARCH.md','/business-test.md':'BUSINESS_ASSESSMENT.md','/export-adapter.md':'EXPORT_ADAPTER.md','/invoice-audit.md':'INVOICE_VARIANCE.md','/pilot-value.md':'PILOT_VALUE.md'}
+            documents={'/clinic-meeting-checklist.md':'CLINIC_CHECKLIST.md','/prospective-market-test.md':'PROSPECTIVE_TEST.md','/portal-guide.md':'PORTAL.md','/clinic-meeting-data-request.md':'CLINIC_MEETING_BRIEF.md','/supplier-procedure-guide.md':'SUPPLIER_PROCEDURE.md','/model-research.md':'MODEL_RESEARCH.md','/business-test.md':'BUSINESS_ASSESSMENT.md','/export-adapter.md':'EXPORT_ADAPTER.md','/invoice-audit.md':'INVOICE_VARIANCE.md','/pilot-value.md':'PILOT_VALUE.md','/underpayments-guide.md':'UNDERPAYMENTS.md','/rebate-guide.md':'REBATE_TRACKER.md','/pilot-offers.md':'docs/PAID_PILOT_OFFERS.md','/clinic-audit-data-request.md':'CLINIC_MVP_DATA.md'}
             if path in documents:return self.respond(200,(ROOT/documents[path]).read_bytes(),'text/markdown; charset=utf-8')
+            if path in ('/example-audit.html','/example-audit.json'):
+                audit=assemble_audit(json.loads((ROOT/'fixtures/audit_packet.json').read_text()))
+                return self.respond(200,(render_audit(audit) if path.endswith('.html') else json.dumps(audit,indent=2)).encode(),'text/html; charset=utf-8' if path.endswith('.html') else 'application/json; charset=utf-8')
             if path=='/api/health':return self.respond(200,b'{"engine":"python","data":"synthetic"}')
-            name={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/desk.css':'desk.css','/app.js':'app.js','/portal.js':'portal.js','/economics.js':'economics.js','/logo.svg':'logo.svg','/engine-worker.js':'engine-worker.js','/intake.js':'intake.js','/intake.css':'intake.css','/invoice.js':'invoice.js','/value.js':'value.js'}.get(path)
+            name={'/':'index.html','/index.html':'index.html','/app.css':'app.css','/desk.css':'desk.css','/app.js':'app.js','/portal.js':'portal.js','/economics.js':'economics.js','/logo.svg':'logo.svg','/engine-worker.js':'engine-worker.js','/intake.js':'intake.js','/intake.css':'intake.css','/invoice.js':'invoice.js','/value.js':'value.js','/recovery.js':'recovery.js','/recovery.css':'recovery.css'}.get(path)
             if path in ('/fonts/newsreader-latin.woff2','/fonts/ibm-plex-sans-latin.woff2'):
                 name=path[1:]
             if name is None:return self.respond(404,b'{}')
@@ -130,7 +143,9 @@ def create_demo_server(port=8765):
                 length=int(self.headers.get('Content-Length','0'))
                 if length<1 or length>100000:return self.respond(413,b'{}')
                 data=json.loads(self.rfile.read(length))
-                if self.path=='/api/export-preview':result=preview_export(data)
+                if self.path=='/api/underpayment-review':result=review_underpayments(data)
+                elif self.path=='/api/rebate-review':result=evaluate_rebates(data)
+                elif self.path=='/api/export-preview':result=preview_export(data)
                 elif self.path=='/api/invoice-check':result=check_invoice(data)
                 elif self.path=='/api/pilot-value':result=score_pilot(data)
                 elif self.path=='/api/supplier-forecast':result=supplier_forecast(data)
