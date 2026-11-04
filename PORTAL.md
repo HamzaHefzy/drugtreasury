@@ -66,3 +66,11 @@ The Today audit-packet download is a fixed, clearly fictional standalone HTML re
 Validation: the complete combined suite passes 299 tests. Browser Python recalculated an expected allowance change to a $125 potential shortfall; an unclaimed rebate moved past its entered deadline was withheld, reducing supported program potential from $295 to $195. All sixteen routes fit the browser’s actual 390px viewport with horizontal overflow confined to table scrollers; temporary viewport overrides were reset. Desktop/full-page visual inspection and JavaScript syntax checks completed. Production authentication/tenant roles and real clinic validation remain separate readiness work.
 
 Design references: [Grow Therapy](https://growtherapy.com/), [Mayo Clinic](https://www.mayoclinic.org/), [Cleveland Clinic](https://my.clevelandclinic.org/).
+
+## Company website and clinic entry
+
+The deployed root now serves the company homepage. `/demo.html#dashboard` is the fictional interactive portal; legacy root workspace hashes redirect there. `/portal-entry.html` explains and links both the example and the local clinic application. The local application links back to the website.
+
+The local link opens `http://127.0.0.1:8766` on the visitor's own computer and requires the application to be running. This is a navigational connection, not hosted backend integration or shared sign-on. Remote clinic hosting remains unconfigured. Private clinic assets, databases, accounts and uploads are excluded from the static Site build. The Site retains its existing audience; a homepage does not change access permissions.
+
+Homepage navigation, FAQ, clinic entry, legacy redirects and three representative routes at actual 390px viewport were checked; viewport restored afterward. Publication evidence is recorded in the focused homepage PR.

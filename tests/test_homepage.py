@@ -1,0 +1,15 @@
+import tempfile
+import unittest
+from pathlib import Path
+from drugtreasury.demo import build_demo
+
+class HomepageTests(unittest.TestCase):
+    def test_home_and_clinic_entry_ship_without_private_clinic_assets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);build_demo(root)
+            self.assertIn('DrugTreasury',(root/'home.html').read_text())
+            self.assertIn('/portal-entry.html',(root/'home.html').read_text())
+            self.assertIn('127.0.0.1:8766',(root/'portal-entry.html').read_text())
+            self.assertTrue((root/'clinic-workspace-guide.md').is_file())
+            self.assertFalse((root/'clinic.js').exists())
+            self.assertFalse(list(root.rglob('*.sqlite3')))
