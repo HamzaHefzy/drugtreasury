@@ -179,3 +179,23 @@ def validate_import(kind, content):
     else:
         output.pop('result', None)
     return output
+
+
+def preview_clinic_import(request):
+    """Validate source text and emit canonical JSON for hosted structural staging.
+
+    Original-source hashing stays distinct from canonical JSON/database hashes.
+    This never persists data or establishes external verification.
+    """
+    if not isinstance(request, dict) or set(request) != {'kind', 'content'}:
+        raise ValueError('Supply exactly kind and content')
+    kind, content = request['kind'], request['content']
+    if not isinstance(kind, str):
+        raise ValueError('Choose a supported record kind')
+    result = validate_import(kind, content)
+    result['canonical_content'] = None
+    if result['status'] == 'validated':
+        rows = result['rows']
+        payload = rows if kind in ('cases', 'quotes', 'outcomes') else rows[0]
+        result['canonical_content'] = json.dumps(payload, allow_nan=False, ensure_ascii=True)
+    return result

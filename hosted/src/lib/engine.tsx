@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 /**
  * Single shared Pyodide worker (public/engine-worker.js). All financial
@@ -15,7 +23,8 @@ export type EngineOp =
   | "batch-plan"
   | "supplier-forecast"
   | "procedure-estimate"
-  | "import-quotes";
+  | "import-quotes"
+  | "clinic-import-preview";
 
 type Pending = { resolve: (v: unknown) => void; reject: (e: Error) => void };
 
@@ -41,11 +50,16 @@ export function EngineProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const w = new Worker("/engine-worker.js");
     worker.current = w;
+    const fail = (message: string) => {
+      setStatus("failed");
+      setError(message);
+      for (const request of pending.current.values()) request.reject(new Error(message));
+      pending.current.clear();
+    };
     w.onmessage = ({ data }) => {
       if (data?.ready) return setStatus("ready");
       if (data?.fatal) {
-        setStatus("failed");
-        setError(data.error);
+        fail(data.error || "Calculation engine could not load.");
         return;
       }
       const p = pending.current.get(data?.id);
@@ -55,23 +69,28 @@ export function EngineProvider({ children }: { children: ReactNode }) {
       else p.resolve(data.result);
     };
     w.onerror = () => {
-      setStatus("failed");
-      setError("Calculation engine could not load. Refresh to try again.");
+      fail("Calculation engine could not load. Refresh to try again.");
     };
     return () => {
+      for (const request of pending.current.values())
+        request.reject(new Error("Calculation engine was stopped."));
+      pending.current.clear();
       w.terminate();
       worker.current = null;
     };
   }, []);
 
-  const run = useCallback(<T,>(op: EngineOp, input: unknown) => {
-    return new Promise<T>((resolve, reject) => {
-      if (!worker.current) return reject(new Error("Engine not started"));
-      const id = ++seq.current;
-      pending.current.set(id, { resolve: resolve as (v: unknown) => void, reject });
-      worker.current.postMessage({ id, op, input: JSON.parse(JSON.stringify(input)) });
-    });
-  }, []);
+  const run = useCallback(
+    <T,>(op: EngineOp, input: unknown) => {
+      return new Promise<T>((resolve, reject) => {
+        if (!worker.current || status !== "ready") return reject(new Error("Engine is not ready"));
+        const id = ++seq.current;
+        pending.current.set(id, { resolve: resolve as (v: unknown) => void, reject });
+        worker.current.postMessage({ id, op, input: JSON.parse(JSON.stringify(input)) });
+      });
+    },
+    [status],
+  );
 
   return <Ctx.Provider value={{ status, error, run }}>{children}</Ctx.Provider>;
 }
@@ -103,4 +122,3 @@ export function useEngineAction<T = any>(op: EngineOp) {
   );
   return { ready: status === "ready", status, busy, error, result, execute, setResult };
 }
-

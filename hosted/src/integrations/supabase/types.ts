@@ -14,6 +14,59 @@ export type Database = {
   }
   public: {
     Tables: {
+      financial_imports: {
+        Row: {
+          id: string;
+          clinic_id: string;
+          kind: string;
+          filename: string;
+          source_sha256: string;
+          normalized_sha256: string | null;
+          source_text: string;
+          normalized_payload: Json | null;
+          status: string;
+          row_count: number;
+          diagnostics: Json;
+          created_by: string;
+          created_at: string;
+          decided_at: string | null;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      financial_records: {
+        Row: {
+          clinic_id: string;
+          kind: string;
+          record_key: string;
+          payload: Json;
+          import_id: string;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      financial_reviews: {
+        Row: {
+          id: string;
+          clinic_id: string;
+          snapshot: Json;
+          engine_version: string;
+          engine_manifest_sha256: string;
+          input_sha256: string;
+          source_import_ids: string[];
+          externally_verified: boolean;
+          created_by: string;
+          created_at: string;
+        };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+
+
       audit_events: {
         Row: {
           action: string
@@ -380,6 +433,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      stage_financial_import: {
+        Args: { p_clinic: string; p_kind: string; p_filename: string; p_content: string };
+        Returns: Json;
+      };
+      commit_financial_import: { Args: { p_import: string }; Returns: Json };
+      save_financial_review: {
+        Args: {
+          p_clinic: string;
+          p_snapshot: Json;
+          p_engine_version: string;
+          p_engine_manifest_sha256: string;
+          p_input_sha256: string;
+          p_source_import_ids: string[];
+        };
+        Returns: string;
+      };
+
+
       can_read_source: { Args: { _name: string }; Returns: boolean }
       can_upload_source: { Args: { _name: string }; Returns: boolean }
       commit_import: { Args: { p_import: string }; Returns: Json }

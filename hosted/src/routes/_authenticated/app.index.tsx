@@ -19,8 +19,15 @@ export const Route = createFileRoute("/_authenticated/app/")({
   component: Overview,
 });
 
-async function count(table: "cases" | "quotes" | "financial_documents" | "imports", clinicId: string, filter?: [string, string]) {
-  let q = supabase.from(table).select("*", { count: "exact", head: true }).eq("clinic_id", clinicId);
+async function count(
+  table: "financial_records" | "financial_imports",
+  clinicId: string,
+  filter?: [string, string],
+) {
+  let q = supabase
+    .from(table)
+    .select("*", { count: "exact", head: true })
+    .eq("clinic_id", clinicId);
   if (filter) q = q.eq(filter[0], filter[1]);
   const { count: n, error } = await q;
   if (error) throw error;
@@ -34,19 +41,47 @@ function Overview() {
     queryKey: ["overview", clinic?.id],
     queryFn: async () => {
       const id = clinic!.id;
-      const [cases, quotes, invoices, underpayments, rebates, staged, committed, rejected, audit] = await Promise.all([
-        count("cases", id),
-        count("quotes", id),
-        count("financial_documents", id, ["kind", "invoice"]),
-        count("financial_documents", id, ["kind", "underpayment"]),
-        count("financial_documents", id, ["kind", "rebate"]),
-        count("imports", id, ["status", "staged"]),
-        count("imports", id, ["status", "committed"]),
-        count("imports", id, ["status", "rejected"]),
-        supabase.from("audit_events").select("id, action, created_at").eq("clinic_id", id).order("created_at", { ascending: false }).limit(8),
+      const [
+        cases,
+        quotes,
+        outcomes,
+        invoices,
+        underpayments,
+        rebates,
+        staged,
+        committed,
+        rejected,
+        audit,
+      ] = await Promise.all([
+        count("financial_records", id, ["kind", "cases"]),
+        count("financial_records", id, ["kind", "quotes"]),
+        count("financial_records", id, ["kind", "outcomes"]),
+        count("financial_records", id, ["kind", "invoice"]),
+        count("financial_records", id, ["kind", "underpayments"]),
+        count("financial_records", id, ["kind", "rebates"]),
+        count("financial_imports", id, ["status", "staged"]),
+        count("financial_imports", id, ["status", "committed"]),
+        count("financial_imports", id, ["status", "rejected"]),
+        supabase
+          .from("audit_events")
+          .select("id, action, created_at")
+          .eq("clinic_id", id)
+          .order("created_at", { ascending: false })
+          .limit(8),
       ]);
       if (audit.error) throw audit.error;
-      return { cases, quotes, invoices, underpayments, rebates, staged, committed, rejected, audit: audit.data };
+      return {
+        cases,
+        quotes,
+        outcomes,
+        invoices,
+        underpayments,
+        rebates,
+        staged,
+        committed,
+        rejected,
+        audit: audit.data,
+      };
     },
   });
 
@@ -55,9 +90,13 @@ function Overview() {
     return (
       <div className="max-w-xl">
         <WsHeading eyebrow="Welcome" title="Set up your first clinic">
-          You are signed in but not a member of any clinic yet. Create one to start saving records; you will be its owner.
+          You are signed in but not a member of any clinic yet. Create one to start saving records;
+          you will be its owner.
         </WsHeading>
-        <Link to="/app/onboarding" className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
+        <Link
+          to="/app/onboarding"
+          className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+        >
           Create a clinic
         </Link>
       </div>
@@ -67,13 +106,17 @@ function Overview() {
   const records = [
     ["Cases", s?.cases],
     ["Supplier quotes", s?.quotes],
+    ["Collection outcomes", s?.outcomes],
     ["Invoices", s?.invoices],
     ["Underpayment records", s?.underpayments],
     ["Rebate records", s?.rebates],
   ] as const;
   return (
     <div>
-      <WsHeading eyebrow={`${clinic!.role === "owner" ? "Owner" : "Member"} · ${clinic!.state_code ?? "No state set"}`} title={clinic!.name} />
+      <WsHeading
+        eyebrow={`${clinic!.role === "owner" ? "Owner" : "Member"} · ${clinic!.state_code ?? "No state set"}`}
+        title={clinic!.name}
+      />
       {stats.error && <Alert>Could not load counts: {(stats.error as Error).message}</Alert>}
       <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
         <section aria-labelledby="saved-h">
@@ -89,7 +132,8 @@ function Overview() {
             ))}
           </dl>
           <p className="mt-3 text-sm text-muted-foreground">
-            Imports: {s?.committed ?? "…"} committed · {s?.staged ?? "…"} awaiting review · {s?.rejected ?? "…"} rejected.{" "}
+            Imports: {s?.committed ?? "…"} committed · {s?.staged ?? "…"} awaiting review ·{" "}
+            {s?.rejected ?? "…"} rejected.{" "}
             <Link to="/app/imports" className="text-primary underline">
               Import history
             </Link>
@@ -98,7 +142,10 @@ function Overview() {
           <div className="mt-10 border-l-2 border-caution pl-5">
             <h2 className="text-lg font-semibold">Analysis pending</h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              Saved records have not been run through DrugTreasury's Python financial engine in this workspace yet, so no comparisons, shortfall amounts or savings are shown here. Nothing on this page is a calculated result or an external verification.
+              Canonical records are validated inputs. This overview reports record counts only;
+              saved financial reviews and work queues are not yet connected in this hosted
+              workspace. No calculated totals, shortfall amounts or savings are shown here. Legacy
+              tables and fictional example pages do not supply these counts.
             </p>
             <p className="mt-3 text-sm">
               <a href={PYTHON_EXAMPLE_URL} className="text-primary underline">
@@ -128,4 +175,3 @@ function Overview() {
     </div>
   );
 }
-

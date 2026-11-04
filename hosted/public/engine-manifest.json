@@ -16,7 +16,7 @@
     "pilot_value.py": "4d1044a6f36b8a5eb47c8244e52dfb7fcaa3a102e14521c73f471b4e83b1b39e",
     "underpayments.py": "ec0e956284b5fa7d116868867d0621887b9f36a91f26aa71a7a26a1413b93a1a",
     "rebate_tracker.py": "0fb9b3d43fc1d5ea95fc29940f7f6efe46f36085f439fe9bedeb9b209d380848",
-    "clinic_imports.py": "bcecf58f6ee75f5290dd458f47175d541703a03240a9fe836871139145935730",
+    "clinic_imports.py": "84c55cf7ccdece42384bcbedb1970c37f771aa81f80d4a52fd44d6e31769d4d5",
     "clinic_mapping.py": "3b33445659b666b7622af5779f6181b5a7478bd839f289c70deb2687413f1815"
   },
   "runtime": "Python Decimal, shared with backend"

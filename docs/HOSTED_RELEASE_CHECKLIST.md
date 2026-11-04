@@ -88,3 +88,9 @@ These items cannot be established or completed from the local database harness a
 - [ ] Keep test accounts/data confined to the authorized test environment. The existing credentialed integration test creates/deletes remote users and legacy rows; it is not a read-only test and should not be pointed casually at a production project.
 
 A release is complete only when the relevant database, UI, auth and published-environment gates are closed with evidence. Passing the local PostgreSQL runner establishes the isolated SQL contract; it does not establish hosted deployment, email delivery, patient-data authorization, or external financial verification.
+
+## Canonical intake implementation follow-up
+
+The subsequent canonical-intake change replaces the legacy paths in the historical audit table above for imports, import review/commit and overview counts. All six kinds use the shared Python `clinic-import-preview` operation; CSV parsing and evidence validation are not reimplemented in TypeScript. Canonical table/RPC types were added from the reviewed SQL contract, not regenerated from a verified live deployment. Hosted TypeScript, production build and 14 offline tests pass; 11 credentialed legacy tests remain skipped.
+
+The implementation deliberately retains canonical JSON rather than original uploaded CSV bytes and says so in the UI. Original-file Storage upload remains an open gate. Canonical discard is not implemented, so its incompatible legacy action was removed. Cloud saved financial reviews and work queues still require integration. The working guided one-record form, mapping wizard and queue currently belong to the local clinic application. None of these local/offline checks closes the live migration/auth/published-environment gates above.
