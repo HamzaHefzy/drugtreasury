@@ -44,7 +44,7 @@ The 0.4 practice-desk design uses a forest/ivory palette, serif page titles, a s
 
 ## Evidence desk · 0.5
 
-The Lovable-informed visual design is integrated into the existing portal: self-hosted Newsreader/IBM Plex fonts, warm paper and forest colors, horizontal primary navigation, grouped secondary pages and a mobile section selector. The tested financial engine and complete cash batch remain in place.
+The Lovable-informed visual design is integrated into the existing portal: self-hosted Newsreader/IBM Plex fonts, a white and soft-sky clinical palette, navy text, blue actions, horizontal primary navigation, grouped secondary pages and a mobile section selector. The tested financial engine and complete cash batch remain in place.
 
 Clinic setup → Export preview maps exact source columns or constants with explicit dates/delimiters and ignored columns. The preview exposes diagnostics, original-row lineage and hashes. Only a fully valid batch offers an explicit apply action; final import revalidates current cases before recalculating purchase review. No file upload or private source persistence is provided here.
 
@@ -53,3 +53,16 @@ Payments → Invoice audit has guided cost and evidence fields. A mismatch or mi
 Payments → Pilot value records the example counterfactual, actual cost, separate posted credit and incremental staff/fee/setup burden. Edits withhold old results, survive navigation within the session and require recalculation. Changing the acceptance threshold makes it hypothetical rather than preserving a claim that the new threshold was pre-agreed. All hosted scorecards remain synthetic and cannot establish market validation.
 
 The browser runs the exact packaged export, invoice and scorecard Python sources. These operations and the authenticated local API/CLI are checked for result parity. Inputs and source references are caller-entered; the portal does not verify documents, place orders or receive supplier feeds. Production identity, tenant isolation, clinic-data hosting and full reconciliation remain separate readiness work.
+
+
+## Clinical editorial design and recovery MVPs · November 4
+
+The current design uses the user’s Grow Therapy, Mayo Clinic and Cleveland Clinic references for clear hierarchy and healthcare usability, with an original ledger mark and practice-specific working content. Today begins with named purchasing exceptions, a cash/cost decision rail, exact-NDC comparison and distinct invoice/payment/rebate next steps. At tablet widths the primary navigation stays visible on a second row; phone widths use a section selector. The example notice remains legible without dominating the page.
+
+Payments now groups the payment worksheet, invoice audit, Contract payments, Rebates and Pilot value. The two new workbenches use guided fictional inputs, evidence queues, documented dates/sources and checked exports; optional advanced requests support the full strict schemas. All arithmetic runs through the exact packaged Python engines. Edits immediately withhold stale results and exports; in-memory drafts survive navigation. No private records or automated filing belong in this hosted example.
+
+The Today audit-packet download is a fixed, clearly fictional standalone HTML report with a paired JSON evidence file. It uses the repository fixtures, not unsaved browser drafts. The packet separates invoice discrepancies, allowed shortfalls and rebate stages; it does not add them into a recovery total. Generate a fresh packet from the local backend for an approved clinic-controlled review.
+
+Validation: the complete combined suite passes 299 tests. Browser Python recalculated an expected allowance change to a $125 potential shortfall; an unclaimed rebate moved past its entered deadline was withheld, reducing supported program potential from $295 to $195. All sixteen routes fit the browser’s actual 390px viewport with horizontal overflow confined to table scrollers; temporary viewport overrides were reset. Desktop/full-page visual inspection and JavaScript syntax checks completed. Production authentication/tenant roles and real clinic validation remain separate readiness work.
+
+Design references: [Grow Therapy](https://growtherapy.com/), [Mayo Clinic](https://www.mayoclinic.org/), [Cleveland Clinic](https://my.clevelandclinic.org/).
