@@ -1,4 +1,6 @@
 """Same-origin local clinic workspace; deliberately separate from the public demo."""
+import csv
+import io
 import hmac
 import json
 import sqlite3
@@ -61,7 +63,7 @@ def create_clinic_server(db_path, port=8766):
         def handle_request(self,mutation):
             if not self.origin_ok():self.send(403,{'error':'Unrecognized host or origin'});return
             if not self.path.startswith('/clinic-api/'):
-                routes={'/':('clinic.html','text/html; charset=utf-8'),'/clinic.js':('clinic.js','text/javascript; charset=utf-8'),'/clinic.css':('clinic.css','text/css; charset=utf-8'),'/logo.svg':('logo.svg','image/svg+xml'),'/fonts/newsreader-latin.woff2':('fonts/newsreader-latin.woff2','font/woff2'),'/fonts/ibm-plex-sans-latin.woff2':('fonts/ibm-plex-sans-latin.woff2','font/woff2')}
+                routes={'/clinic-tasks.js':('clinic-tasks.js','text/javascript; charset=utf-8'),'/clinic-entry.js':('clinic-entry.js','text/javascript; charset=utf-8'),'/':('clinic.html','text/html; charset=utf-8'),'/clinic.js':('clinic.js','text/javascript; charset=utf-8'),'/clinic.css':('clinic.css','text/css; charset=utf-8'),'/logo.svg':('logo.svg','image/svg+xml'),'/fonts/newsreader-latin.woff2':('fonts/newsreader-latin.woff2','font/woff2'),'/fonts/ibm-plex-sans-latin.woff2':('fonts/ibm-plex-sans-latin.woff2','font/woff2')}
                 if mutation or self.path not in routes:self.send(404,{'error':'Not found'});return
                 file,mime=routes[self.path]
                 self.send(200,(assets/file).read_bytes(),mime);return
@@ -92,6 +94,29 @@ def create_clinic_server(db_path, port=8766):
                     clinic=parts[2]
                     if len(parts)==3 and not mutation:self.send(200,book.overview(user,clinic));return
                     if len(parts)==4 and parts[3]=='readiness' and not mutation:self.send(200,book.readiness(user,clinic));return
+                    if len(parts)==4 and parts[3] in ('map-preview','map-headers') and mutation:
+                        book.require(user,clinic)
+                        from .clinic_mapping import FIELDS, suggest_columns, preview_clinic_csv
+                        from .clinic_imports import MAX_BYTES
+                        if parts[3]=='map-preview':
+                            self.send(200,preview_clinic_csv(payload));return
+                        if set(payload)!={'kind','csv','delimiter'}:raise ValueError('Supply kind, csv and delimiter')
+                        kind=payload['kind'];content=payload['csv'];delimiter=payload['delimiter']
+                        if not isinstance(kind,str) or kind not in FIELDS:raise ValueError('Choose cases, quotes or outcomes')
+                        if not isinstance(content,str) or len(content.encode('utf-8'))>MAX_BYTES:raise ValueError('Supply CSV text up to 1 MiB')
+                        if delimiter not in (',','\t',';','|'):raise ValueError('Choose an explicit supported delimiter')
+                        try:
+                            headers=next(csv.reader(io.StringIO(content.removeprefix('\ufeff'),newline=''),delimiter=delimiter,strict=True),[])
+                        except csv.Error:raise ValueError('Malformed CSV header') from None
+                        if not headers or len(headers)>200 or any(not h.strip() or len(h)>500 or any(ord(c)<32 for c in h) for h in headers) or len(set(headers))!=len(headers):raise ValueError('Use unique nonempty source headers, up to 200 columns and 500 characters each')
+                        self.send(200,{'fields':FIELDS[kind],'headers':headers,'suggestions':suggest_columns(kind,headers)});return
+                    if len(parts)==4 and parts[3]=='tasks' and not mutation:self.send(200,book.tasks(user,clinic));return
+                    if len(parts)==5 and parts[3]=='tasks':
+                        self.send(200,book.update_task(user,clinic,parts[4],payload) if mutation else book.get_task(user,clinic,parts[4]));return
+                    if len(parts)==6 and parts[3]=='reviews' and parts[5]=='tasks' and mutation:
+                        if payload:raise ValueError('No fields expected')
+                        self.send(200,book.derive_tasks(user,clinic,parts[4]));return
+
                     if len(parts)==4 and parts[3]=='reviews' and mutation:
                         if payload:raise ValueError('No fields expected')
                         self.send(201,book.review(user,clinic));return

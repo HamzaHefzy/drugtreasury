@@ -30,6 +30,13 @@ class Workspace:
         CREATE TABLE IF NOT EXISTS clinic_records(clinic_id TEXT NOT NULL REFERENCES clinic_profiles,kind TEXT NOT NULL,record_key TEXT NOT NULL,payload TEXT NOT NULL,import_id TEXT NOT NULL REFERENCES clinic_imports,PRIMARY KEY(clinic_id,kind,record_key));
         CREATE TABLE IF NOT EXISTS clinic_reviews(review_id TEXT PRIMARY KEY,clinic_id TEXT NOT NULL REFERENCES clinic_profiles,created_at TEXT NOT NULL,result TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS clinic_events(event_id TEXT PRIMARY KEY,clinic_id TEXT,user_id TEXT NOT NULL,action TEXT NOT NULL,record_id TEXT NOT NULL,created_at TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS clinic_tasks(task_id TEXT PRIMARY KEY,clinic_id TEXT NOT NULL REFERENCES clinic_profiles,review_id TEXT NOT NULL REFERENCES clinic_reviews,finding_key TEXT NOT NULL,kind TEXT NOT NULL,title TEXT NOT NULL,source_import_id TEXT,finding TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('open','in_progress','resolved','dismissed')),assigned_to TEXT REFERENCES clinic_users,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,UNIQUE(clinic_id,review_id,finding_key));
+        CREATE TABLE IF NOT EXISTS clinic_task_events(sequence INTEGER PRIMARY KEY AUTOINCREMENT,task_id TEXT NOT NULL REFERENCES clinic_tasks,user_id TEXT NOT NULL REFERENCES clinic_users,action TEXT NOT NULL,created_at TEXT NOT NULL,detail TEXT NOT NULL);
+        CREATE TRIGGER IF NOT EXISTS clinic_task_events_no_update BEFORE UPDATE ON clinic_task_events BEGIN SELECT RAISE(ABORT,'Task events are immutable'); END;
+        CREATE TRIGGER IF NOT EXISTS clinic_task_events_no_delete BEFORE DELETE ON clinic_task_events BEGIN SELECT RAISE(ABORT,'Task events are immutable'); END;
+        CREATE TRIGGER IF NOT EXISTS clinic_tasks_source_immutable BEFORE UPDATE OF clinic_id,review_id,finding_key,kind,title,source_import_id,finding,created_at ON clinic_tasks BEGIN SELECT RAISE(ABORT,'Task evidence is immutable'); END;
+        CREATE TRIGGER IF NOT EXISTS clinic_tasks_no_delete BEFORE DELETE ON clinic_tasks BEGIN SELECT RAISE(ABORT,'Tasks are retained'); END;
+
         ''')
 
     def close(self):
@@ -219,3 +226,76 @@ class Workspace:
             self.db.execute('INSERT INTO clinic_reviews VALUES(?,?,?,?)',(identity,clinic,now(),json.dumps(result,allow_nan=False)))
             self.event(user,clinic,'review_created',identity)
         return {'review_id':identity,**result}
+
+    def tasks(self,user,clinic):
+        self.require(user,clinic)
+        identities=[r['task_id'] for r in self.db.execute('SELECT task_id FROM clinic_tasks WHERE clinic_id=? ORDER BY created_at,task_id',(clinic,))]
+        members=[dict(r) for r in self.db.execute('SELECT u.user_id,u.email FROM clinic_users u JOIN clinic_members m USING(user_id) WHERE m.clinic_id=? ORDER BY u.email',(clinic,))]
+        return {'tasks':[self.get_task(user,clinic,t) for t in identities],'members':members,'verified_recovery':False}
+
+    def get_task(self,user,clinic,identity):
+        self.require(user,clinic)
+        row=self.db.execute('SELECT * FROM clinic_tasks WHERE clinic_id=? AND task_id=?',(clinic,identity)).fetchone()
+        if not row:raise LookupError('Task not found')
+        result=dict(row)
+        result.pop('finding_key')
+        result['finding']=json.loads(result['finding'])
+        result['events']=[{**dict(r),'detail':json.loads(r['detail'])} for r in self.db.execute('SELECT sequence,user_id,action,created_at,detail FROM clinic_task_events WHERE task_id=? ORDER BY sequence',(identity,))]
+        result['verified_recovery']=False
+        return result
+
+    def derive_tasks(self,user,clinic,review):
+        self.require(user,clinic)
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            row=self.db.execute('SELECT result FROM clinic_reviews WHERE clinic_id=? AND review_id=?',(clinic,review)).fetchone()
+            if not row:raise LookupError('Review not found')
+            saved=json.loads(row['result']);findings=[]
+            for index,item in enumerate(saved.get('pending',[])):
+                findings.append(('pending:'+str(index),'pending','Pending evidence: '+item['reason'],None,item))
+            seen=set()
+            for audit in saved.get('audits',[]):
+                source=audit['import_id'];kind=audit['kind'];result=audit.get('result')
+                if source in seen or not isinstance(result,dict):continue
+                seen.add(source)
+                if kind=='invoice':
+                    # Select nonzero engine-reported discrepancies without new arithmetic.
+                    amount=result.get('remaining_potential_overcharge')
+                    if isinstance(amount,str) and any(c in '123456789' for c in amount):
+                        findings.append((source+':invoice',kind,'Invoice discrepancy review',source,result))
+                elif kind=='underpayments':
+                    for index,item in enumerate(result.get('exception_queue',[])):
+                        findings.append((source+':line:'+str(index),kind,'Contract-payment exception review',source,item))
+                elif kind=='rebates':
+                    for index,item in enumerate(result.get('programs',[])):
+                        if item.get('actions') or item.get('administrative_state')=='earned_unclaimed':
+                            findings.append((source+':program:'+str(index),kind,'Rebate evidence follow-up',source,item))
+            for key,kind,title,source,finding in findings:
+                identity=secrets.token_hex(16);stamp=now()
+                inserted=self.db.execute('INSERT OR IGNORE INTO clinic_tasks VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(identity,clinic,review,key,kind,title,source,json.dumps(finding,allow_nan=False),'open',None,stamp,stamp))
+                if inserted.rowcount:
+                    self.db.execute('INSERT INTO clinic_task_events(task_id,user_id,action,created_at,detail) VALUES(?,?,?,?,?)',(identity,user,'created',stamp,json.dumps({'review_id':review,'status':'open'})))
+                    self.event(user,clinic,'task_created',identity)
+        return self.tasks(user,clinic)
+
+    def update_task(self,user,clinic,identity,payload):
+        self.require(user,clinic)
+        allowed={'status','assigned_to','note','evidence_reference'}
+        if not isinstance(payload,dict) or not payload or set(payload)-allowed:raise ValueError('Provide status, assigned_to, note or evidence_reference')
+        for field,limit in [('note',2000),('evidence_reference',500)]:
+            if field in payload and (not isinstance(payload[field],str) or len(payload[field])>limit or any(ord(c)<32 and c not in '\n\t' for c in payload[field])):raise ValueError(field+' must be bounded text')
+        if 'status' in payload and payload['status'] not in ('open','in_progress','resolved','dismissed'):raise ValueError('Unsupported task status')
+        if 'assigned_to' in payload and payload['assigned_to'] is not None and not isinstance(payload['assigned_to'],str):raise ValueError('assigned_to must be a clinic member user_id or null')
+        if payload.get('status') in ('resolved','dismissed') and not payload.get('note','').strip():raise ValueError('Closing a task requires a note')
+        if payload.get('status')=='resolved' and not payload.get('evidence_reference','').strip():raise ValueError('Resolving a task requires an evidence reference; resolution does not verify recovery')
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            task=self.get_task(user,clinic,identity)
+            assigned=payload.get('assigned_to',task['assigned_to'])
+            if assigned is not None and not self.db.execute('SELECT 1 FROM clinic_members WHERE clinic_id=? AND user_id=?',(clinic,assigned)).fetchone():raise ValueError('Assignee must be a member of this clinic')
+            status=payload.get('status',task['status']);stamp=now()
+            self.db.execute('UPDATE clinic_tasks SET status=?,assigned_to=?,updated_at=? WHERE clinic_id=? AND task_id=?',(status,assigned,stamp,clinic,identity))
+            detail={**payload,'previous_status':task['status'],'status':status,'previous_assigned_to':task['assigned_to'],'assigned_to':assigned}
+            self.db.execute('INSERT INTO clinic_task_events(task_id,user_id,action,created_at,detail) VALUES(?,?,?,?,?)',(identity,user,'updated',stamp,json.dumps(detail,allow_nan=False)))
+            self.event(user,clinic,'task_updated',identity)
+        return self.get_task(user,clinic,identity)
