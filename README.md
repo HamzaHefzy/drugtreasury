@@ -2,7 +2,7 @@
 
 [![Backend tests](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml/badge.svg)](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml)
 
-Financial operations for infusion practices. **Pilot software; the hosted product demo uses fictional practice data.**
+Financial operations for infusion practices. **Pilot software.**
 
 The DrugTreasury backend provides deterministic drug economics, effective-dated CMS reference data, and a balanced financial subledger. Includes an interactive browser demo, a local authenticated API, effective-dated payer contracts and a shared purchasing planner. Python 3.11+; the deterministic backend uses the standard library. The optional ML challenger uses scikit-learn.
 
