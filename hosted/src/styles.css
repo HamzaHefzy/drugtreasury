@@ -1,12 +1,13 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "../../web/brand.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
  * DrugTreasury Practice Desk design system.
- * Warm ivory canvas, deep forest green, fine rules.
+ * White canvas, navy type and blue controls shared with the company website.
  * Display: Newsreader (serif). Controls & numbers: IBM Plex Sans (tabular).
  */
 
@@ -51,34 +52,34 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.975 0.012 88);
-  --foreground: oklch(0.24 0.025 155);
-  --card: oklch(0.99 0.007 88);
-  --card-foreground: oklch(0.24 0.025 155);
-  --popover: oklch(0.99 0.007 88);
-  --popover-foreground: oklch(0.24 0.025 155);
-  --primary: oklch(0.36 0.06 155);
-  --primary-foreground: oklch(0.97 0.015 95);
-  --secondary: oklch(0.94 0.018 100);
-  --secondary-foreground: oklch(0.3 0.04 155);
-  --muted: oklch(0.945 0.014 92);
-  --muted-foreground: oklch(0.47 0.022 150);
-  --accent: oklch(0.92 0.03 120);
-  --accent-foreground: oklch(0.28 0.05 155);
+  --background: var(--dt-white);
+  --foreground: var(--dt-ink);
+  --card: var(--dt-white);
+  --card-foreground: var(--dt-ink);
+  --popover: var(--dt-white);
+  --popover-foreground: var(--dt-ink);
+  --primary: var(--dt-blue);
+  --primary-foreground: var(--dt-white);
+  --secondary: var(--dt-tint);
+  --secondary-foreground: var(--dt-navy);
+  --muted: var(--dt-tint);
+  --muted-foreground: var(--dt-muted);
+  --accent: #e8eff7;
+  --accent-foreground: var(--dt-navy);
   --destructive: oklch(0.5 0.15 32);
   --destructive-foreground: oklch(0.98 0.01 90);
   --caution: oklch(0.5 0.11 60);
   --caution-soft: oklch(0.94 0.04 80);
   --positive: oklch(0.42 0.09 150);
   --positive-soft: oklch(0.93 0.035 140);
-  --rule: oklch(0.88 0.015 95);
-  --rule-strong: oklch(0.78 0.02 110);
-  --ledger: oklch(0.955 0.013 92);
-  --notice: oklch(0.3 0.045 155);
-  --notice-foreground: oklch(0.93 0.03 100);
-  --border: oklch(0.88 0.015 95);
-  --input: oklch(0.82 0.018 100);
-  --ring: oklch(0.45 0.07 155);
+  --rule: var(--dt-line);
+  --rule-strong: #a9b9cb;
+  --ledger: var(--dt-tint);
+  --notice: var(--dt-navy);
+  --notice-foreground: var(--dt-white);
+  --border: var(--dt-line);
+  --input: #a9b9cb;
+  --ring: var(--dt-blue);
 }
 
 @layer base {

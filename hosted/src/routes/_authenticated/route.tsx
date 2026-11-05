@@ -53,8 +53,8 @@ function WorkspaceHeader() {
   return (
     <header className="border-b border-rule bg-card">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3 md:px-8">
-        <Link to="/app" className="display text-lg">
-          Drug<span className="italic">Treasury</span>{" "}
+        <Link to="/app" className="dt-wordmark">
+          DrugTreasury{" "}
           <span className="eyebrow ml-1">Workspace</span>
         </Link>
         {clinics.length > 0 && (

@@ -1,3 +1,4 @@
+@import url("/brand.css");
 /* Local type, clear hierarchy and a restrained practice-finance palette. */
 @font-face {
   font-family: "IBM Plex Sans";
@@ -14,16 +15,16 @@
   font-display: swap;
 }
 :root {
-  --ink: #17344c;
-  --muted: #526579;
-  --line: #dce5ed;
+  --ink:var(--dt-ink);
+  --muted:var(--dt-muted);
+  --line:var(--dt-line);
   --paper: #ffffff;
-  --wash: #f4f8fc;
-  --blue: #0757a6;
+  --wash:var(--dt-tint);
+  --blue:var(--dt-blue);
   --positive: #286348;
   --negative: #ad3c36;
   --orange: #865616;
-  --sky: #edf5fc;
+  --sky:var(--dt-tint);
 }
 body {
   margin: 0;
@@ -36,9 +37,9 @@ body {
 button, input, select, textarea { font-family: inherit; }
 a { color: var(--blue); }
 button, a, input, select, textarea, summary { outline-offset: 4px; }
-:focus-visible { outline: 2px solid #0757a6; }
+:focus-visible { outline: 2px solid var(--dt-blue); }
 button:disabled { cursor: not-allowed; }
-::selection { background: #cce4fa; color: #17344c; }
+::selection { background: #cce4fa; color: var(--dt-navy); }
 
 /* The small example label stays visible without becoming the product identity. */
 .example-notice {
@@ -91,7 +92,7 @@ button:disabled { cursor: not-allowed; }
   align-items: center;
   flex-shrink: 0;
   gap: 10px;
-  color: #15354f;
+  color: var(--dt-navy);
   font-family: "IBM Plex Sans", sans-serif;
   font-size: 23px;
   font-weight: 650;
@@ -292,7 +293,7 @@ input[type="checkbox"], progress { accent-color: var(--blue); }
 .positive { color: var(--positive); }
 .negative, .error { color: var(--negative); }
 .queue-card { background: var(--paper); border-radius: 5px; }
-.queue-card.selected { background: #f0f7fd; border-color: #6e9fc8; box-shadow: inset 3px 0 #0757a6; }
+.queue-card.selected { background: #f0f7fd; border-color: #6e9fc8; box-shadow: inset 3px 0 var(--dt-blue); }
 .queue-card:hover { border-color: #8caac6; box-shadow: none; }
 .queue-sub, .queue-bottom, .queue-note, .detail-meta, .detail-foot { color: var(--muted); }
 .detail-top { background: #f6f9fc; }
@@ -300,7 +301,7 @@ input[type="checkbox"], progress { accent-color: var(--blue); }
 .detail-top h2 { font-family: Newsreader, Georgia, serif; font-weight: 450; }
 .cost-box { background: #f0f5f9; border-radius: 4px; }
 .cost-box.good { background: #edf5f0; }
-.cost-box small, .cost-box span { color: #526579; }
+.cost-box small, .cost-box span { color: var(--dt-muted); }
 .threshold { background: #fcf6e9; border-color: #ebdfc7; border-radius: 4px; }
 .threshold strong { color: #805016; }
 .threshold small { color: #715635; }

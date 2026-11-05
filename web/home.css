@@ -1,13 +1,14 @@
+@import url("/brand.css");
 @font-face{font-family:Newsreader;src:url('/fonts/newsreader-latin.woff2');font-display:swap}@font-face{font-family:Plex;src:url('/fonts/ibm-plex-sans-latin.woff2');font-display:swap}
 /* DrugTreasury company homepage. Standalone; system fonts only; scoped under .dth-root. */
 .dth-root {
-  --navy: #0e2440;
-  --blue: #1d5aa6;
-  --blue-dark: #15457f;
-  --ink: #16202c;
-  --muted: #4c5a6b;
-  --line: #d5dde7;
-  --tint: #f1f5f9;
+  --navy:var(--dt-navy);
+  --blue:var(--dt-blue);
+  --blue-dark:var(--dt-blue-dark);
+  --ink:var(--dt-ink);
+  --muted:var(--dt-muted);
+  --line:var(--dt-line);
+  --tint:var(--dt-tint);
   --white: #ffffff;
   --serif: Newsreader, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: Plex, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;

@@ -63,7 +63,7 @@ def create_clinic_server(db_path, port=8766):
         def handle_request(self,mutation):
             if not self.origin_ok():self.send(403,{'error':'Unrecognized host or origin'});return
             if not self.path.startswith('/clinic-api/'):
-                routes={'/clinic-tasks.js':('clinic-tasks.js','text/javascript; charset=utf-8'),'/clinic-entry.js':('clinic-entry.js','text/javascript; charset=utf-8'),'/':('clinic.html','text/html; charset=utf-8'),'/clinic.js':('clinic.js','text/javascript; charset=utf-8'),'/clinic.css':('clinic.css','text/css; charset=utf-8'),'/logo.svg':('logo.svg','image/svg+xml'),'/fonts/newsreader-latin.woff2':('fonts/newsreader-latin.woff2','font/woff2'),'/fonts/ibm-plex-sans-latin.woff2':('fonts/ibm-plex-sans-latin.woff2','font/woff2')}
+                routes={'/brand.css':('brand.css','text/css; charset=utf-8'),'/clinic-tasks.js':('clinic-tasks.js','text/javascript; charset=utf-8'),'/clinic-entry.js':('clinic-entry.js','text/javascript; charset=utf-8'),'/':('clinic.html','text/html; charset=utf-8'),'/clinic.js':('clinic.js','text/javascript; charset=utf-8'),'/clinic.css':('clinic.css','text/css; charset=utf-8'),'/logo.svg':('logo.svg','image/svg+xml'),'/fonts/newsreader-latin.woff2':('fonts/newsreader-latin.woff2','font/woff2'),'/fonts/ibm-plex-sans-latin.woff2':('fonts/ibm-plex-sans-latin.woff2','font/woff2')}
                 if mutation or self.path not in routes:self.send(404,{'error':'Not found'});return
                 file,mime=routes[self.path]
                 self.send(200,(assets/file).read_bytes(),mime);return

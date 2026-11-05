@@ -22,7 +22,7 @@ export function Wordmark() {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label="DrugTreasury Practice Desk, Today">
       <span className="leading-none">
-        <span className="display block text-[1.32rem] tracking-tight">
+        <span className="dt-wordmark block">
           DrugTreasury
         </span>
         <span className="mt-1 block text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Practice Desk</span>
