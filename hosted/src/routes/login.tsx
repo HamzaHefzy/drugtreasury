@@ -70,8 +70,8 @@ function LoginPage() {
     <div className="min-h-screen bg-background">
       <div className="mx-auto grid max-w-5xl gap-12 px-5 py-12 md:grid-cols-[1fr_380px] md:py-20">
         <div>
-          <a href="/" className="display text-xl">
-            Drug<span className="italic">Treasury</span>
+          <a href="/" className="dt-wordmark">
+            DrugTreasury
           </a>
           <h1 className="display mt-10 text-4xl">Clinic workspace</h1>
           <p className="mt-4 max-w-md text-muted-foreground">

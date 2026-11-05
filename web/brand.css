@@ -1,0 +1,5 @@
+/* Shared DrugTreasury identity. Used by public pages and the hosted application. */
+@font-face{font-family:Newsreader;src:url('./fonts/newsreader-latin.woff2') format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('./fonts/ibm-plex-sans-latin.woff2') format('woff2');font-style:normal;font-weight:100 700;font-display:swap}
+:root{--dt-navy:#0e2440;--dt-blue:#1d5aa6;--dt-blue-dark:#15457f;--dt-ink:#16202c;--dt-muted:#4c5a6b;--dt-line:#d5dde7;--dt-tint:#f1f5f9;--dt-white:#ffffff;--dt-serif:Newsreader,Georgia,serif;--dt-sans:'IBM Plex Sans',system-ui,sans-serif}
+.dt-wordmark{font-family:var(--dt-serif);font-size:1.62rem;font-weight:500;font-style:normal;letter-spacing:-.055em;line-height:1.1;color:var(--dt-navy);text-decoration:none}
