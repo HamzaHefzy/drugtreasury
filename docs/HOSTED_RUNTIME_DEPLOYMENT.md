@@ -2,6 +2,8 @@
 
 ## Current release — November 5, 2026
 
+**Latest follow-up:** guided financial intake and corrected public instructions were deployed successfully in [the connected clinic release](deployments/2026-11-05-connected-clinic.md). The first runtime activation below remains its historical baseline.
+
 The retained Worker application is now deployed on the existing owner-private Site at https://drugtreasury-marginguard.hz321.chatgpt.site. Project identity and audience were preserved. Public homepage assets and the hydrated clinic login/signup form were checked in the live browser. This proves native asset provisioning and application routing; it does not prove completed account confirmation, recovery, authenticated imports or private downloads. Those checks await owner account activation. Start with fictional financial records; this is not approval to enter patient identifiers.
 
 - Application source: `ff8eed6` (subsequent source improvements require a new publication).
