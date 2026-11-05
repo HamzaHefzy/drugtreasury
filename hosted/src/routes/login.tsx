@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Alert, Field, WsButton } from "@/components/workspace-ui";
@@ -70,9 +70,9 @@ function LoginPage() {
     <div className="min-h-screen bg-background">
       <div className="mx-auto grid max-w-5xl gap-12 px-5 py-12 md:grid-cols-[1fr_380px] md:py-20">
         <div>
-          <Link to="/home" className="display text-xl">
+          <a href="/" className="display text-xl">
             Drug<span className="italic">Treasury</span>
-          </Link>
+          </a>
           <h1 className="display mt-10 text-4xl">Clinic workspace</h1>
           <p className="mt-4 max-w-md text-muted-foreground">
             Store your clinic's supplier quotes, invoices, contract shortfalls and rebate records, separated by clinic.
