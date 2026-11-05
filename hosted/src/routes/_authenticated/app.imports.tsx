@@ -10,6 +10,7 @@ import {
   type ImportPreview,
   type StageResult,
 } from "@/lib/financial-imports";
+import { ManualFinancialEntry } from "@/components/manual-financial-entry";
 import { preserveSource } from "@/lib/source-files";
 import { Alert, Field, STATUS_CLS, WsButton, WsHeading, fmtDate } from "@/components/workspace-ui";
 
@@ -72,18 +73,23 @@ function Imports() {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (!file || !clinic) return;
+    if (!file) return;
+    await stageSource(kind, file);
+  }
+
+  async function stageSource(sourceKind: string, sourceFile: File) {
+    if (!clinic || busy || engine.status !== "ready") return;
     setError(null);
     setResult(null);
     setValidation([]);
-    if (file.size > MAX_SOURCE_BYTES)
+    if (sourceFile.size > MAX_SOURCE_BYTES)
       return setError("This file is larger than 1 MiB. Split it and import each part.");
     setBusy(true);
     try {
-      const text = await file.text();
+      const text = await sourceFile.text();
       const preview = await prepareFinancialImport(
         (input) => engine.run<ImportPreview>("clinic-import-preview", input),
-        kind,
+        sourceKind,
         text,
       );
       if (preview.status !== "validated" || !preview.canonical_content) {
@@ -93,8 +99,8 @@ function Imports() {
       }
       const { data, error } = await supabase.rpc("stage_financial_import", {
         p_clinic: clinic.id,
-        p_kind: kind,
-        p_filename: file.name.slice(0, 200),
+        p_kind: sourceKind,
+        p_filename: sourceFile.name.slice(0, 200),
         p_content: preview.canonical_content,
       });
       if (error) throw error;
@@ -103,7 +109,7 @@ function Imports() {
       setResult(r);
       if (r.status === "staged") {
         try {
-          const source = await preserveSource(clinic.id, r, kind, file);
+          const source = await preserveSource(clinic.id, r, sourceKind, sourceFile);
           if (source.status === "already_exists") {
             setError(
               "An original source already exists for this canonical import. It was not replaced; this selected file was not newly stored. Open the import to download the retained original.",
@@ -127,11 +133,10 @@ function Imports() {
   return (
     <div>
       <WsHeading eyebrow={clinic.name} title="Imports">
-        Check your file, review the staged records, then commit the batch to your clinic.
-        Validation checks the supplied evidence; it does not verify the original source.
-        Original file bytes are uploaded separately to private clinic storage before review. If that
-        upload fails, the staged import remains available for retry; nothing is committed
-        automatically.
+        Enter one financial record or choose a file, review the staged records, then commit the batch to your clinic. Validation
+        checks the supplied evidence; it does not verify the original source. Original file bytes
+        are uploaded separately to private clinic storage before review. If that upload fails, the
+        staged import remains available for retry; nothing is committed automatically.
       </WsHeading>
       <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
         <form onSubmit={submit} className="space-y-5">
@@ -160,48 +165,6 @@ function Imports() {
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
             />
           </Field>
-          {error && <Alert>{error}</Alert>}
-          {engine.status !== "ready" && (
-            <Alert tone="info">
-              {engine.status === "failed"
-                ? "Validation could not start. Refresh before importing."
-                : "Preparing file validation…"}
-            </Alert>
-          )}
-          {validation.length > 0 && (
-            <ul className="list-disc pl-5 text-sm" aria-label="Validation diagnostics">
-              {validation.map((d, index) => (
-                <li key={index}>
-                  Row {d.row}: {d.message}
-                </li>
-              ))}
-            </ul>
-          )}
-          {result?.duplicate && (
-            <Alert tone="info">
-              This canonical batch already exists ({result.status}). Any previously retained
-              original remains unchanged. This selected file was not stored.{" "}
-              <Link
-                to="/app/review/$importId"
-                params={{ importId: result.import_id }}
-                className="underline"
-              >
-                Open it
-              </Link>
-            </Alert>
-          )}
-          {result?.status === "rejected" && (
-            <Alert>
-              <p className="font-semibold">Batch rejected. No clinic records were committed.</p>
-              <ul className="mt-2 list-disc pl-5">
-                {result.diagnostics.map((e, index) => (
-                  <li key={index}>
-                    Row {e.row}: {e.message}
-                  </li>
-                ))}
-              </ul>
-            </Alert>
-          )}
           <WsButton type="submit" disabled={busy || !file || engine.status !== "ready"}>
             {busy ? "Checking…" : "Check and stage file"}
           </WsButton>
@@ -215,6 +178,56 @@ function Imports() {
             or fields cause rejection.
           </p>
         </details>
+      </div>
+
+      <ManualFinancialEntry
+        key={clinic.id}
+        disabled={busy || engine.status !== "ready"}
+        onStage={stageSource}
+      />
+      <div className="mt-5 space-y-3" aria-live="polite">
+        {error && <Alert>{error}</Alert>}
+        {engine.status !== "ready" && (
+          <Alert tone="info">
+            {engine.status === "failed"
+              ? "Validation could not start. Refresh before importing."
+              : "Preparing file validation…"}
+          </Alert>
+        )}
+        {validation.length > 0 && (
+          <ul className="list-disc pl-5 text-sm" aria-label="Validation diagnostics">
+            {validation.map((d, index) => (
+              <li key={index}>
+                Row {d.row}: {d.message}
+              </li>
+            ))}
+          </ul>
+        )}
+        {result?.duplicate && (
+          <Alert tone="info">
+            This canonical batch already exists ({result.status}). Any previously retained original
+            remains unchanged. This selected file was not stored.{" "}
+            <Link
+              to="/app/review/$importId"
+              params={{ importId: result.import_id }}
+              className="underline"
+            >
+              Open it
+            </Link>
+          </Alert>
+        )}
+        {result?.status === "rejected" && (
+          <Alert>
+            <p className="font-semibold">Batch rejected. No clinic records were committed.</p>
+            <ul className="mt-2 list-disc pl-5">
+              {result.diagnostics.map((e, index) => (
+                <li key={index}>
+                  Row {e.row}: {e.message}
+                </li>
+              ))}
+            </ul>
+          </Alert>
+        )}
       </div>
 
       <h2 className="eyebrow mb-3 mt-12">Import history</h2>

@@ -1,3 +1,5 @@
+import { File as NodeFile } from "node:buffer";
+import { MANUAL_FIELDS, manualCsv } from "@/lib/manual-entry";
 import { fireEvent, render, screen, waitFor, cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { prepareFinancialImport, diagnostics, importRows } from "@/lib/financial-imports";
@@ -65,7 +67,10 @@ beforeEach(() => {
   mocks.download.mockResolvedValue({ data: new Blob(["original"]), error: null });
   vi.stubGlobal("crypto", { subtle: { digest: async () => new Uint8Array(32).buffer } });
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe("Canonical hosted imports", () => {
   it("uses six canonical kinds and Python CSV schemas", () => {
@@ -266,5 +271,118 @@ describe("Canonical staged review", () => {
     fireEvent.click(screen.getByRole("button", { name: "Commit all rows" }));
     await screen.findByText("Duplicate canonical key. Nothing was committed.");
     expect(screen.queryByText(/Committed 0/)).toBeNull();
+  });
+});
+
+describe("Hosted manual financial entry", () => {
+  function fillManualQuote() {
+    vi.stubGlobal("File", NodeFile);
+    mount();
+    const form = screen.getByRole("form", { name: "Manual financial entry" });
+    fireEvent.change(screen.getByLabelText("Record to enter"), { target: { value: "quotes" } });
+    const values = {
+      case_id: "CASE-1",
+      quote_id: "QUOTE-1",
+      supplier: 'Supply "A", Inc.',
+      ndc: "00000111122",
+      quoted_date: "2026-10-01",
+      valid_through: "2026-10-31",
+      available_date: "2026-10-02",
+      available_packages: "10",
+      landed_cost_per_package: "900.00",
+    };
+    for (const [key, value] of Object.entries(values))
+      fireEvent.change(form.querySelector(`[name="${key}"]`)!, { target: { value } });
+    return { form, values };
+  }
+  it("keeps fields blank and requires an explicit record type and completion choice", () => {
+    mount();
+    const form = screen.getByRole("form", { name: "Manual financial entry" });
+    expect((screen.getByLabelText("Record to enter") as HTMLSelectElement).value).toBe("");
+    fireEvent.change(screen.getByLabelText("Record to enter"), { target: { value: "outcomes" } });
+    for (const input of form.querySelectorAll<HTMLInputElement>("input"))
+      expect(input.value).toBe("");
+    expect((form.querySelector('[name="collections_complete"]') as HTMLSelectElement).value).toBe(
+      "",
+    );
+    expect(form.parentElement?.closest("form")).toBeNull();
+  });
+  it("uses the same worker/staging/original-retention path with exact strings and CSV escaping", async () => {
+    mocks.run.mockResolvedValue({
+      status: "validated",
+      diagnostics: [],
+      row_count: 1,
+      canonical_content: '[{"quote_id":"QUOTE-1"}]',
+    });
+    mocks.rpc.mockResolvedValue({
+      data: {
+        import_id: "22222222-2222-4222-8222-222222222222",
+        status: "staged",
+        duplicate: false,
+        diagnostics: [],
+      },
+      error: null,
+    });
+    const { form, values } = fillManualQuote();
+    expect(
+      (screen.getByLabelText("File", { exact: false }) as HTMLInputElement).files?.length,
+    ).toBe(0);
+    expect((form as HTMLFormElement).checkValidity()).toBe(true);
+    fireEvent.submit(form);
+    await waitFor(() => expect(mocks.navigate).toHaveBeenCalled());
+    const expected = manualCsv("quotes", values);
+    expect(expected).toContain('"Supply ""A"", Inc."');
+    expect(expected).toContain('"00000111122"');
+    expect(mocks.run).toHaveBeenCalledWith("clinic-import-preview", {
+      kind: "quotes",
+      content: expected,
+    });
+    expect(mocks.rpc).toHaveBeenCalledWith(
+      "stage_financial_import",
+      expect.objectContaining({
+        p_kind: "quotes",
+        p_filename: "manual-quotes.csv",
+        p_content: '[{"quote_id":"QUOTE-1"}]',
+      }),
+    );
+    expect(mocks.upload).toHaveBeenCalledTimes(1);
+    const [path, original, options] = mocks.upload.mock.calls[0]!;
+    expect(path).toBe(
+      "11111111-1111-4111-8111-111111111111/22222222-2222-4222-8222-222222222222/source.csv",
+    );
+    expect(await original.text()).toBe(expected);
+    expect(options.upsert).toBe(false);
+  });
+  it("keeps blocked manual values editable and never stages or stores them", async () => {
+    mocks.run.mockResolvedValue({
+      status: "blocked",
+      diagnostics: [{ row: 2, message: "Unsupported financial units" }],
+      row_count: 0,
+      canonical_content: null,
+    });
+    const { form } = fillManualQuote();
+    fireEvent.submit(form);
+    await screen.findByText("Row 2: Unsupported financial units");
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.upload).not.toHaveBeenCalled();
+    expect((form.querySelector('[name="ndc"]') as HTMLInputElement).value).toBe("00000111122");
+    expect(
+      (screen.getByRole("button", { name: "Validate and stage record" }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(false);
+  });
+  it("serializes canonical field order and outcome choices without numeric conversion or assumed values", () => {
+    for (const kind of ["cases", "quotes", "outcomes"] as const) {
+      const fields = MANUAL_FIELDS[kind].map((field) => field[1]);
+      expect(fields.join(",")).toBe(TEMPLATES[kind]!.split("\n")[0]);
+    }
+    expect(() => manualCsv("cases", {})).toThrow("Complete every required");
+    const values = Object.fromEntries(
+      MANUAL_FIELDS.outcomes.map((field) => [
+        field[1],
+        field[1] === "collections_complete" ? "false" : "001.00",
+      ]),
+    );
+    expect(manualCsv("outcomes", values)).toContain('"false","001.00"');
   });
 });
