@@ -186,8 +186,8 @@ def main():
         finally:trial.close()
         print(json.dumps(result,indent=2));return
     if a.command=='supplier-probabilistic-research':
-        from .quote_probabilistic import evaluate
-        print(json.dumps(evaluate(json.loads(a.file.read_text())),indent=2));return
+        from .quote_probabilistic import evaluate as probabilistic_research
+        print(json.dumps(probabilistic_research(json.loads(a.file.read_text())),indent=2));return
     if a.command=='supplier-ml-forecast':
         from .quote_ml import forecast
         print(json.dumps(forecast(json.loads(a.file.read_text())),indent=2));return
