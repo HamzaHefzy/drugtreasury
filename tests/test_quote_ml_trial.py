@@ -41,6 +41,44 @@ class MLTrialTests(unittest.TestCase):
             available_at=self.request['target_date']+'T12:00:00Z', landed_price_per_package='55.00')
         return actual
 
+    def test_probabilistic_protocol_is_separate_and_decline_scores_keep_first_outcome(self):
+        from drugtreasury import quote_probabilistic as qp
+        self.freeze()
+        self.request['method']='probabilistic_tournament'
+        def estimate(request):
+            return dict(self.estimate(request),model_version=qp.VERSION,
+                decline_risk={'probability':.8})
+        with mock.patch.object(qp,'evaluate',side_effect=estimate):
+            frozen=self.trial._freeze(self.request,self.now)
+        actual=self.outcome();actual['landed_price_per_package']='1.00'
+        received=stamp(actual['available_at'])+timedelta(seconds=1)
+        self.trial._record(frozen['prediction_id'],actual,received)
+        self.trial._record(frozen['prediction_id'],dict(actual,observation_id='revision',landed_price_per_package='500'),received)
+        groups=self.trial.report()['groups']
+        self.assertEqual(len(groups),2)
+        group=next(g for g in groups if g['protocol_manifest']['method']=='probabilistic_tournament')
+        self.assertIn('quote_probabilistic.py',group['protocol_manifest']['sources'])
+        self.assertEqual(group['probability_scored'],1)
+        self.assertEqual(group['decline_brier'],'0.04')
+        self.assertEqual(group['decline_threshold_policies'][-1]['true_alarms'],1)
+        self.assertEqual(group['rows'][0]['actual'],'1.00')
+        self.assertFalse(group['market_validated'])
+
+    @unittest.skipUnless(importlib.util.find_spec('sklearn'),'optional scikit-learn')
+    def test_actual_probabilistic_freeze_and_persisted_scoring(self):
+        from test_quote_probabilistic import request
+        q=request();now=stamp(q['decision_at'])+timedelta(seconds=1)
+        frozen=self.trial._freeze(q,now)
+        actual=dict(q['observations'][-1],observation_id='new-target',observed_on=q['target_date'],
+            available_at=q['target_date']+'T10:00:00Z',landed_price_per_package='90.00')
+        self.trial._record(frozen['prediction_id'],actual,stamp(actual['available_at'])+timedelta(seconds=1))
+        self.trial.close();self.trial=QuoteMLTrial(self.path)
+        group=self.trial.report()['groups'][0]
+        self.assertEqual(group['scored'],1)
+        self.assertEqual(group['probability_scored'],1)
+        self.assertIsNotNone(group['decline_brier'])
+        self.assertEqual(group['protocol_manifest']['method'],'probabilistic_tournament')
+
     def test_durable_freeze_scoring_revision_and_idempotency(self):
         frozen = self.freeze()
         self.assertEqual(frozen['fingerprint'], self.freeze()['fingerprint'])

@@ -8,6 +8,7 @@ from pathlib import Path
 import sqlite3
 
 from . import quote_ml
+from . import quote_probabilistic
 from .supplier import COHORT, daily, digest, observations, stamp, integer
 
 
@@ -38,6 +39,15 @@ class QuoteMLTrial:
         return self._freeze(request, datetime.now(timezone.utc), lambda: datetime.now(timezone.utc))
 
     def _freeze(self, request, now, receipt_clock=None):
+        if not isinstance(request, dict):
+            raise ValueError('ML trial request must be an object')
+        method = request.get('method')
+        if method == 'hist_gradient_boosting':
+            algorithm, run = quote_ml, quote_ml.forecast
+        elif method == 'probabilistic_tournament':
+            algorithm, run = quote_probabilistic, quote_probabilistic.evaluate
+        else:
+            raise ValueError('Unsupported prospective ML method')
         decision = stamp(request['decision_at'])
         if not 0 <= (now - decision).total_seconds() <= 300:
             raise ValueError('Decision must be in the past five minutes; retrospective or future decisions cannot be frozen')
@@ -47,12 +57,12 @@ class QuoteMLTrial:
         if any(stamp(row['available_at']) > decision for row in rows):
             raise ValueError('Remove observations unavailable at the declared decision')
         try:
-            result = quote_ml.forecast(request)
+            result = run(request)
         except quote_ml.MissingMLDependency:
             # Preserve an attempted decision as an abstention; never silently substitute a model.
             from .supplier import context
             cohort = context(request['context'])
-            result = dict(model_version=quote_ml.VERSION, method=request['method'], context=cohort,
+            result = dict(model_version=algorithm.VERSION, method=request['method'], context=cohort,
                 data_type=next(iter({r['data_type'] for r in rows}), 'unavailable'),
                 decision_at=decision.isoformat(), target_date=request['target_date'],
                 prediction=None, range_low=None, range_high=None, status='dependency_unavailable',
@@ -65,9 +75,12 @@ class QuoteMLTrial:
             sklearn_version = importlib.metadata.version('scikit-learn')
         except importlib.metadata.PackageNotFoundError:
             sklearn_version = 'unavailable'
+        source_names = ('quote_ml_trial.py', 'quote_ml.py', 'supplier.py', 'arithmetic.py')
+        if method == 'probabilistic_tournament':
+            source_names += ('quote_probabilistic.py',)
         source = {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-                  for name in ('quote_ml_trial.py', 'quote_ml.py', 'supplier.py', 'arithmetic.py')}
-        manifest = dict(model_version=quote_ml.VERSION, sources=source, sklearn_version=sklearn_version,
+                  for name in source_names}
+        manifest = dict(model_version=algorithm.VERSION, method=method, sources=source, sklearn_version=sklearn_version,
             rule='first locally received exact target/context outcome; abstentions retained; no revisions replacing primary')
         result['protocol_manifest'] = manifest
         protocol = digest(manifest)
@@ -145,12 +158,19 @@ class QuoteMLTrial:
                 target_date=result['target_date'], status=result['status'], prediction=result['prediction'],
                 baseline=result['last_known_price'], actual=None, model_absolute_error=None,
                 baseline_absolute_error=None, interval_covered=None, underquote=None)
+            probability = result.get('decline_risk', {}).get('probability')
+            entry.update(decline_probability=probability, observed_decline=None,
+                         probability_squared_error=None)
             if actual:
                 group['outcomes_received'] += 1
                 price = Decimal(json.loads(actual['observation_json'])['landed_price_per_package'])
                 entry.update(actual=str(price), outcome_received_at=actual['received_at'])
                 if result['last_known_price'] is not None:
                     entry['baseline_absolute_error'] = str(abs(price-Decimal(result['last_known_price'])))
+                    event = price <= Decimal(result['last_known_price'])*Decimal('.95')
+                    entry['observed_decline'] = event
+                    if probability is not None:
+                        entry['probability_squared_error'] = str((Decimal(str(probability))-int(event))**2)
                 if not abstained:
                     group['scored'] += 1
                     entry['model_absolute_error'] = str(abs(price-Decimal(result['prediction'])))
@@ -167,6 +187,15 @@ class QuoteMLTrial:
             group['interval_coverage'] = sum(covered)/len(covered) if covered else None
             group['awaiting'] = group['frozen'] - group['outcomes_received']
             group['abstention_rate'] = group['abstained']/group['frozen']
+            probability_rows = [r for r in group['rows'] if r['probability_squared_error'] is not None]
+            group['probability_scored'] = len(probability_rows)
+            group['decline_brier'] = str(sum(Decimal(r['probability_squared_error']) for r in probability_rows)/len(probability_rows)) if probability_rows else None
+            group['decline_threshold_policies'] = []
+            for threshold in (Decimal('.2'),Decimal('.5'),Decimal('.8')):
+                group['decline_threshold_policies'].append(dict(threshold=str(threshold),
+                    true_alarms=sum(r['observed_decline'] and Decimal(str(r['decline_probability'])) >= threshold for r in probability_rows),
+                    false_alarms=sum(not r['observed_decline'] and Decimal(str(r['decline_probability'])) >= threshold for r in probability_rows),
+                    missed_declines=sum(r['observed_decline'] and Decimal(str(r['decline_probability'])) < threshold for r in probability_rows)))
         return dict(trial='supplier-ml-local-prospective-1.0', groups=list(groups.values()),
             limitations=['Local timestamps are not independent attestations; a database administrator can alter storage.',
                 'Primary means first locally received entered outcome, not proof of first supplier publication.',
