@@ -33,7 +33,7 @@ export function Wordmark() {
 
 function EngineIndicator() {
   const { status } = useEngine();
-  const label = status === "ready" ? "Engine ready" : status === "failed" ? "Engine failed" : "Engine starting";
+  const label = status === "ready" ? "Calculations ready" : status === "failed" ? "Calculations unavailable" : "Preparing calculations";
   return (
     <span className="inline-flex items-center gap-2 text-xs text-muted-foreground" role="status" aria-live="polite">
       <span
