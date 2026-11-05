@@ -27,6 +27,19 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(self.request('GET','/v1/schema',token=None)[0],401)
         self.assertEqual(self.request('POST','/v1/evaluate',{},token='wrong')[0],401)
         self.assertEqual(self.request('GET','/v1/schema')[1]['openapi'],'3.1.0')
+    def test_probabilistic_research_route_authentication_errors_and_low_data(self):
+        from unittest.mock import patch
+        from drugtreasury.quote_ml import MissingMLDependency
+        payload={'request':{}}
+        self.assertEqual(self.request('POST','/v1/supplier-probabilistic-research',payload,token=None)[0],401)
+        self.assertEqual(self.request('POST','/v1/supplier-probabilistic-research',payload)[0],422)
+        with patch('drugtreasury.service.probabilistic_research',side_effect=MissingMLDependency('missing')):
+            self.assertEqual(self.request('POST','/v1/supplier-probabilistic-research',payload)[0],503)
+        q=json.loads((F/'supplier_forecast.json').read_text());q['method']='probabilistic_tournament'
+        status,result=self.request('POST','/v1/supplier-probabilistic-research',{'request':q})
+        self.assertEqual(status,200);self.assertFalse(result['market_validated'])
+        self.assertIsNone(result['prediction'])
+
     def test_ml_route_authentication_and_missing_dependency(self):
         from unittest.mock import patch
         from drugtreasury.quote_ml import MissingMLDependency

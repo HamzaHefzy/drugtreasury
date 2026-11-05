@@ -101,7 +101,7 @@ def main():
     review=sub.add_parser('purchase-review');review.add_argument('file',type=Path)
     stress=sub.add_parser('decline-research');stress.add_argument('history',type=Path);stress.add_argument('output',type=Path)
     market=sub.add_parser('market-monitor');market.add_argument('--history',type=Path,default=Path('data/public/cms_history.csv'));market.add_argument('--state-dir',type=Path,default=Path('data/market'))
-    for command in ('supplier-ml-forecast','supplier-forecast','procedure-estimate','export-preview','invoice-check','pilot-value','underpayment-review','rebate-review'):
+    for command in ('supplier-probabilistic-research','supplier-ml-forecast','supplier-forecast','procedure-estimate','export-preview','invoice-check','pilot-value','underpayment-review','rebate-review'):
         parser=sub.add_parser(command);parser.add_argument('file',type=Path)
         if command=='supplier-forecast':parser.add_argument('--history',type=Path)
     freeze=sub.add_parser('freeze-supplier');freeze.add_argument('file',type=Path);freeze.add_argument('--decision-now',action='store_true')
@@ -185,6 +185,9 @@ def main():
             else:result=trial.report()
         finally:trial.close()
         print(json.dumps(result,indent=2));return
+    if a.command=='supplier-probabilistic-research':
+        from .quote_probabilistic import evaluate as probabilistic_research
+        print(json.dumps(probabilistic_research(json.loads(a.file.read_text())),indent=2));return
     if a.command=='supplier-ml-forecast':
         from .quote_ml import forecast
         print(json.dumps(forecast(json.loads(a.file.read_text())),indent=2));return
