@@ -21,14 +21,9 @@ const UTILITY = [
 export function Wordmark() {
   return (
     <Link to="/" className="flex items-center gap-3" aria-label="DrugTreasury Practice Desk, Today">
-      <svg viewBox="0 0 40 40" className="h-8 w-8 shrink-0 rounded-[3px]" aria-hidden>
-        <path className="fill-primary" d="M0 0h40v40H0z" />
-        <path className="fill-primary-foreground" d="M10 8h9c9 0 14 5 14 12S28 32 19 32h-9V8zm6 5v14h3c5 0 8-3 8-7s-3-7-8-7h-3z" />
-        <path className="fill-accent" d="M5 35h30v1H5z" />
-      </svg>
       <span className="leading-none">
         <span className="display block text-[1.32rem] tracking-tight">
-          Drug<span className="italic">Treasury</span>
+          DrugTreasury
         </span>
         <span className="mt-1 block text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Practice Desk</span>
       </span>
@@ -38,7 +33,7 @@ export function Wordmark() {
 
 function EngineIndicator() {
   const { status } = useEngine();
-  const label = status === "ready" ? "Engine ready" : status === "failed" ? "Engine failed" : "Engine starting";
+  const label = status === "ready" ? "Calculations ready" : status === "failed" ? "Calculations unavailable" : "Preparing calculations";
   return (
     <span className="inline-flex items-center gap-2 text-xs text-muted-foreground" role="status" aria-live="polite">
       <span

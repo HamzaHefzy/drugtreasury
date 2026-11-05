@@ -146,7 +146,7 @@ function FinancialReviews() {
   return (
     <div>
       <WsHeading eyebrow={clinic.name} title="Financial reviews">
-        Run the shared Python engine on this clinic's committed records and retain the results with
+        Review this clinic's committed financial records and retain the results with
         source references. Results are modeled findings from entered evidence, not verified savings,
         recovery or a direction to order.
       </WsHeading>
@@ -157,7 +157,7 @@ function FinancialReviews() {
         {engine.status !== "ready" && (
           <Alert tone="info">
             {engine.status === "failed"
-              ? "The Python engine could not load. Refresh to retry."
+              ? "Calculations could not start. Refresh to retry."
               : "Loading the Python financial engine…"}
           </Alert>
         )}

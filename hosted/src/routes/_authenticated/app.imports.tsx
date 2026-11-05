@@ -88,7 +88,7 @@ function Imports() {
       );
       if (preview.status !== "validated" || !preview.canonical_content) {
         setValidation(preview.diagnostics);
-        setError("The Python engine blocked this file. Nothing was staged.");
+        setError("This file needs corrections before it can be staged.");
         return;
       }
       const { data, error } = await supabase.rpc("stage_financial_import", {
@@ -127,8 +127,8 @@ function Imports() {
   return (
     <div>
       <WsHeading eyebrow={clinic.name} title="Imports">
-        The shared Python engine validates your file and converts CSV to canonical JSON. The server
-        then checks structure and stages the batch; clinic records change only when you commit.
+        Check your file, review the staged records, then commit the batch to your clinic.
+        Validation checks the supplied evidence; it does not verify the original source.
         Original file bytes are uploaded separately to private clinic storage before review. If that
         upload fails, the staged import remains available for retry; nothing is committed
         automatically.
@@ -164,8 +164,8 @@ function Imports() {
           {engine.status !== "ready" && (
             <Alert tone="info">
               {engine.status === "failed"
-                ? "The Python engine failed to load. Refresh before importing."
-                : "Loading the Python validator…"}
+                ? "Validation could not start. Refresh before importing."
+                : "Preparing file validation…"}
             </Alert>
           )}
           {validation.length > 0 && (
