@@ -1,33 +1,53 @@
 # Entering clinic financial information
 
-DrugTreasury currently accepts **financial treatment cases, not full patient charts**. It has no patient-directory, chart upload or EHR connection. Use a random case reference such as CASE-104; keep the patient-to-case lookup in the clinic's approved system. Names, birth dates, addresses, MRNs, member IDs and clinical notes are not requested. Removing names alone does not guarantee that a record is de-identified; dates and financial details can still be sensitive. Obtain the clinic's authorization and approved data-handling scope first.
+DrugTreasury accepts **financial treatment cases, not full patient charts**. There is no patient directory, chart upload or EHR connection. Use a random financial case reference such as CASE-104; keep the patient-to-case lookup in the clinic's approved system. Do not enter patient names, birth dates, addresses, medical record numbers, insurance member IDs or clinical notes. Dates, references and financial details can still be sensitive; removing names alone does not establish de-identification.
 
-## Where to enter it
+## Start in the hosted workspace
 
-Open the locally running clinic workspace at http://127.0.0.1:8766/ and sign in with the local account configured for that installation. This address refers to your own computer, not a public cloud portal. If it is not running, follow CLINIC_WORKSPACES.md. The public fictional demo is not a place for real clinic records. Hosted canonical intake remains a separate release gate.
+Open [DrugTreasury sign-in](https://drugtreasury-marginguard.hz321.chatgpt.site/login). The hosted sign-in page is live, and hosted manual-entry, upload and saved-review workflows are implemented. **Account activation and a full authenticated walkthrough on the live deployment remain pending.** A live page or deployed interface does not establish that every account, storage, import or review flow has passed live acceptance checks.
 
-## Start with one treatment
+Start with fictional records while those checks are completed. Do not use the fictional demo for clinic records. Real clinic use requires authorization and an approved data-handling process for the actual deployment; this guide makes no PHI-handling or production-readiness claim. A hosted account and a local installation account are separate.
 
-1. Create or choose the correct clinic profile.
-2. Select **Enter a treatment** in the workspace navigation.
-3. Under **Enter one record**, choose **Treatment financial case**.
-4. Enter a random case reference, decision/service dates, drug NDC, billing/consumption/package units, available inventory and its cost, supported expected/downside collection assumptions, minimum contribution and cash limit. Each input has an explanation. No financial defaults are assumed. If a required assumption is unavailable, obtain it rather than filling it with zero or a CMS payment limit.
-5. Select **Validate record**, inspect the normalized values, then **Commit validated batch**.
-6. Choose **Supplier quote**, enter the same case reference and exact NDC, supplier quote reference/dates, availability and complete landed cost per package. Validate and commit. Add other comparable quotes the same way.
-7. Choose **Run & save review**. The review retains its source import references. Inspect eligibility, timing, evidence and missing information; the software does not place an order.
-8. In **Work queue**, choose a saved review and add its findings. Assign a clinic member and document the investigation. A resolved task needs a note and evidence reference; closure does not establish recovered cash.
-9. When actual collection evidence is available, enter **Observed treatment outcome**, referencing the purchased quote. Distinguish complete collections from payments still outstanding. The CMS payment limit is a separate comparator, not actual revenue.
+## Hosted: enter one treatment financial case
 
-This is a contribution model on supplied financial assumptions, not a complete practice P&L or medical treatment recommendation. Staff, administration, overhead and other costs must be assessed separately where not included by the model.
+1. Sign in after your account is activated. Create or select the correct clinic profile.
+2. Open **Imports**. Under **Enter one financial record**, choose **Treatment financial case** in **Record to enter**. The file-upload form is a separate option; no file selection is required for manual entry.
+3. Fill every required field. Values start blank; no financial defaults are assumed:
+   - **Case reference:** an opaque financial reference, not a patient identifier.
+   - **Decision date** and **Service date:** the purchasing decision date and scheduled administration date.
+   - **Drug NDC:** exactly 11 digits, including any leading zeros.
+   - **Billable units**, **Consumed units** and **Units per package:** explicit compatible unit conventions. Billing units are not automatically vials.
+   - **Inventory available** and **Inventory cost per unit:** confirmed stock and documented acquisition cost. Enter zero only when supported.
+   - **Expected collectible per billable unit** and **Downside collectible per billable unit:** supported net-collection assumptions. Do not substitute billed charges or a CMS payment limit for expected collections.
+   - **Minimum case contribution** and **Purchase cash limit:** the clinic's explicit financial thresholds.
+4. Select **Validate and stage record**. The entry becomes a CSV source, follows the shared Python validation and canonical staging workflow, and is retained separately in private clinic storage. Staging does not commit clinic records.
+5. Inspect the import review, normalized values and diagnostics, then select **Commit all rows**. Resolve errors before continuing. A failed original-file upload leaves the canonical import staged with retry instructions; do not assume the source was retained or the records committed.
+6. Return to **Imports → Enter one financial record**, choose **Supplier quote**, and enter the same case reference, a quote reference, supplier, exact NDC, quoted/valid-through/available dates, available packages and full landed cost per package. Validate, review and commit. Repeat for other comparable quotes. Cases must be committed before their related quotes.
+7. Open **Financial reviews** and select **Run and save financial review**. The shared Python engine reviews the clinic's committed canonical records. Inspect purchase eligibility, quote timing, pending evidence and any invoice, contract-payment or rebate reports. Saved reviews retain source-import references and engine/input evidence; reload a saved review from the history to inspect that snapshot. Run a new review after committing additional evidence.
+8. When actual collection evidence is available, choose **Observed treatment outcome** in the manual-entry form. Enter the case and purchased-quote references, outcome date, actual consumed drug cost, actual collected revenue and documented CMS comparator. Explicitly choose whether collections are complete. Commit the referenced case and quote first, then validate, review and commit the outcome before running another financial review.
 
-## Import an existing export
+The model reports financial findings from entered assumptions and evidence. It does not place an order, determine clinical treatment, verify a supplier document or establish recovered cash. Case contribution is not a complete practice profit-and-loss statement; assess staff, administration, overhead and other excluded costs separately.
 
-Choose **Map a clinic CSV**, record type, UTF-8 CSV file and delimiter. Every source column must be mapped or explicitly ignored. Review suggested exact/limited alias matches; generic prices and quantities are never guessed. Choose the date convention, validate, inspect normalized rows and stage, then explicitly commit. Export .xlsx as UTF-8 CSV first. The current mapper does not extract arbitrary PDFs, screenshots or raw 835 files. Additional financial audit requests use the documented structured JSON schemas.
+## Hosted: upload an existing canonical file
 
-Remove patient identifiers before selecting a file. Choosing “ignore” in the mapper is not a privacy filter: the source file is sent to the local server for parsing before columns are selected.
+In **Imports**, choose **Source type**, select a prepared file and use **Check and stage file**. Review the staged import and select **Commit all rows** before running a financial review.
 
-Limits: 1 MiB per CSV, 5,000 data rows per batch. Cases must precede related quotes and outcomes. Duplicate identifiers, invalid dates/units and inconsistent references are blocked. No silent record overwrite occurs. Correct a rejected file and submit a new batch; replacement of already committed records needs an explicit correction workflow rather than reusing identifiers.
+Cases, supplier quotes and collection outcomes use UTF-8 CSV with the exact canonical headers and column order shown in the format examples. Standard quoted CSV fields are supported. Invoice evidence, contract-payment evidence and rebate evidence use one structured JSON request object in the documented schemas, with monetary amounts as decimal strings. JSON audit evidence is not an arbitrary invoice/PDF, screenshot, spreadsheet or raw 835 upload.
 
-## For supplier-price prediction
+The upload limit is 1 MiB; canonical CSV batches support up to 5,000 rows. Export Excel as UTF-8 CSV and prepare its canonical columns before upload. Remove identifiers before selecting a file: the hosted workflow retains the original source separately in private clinic storage. Ignoring a column elsewhere is not a privacy filter. Duplicate canonical batches preserve any existing original rather than replacing it.
 
-The purchasing quote form alone does not establish the context needed for ML. Historical supplier observations additionally require supplier/site/contract IDs, exact product/package/quantity-tier/currency, landed price, issue date, timestamp when the clinic received the quote, and a source reference. Preserve all quotes, including ones not purchased. See ML_PROSPECTIVE_TRIAL.md and SUPPLIER_PROCEDURE.md. Do not substitute CMS reimbursement prices for supplier quotes.
+Invalid dates, units, identifiers and inconsistent case/quote/outcome references are blocked. Commits are all-or-nothing, and existing record identifiers are not silently overwritten. Correct a rejected batch and submit it again as instructed; amendment of already committed records needs an explicit correction workflow, not renamed identifiers to evade conflicts.
+
+**Hosted column mapping and task assignment are not available in this workflow.** The hosted review history is separate from the local work queue described below.
+
+## Optional local installation: mapping and work queue
+
+The separately installed local clinic workspace runs at http://127.0.0.1:8766/ and uses its own local account and SQLite database. This address means your own computer; it is not the hosted portal. See `CLINIC_WORKSPACES.md` for installation/startup and local access boundaries. Local records and hosted records do not synchronize automatically.
+
+In the local workspace, **Enter a treatment → Enter one record** supports cases, quotes and observed outcomes. Its buttons are **Validate record** and **Commit validated batch**. The local **Map a clinic CSV** option lets you explicitly map or ignore every source column, choose a delimiter/date convention, inspect the normalized preview, then stage and commit. Source files reach the local server before columns are selected, so remove identifiers before selecting a file. No units or monetary assumptions are guessed.
+
+The local **Work queue** can derive follow-up tasks from a saved review, assign an existing clinic member and retain investigation notes and evidence references. Resolution requires a note and evidence reference; closing a task does not prove recovered cash. These mapping and queue features are local capabilities, not controls on the hosted Imports or Financial reviews pages.
+
+## Supplier-price research
+
+The purchasing quote form alone does not provide all context needed for supplier-price research. Historical observations additionally require supplier/site/contract IDs, exact product/package/quantity-tier/currency, landed price, issue date, when the clinic received the quote, and a source reference. Preserve quotes that were not purchased as well. See `ML_PROSPECTIVE_TRIAL.md` and `SUPPLIER_PROCEDURE.md`. CMS reimbursement benchmarks are not supplier quotes.

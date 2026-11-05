@@ -90,6 +90,7 @@ function WorkspaceHeader() {
           <Link to="/app/profile" className={nav} activeProps={active}>
             Profile
           </Link>
+          <a href="/" className={nav}>Company website</a>
         </nav>
         <button
           className="ml-auto text-sm text-muted-foreground underline hover:text-foreground"
