@@ -1,0 +1,30 @@
+name: Site runtime
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  runtime:
+    name: Worker runtime and preserved public assets
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: https://example.invalid
+      VITE_SUPABASE_PUBLISHABLE_KEY: offline-runtime-fixture-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            hosted/package-lock.json
+            deployment/site-runtime/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci --prefix hosted --ignore-scripts
+      - run: npm run build --prefix hosted
+      - run: npm ci --prefix deployment/site-runtime --ignore-scripts
+      - run: node deployment/site-runtime/adapter/refresh.mjs "$GITHUB_WORKSPACE"
+      - run: npm run build --prefix deployment/site-runtime
+      - run: node deployment/site-runtime/adapter/check.mjs
+      - run: node deployment/site-runtime/adapter/workerd-check.mjs

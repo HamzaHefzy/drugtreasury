@@ -446,4 +446,3 @@ revoke execute on function public.create_clinic(text, text), public.stage_import
 grant execute on function public.create_clinic(text, text), public.stage_import(uuid, text, text, text),
   public.commit_import(uuid), public.discard_import(uuid), public.is_clinic_member(uuid),
   public.can_upload_source(text), public.can_read_source(text) to authenticated;
-

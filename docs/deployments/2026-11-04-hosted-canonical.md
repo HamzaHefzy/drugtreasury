@@ -37,3 +37,7 @@ This is actual hosted SQL/role verification. It is not browser authentication or
 - Wire cloud saved financial reviews/work queues and original-source retention; current cloud intake retains canonical JSON only.
 - Verify backups/restore, monitoring and approved data handling before real clinic data.
 - Reconcile the baseline source/snapshot before any generated schema push. Never regenerate from the blank schema file.
+
+## Baseline source reconciliation — November 5
+
+The baseline hash discrepancy above was resolved without replaying SQL or changing the live ledger. The export had one surplus trailing newline. Removing only that export-added byte produces SHA-256 `8f1462f045b5f23210b4ca451b237d7fa35180214f7817c8bd7f15fb947f7ada`, exactly matching the preexisting live 0000 ledger. The repository baseline file is now restored to those already-applied bytes in a new ordinary commit; no pushed history was rewritten and no SQL statement changed. The empty generated schema/snapshot remains a separate unresolved issue, so schema generation/push stays guarded.
