@@ -33,3 +33,7 @@ The independent review confirmed ordinary logout already clears the query cache;
 ## GitHub disposition
 
 Issues3,9,31 remain open because their evidence and production acceptance criteria remain unresolved. They are not redundant. Issue9 already has local immutability/reuse protections, but audited amendments, deployed tenant controls and real-clinic evidence remain. No historical branch, worktree or applied migration was erased for appearance. Newly merged feature branches can be automatically retired; preserved historical branches need dependency/Lovable/worktree review before deletion.
+
+## Follow-through implementation
+
+After this audit, PR39 delivered the separately persisted hosted action queue with constrained member RPCs, immutable events, safe assignment, optimistic revisions and evidence-required unverified closure. Migrations0003/0004 are applied live. The [release record](../deployments/2026-11-06-action-queue.md) distinguishes schema checks from pending authenticated browser/HTTP acceptance. The separate dependency fix PR40 reduces development advisory findings11→4moderate; production audit reports0.

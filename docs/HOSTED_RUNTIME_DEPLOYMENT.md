@@ -1,3 +1,7 @@
+# Latest release
+
+The [November6 action queue and engineering hardening release](deployments/2026-11-06-action-queue.md) supersedes the runtime identity below. Historical releases are retained for provenance and rollback.
+
 # Existing Sites project: connected clinic runtime
 
 ## Current release — November 5, 2026
