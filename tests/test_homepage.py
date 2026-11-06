@@ -8,7 +8,10 @@ class HomepageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);build_demo(root)
             self.assertIn('DrugTreasury',(root/'home.html').read_text())
-            self.assertIn('/portal-entry.html',(root/'home.html').read_text())
+            self.assertIn('/login',(root/'home.html').read_text())
+            for page in ('product','for-practices','how-it-works','security','contact'):
+                self.assertTrue((root/f'{page}.html').is_file())
+                self.assertIn(f'/{page}.html',(root/'home.html').read_text())
             self.assertIn('127.0.0.1:8766',(root/'portal-entry.html').read_text())
             self.assertTrue((root/'clinic-workspace-guide.md').is_file())
             self.assertFalse((root/'clinic.js').exists())

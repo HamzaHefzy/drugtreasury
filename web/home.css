@@ -146,3 +146,15 @@ body.dth { margin: 0; }
 /* Pilot identity: typographic, single-ink, with no decorative app tile. */
 .dth-brand{font-size:1.62rem;font-weight:500;letter-spacing:-.055em;gap:0}.dth-contact-email{font-family:var(--serif);font-size:1.65rem;letter-spacing:-.025em;color:var(--navy);text-underline-offset:6px}.dth-nav{gap:20px}
 @media(max-width:420px){.dth-contact-email{font-size:1.35rem}}
+
+/* Dedicated company pages share the same editorial type and navy/blue palette. */
+.dth-nav a[aria-current="page"],.dth-menu a[aria-current="page"]{border-bottom-color:var(--blue);color:var(--blue)!important}
+.dth-page-hero{padding:80px 0 70px;border-bottom:1px solid var(--line)}
+.dth-page-hero h1{font-family:var(--serif);font-size:clamp(2.6rem,5.4vw,4.5rem);font-weight:400;line-height:1.08;letter-spacing:-.035em;margin:16px 0 26px;max-width:980px;color:var(--navy)}
+.dth-page-hero .dth-lede{max-width:730px}.dth-page-cta{margin-top:25px!important;margin-bottom:25px!important}
+.dth-editorial-list>div{padding:22px 0;border-bottom:1px solid var(--line)}.dth-editorial-list>div:first-child{padding-top:0}.dth-editorial-list dt{font-weight:600;color:var(--navy);margin-bottom:8px}.dth-editorial-list dd{color:var(--muted)}
+.dth-step-list{padding-left:25px;margin:0}.dth-step-list li{padding:0 0 27px 12px}.dth-step-list li::marker{font-family:var(--serif);font-size:1.3rem;color:var(--blue)}.dth-step-list h3{font-size:1.2rem;line-height:1.35;margin-bottom:9px;color:var(--navy)}
+.dth-plain-list{padding-left:22px}.dth-plain-list li{padding-left:8px;margin-bottom:18px}.dth-footer nav{font-size:.85rem;line-height:2}.dth-band-navy .dth-arrow{color:white}.dth-prose p{overflow-wrap:anywhere}
+@media(min-width:1021px) and (max-width:1250px){.dth-header-row{gap:15px}.dth-nav{gap:15px}.dth-nav a,.dth-link-quiet,.dth-btn{font-size:.82rem}.dth-header-actions{padding-left:15px;gap:12px}}
+@media(max-width:720px){.dth-page-hero{padding:48px 0}.dth-page-hero h1{font-size:2.8rem}.dth-step-list{padding-left:20px}.dth-step-list li{padding-left:6px}.dth-footer nav{width:100%}}
+.dth-footer nav a{color:#d5e7fa}.dth-footer nav a:hover{color:white}.dth-footer nav a:focus-visible{outline-color:white}
