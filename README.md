@@ -13,7 +13,7 @@ The current website is owner-private. Public reference data and synthetic exampl
 | System | Responsibility | Source and guide |
 | --- | --- | --- |
 | Financial engine | Decimal arithmetic, acquisition/reimbursement assumptions, quote comparison, funded purchasing and balanced subledger | `drugtreasury/` · [API](API.md) · [Treatment economics](SUPPLIER_PROCEDURE.md) |
-| Clinic application | Individual accounts, clinic memberships, financial imports, retained sources and saved reviews | `hosted/` · [Data entry](docs/CLINIC_DATA_ENTRY.md) · [Database contract](docs/HOSTED_DATABASE_CONTRACT.md) |
+| Clinic application | Individual accounts, clinic memberships, financial imports, retained sources, saved reviews and assigned actions | `hosted/` · [Data entry](docs/CLINIC_DATA_ENTRY.md) · [Database contract](docs/HOSTED_DATABASE_CONTRACT.md) |
 | Local workspace | Separate SQLite accounts, CSV mapping, evidence registry and follow-up tasks | [Setup](CLINIC_WORKSPACES.md) · [Work queue](docs/CLINIC_WORK_QUEUE.md) · [Evidence](EVIDENCE_BOOK.md) |
 | Website and examples | Company pages and a fictional interactive workspace using the same Python engine through Pyodide | `web/` · [Walkthrough](DEMO.md) |
 | Hosted runtime | One Worker artifact serving public assets and authenticated application routes; database releases remain separate | `deployment/site-runtime/` · [Deployment](docs/HOSTED_RUNTIME_DEPLOYMENT.md) |
