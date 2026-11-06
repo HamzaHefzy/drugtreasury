@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { EngineProvider } from "@/lib/engine";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,7 +21,7 @@ function WorkspaceLayout() {
       <EngineProvider>
         <div className="flex min-h-screen flex-col">
           <p className="bg-notice px-5 py-1.5 text-center text-xs text-notice-foreground">
-            <strong>Controlled pilot — financial records only.</strong> No patient identifiers or
+            <strong>Financial records only.</strong> No patient identifiers or
             clinical notes. Not HIPAA-ready; no business associate agreement.
           </p>
           <WorkspaceHeader />
@@ -50,6 +51,8 @@ const active = { className: "!border-primary !text-foreground" };
 function WorkspaceHeader() {
   const { clinics, clinic, selectClinic } = useWorkspace();
   const navigate = useNavigate();
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
   return (
     <header className="border-b border-rule bg-card">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3 md:px-8">
@@ -94,14 +97,25 @@ function WorkspaceHeader() {
         </nav>
         <button
           className="ml-auto text-sm text-muted-foreground underline hover:text-foreground"
+          disabled={signingOut}
           onClick={async () => {
-            await supabase.auth.signOut();
-            navigate({ to: "/login", search: {} });
+            setSigningOut(true);
+            setSignOutError(null);
+            try {
+              const { error } = await supabase.auth.signOut();
+              if (error) throw error;
+              await navigate({ to: "/login", search: {} });
+            } catch {
+              setSignOutError("Sign out could not be completed. Please try again.");
+            } finally {
+              setSigningOut(false);
+            }
           }}
         >
-          Sign out
+          {signingOut ? "Signing out…" : "Sign out"}
         </button>
       </div>
+      {signOutError && <p role="alert" className="mx-auto max-w-6xl px-5 pb-3 text-sm text-destructive md:px-8">{signOutError}</p>}
     </header>
   );
 }

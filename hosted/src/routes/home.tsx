@@ -5,7 +5,7 @@ import html from "../../public/drugtreasury-home.html?raw";
 const body = (html.match(/<body[^>]*>([\s\S]*)<\/body>/)?.[1] ?? "").trim();
 const title = "DrugTreasury — Drug-finance review for private rheumatology practices";
 const description =
-  "DrugTreasury compares exact-product supplier quotes, reconciles quotes to invoices, tracks documented contract shortfalls and rebates, and keeps each clinic's profile local.";
+  "DrugTreasury compares exact-product supplier quotes, reconciles quotes to invoices, tracks documented contract shortfalls and rebates, and organizes records in separate clinic workspaces.";
 
 export const Route = createFileRoute("/home")({
   head: () => ({

@@ -10,9 +10,9 @@ export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
       { title: "Sign in — DrugTreasury clinic workspace" },
-      { name: "description", content: "Sign in or create an account for the DrugTreasury clinic workspace pilot." },
+      { name: "description", content: "Sign in or create an account for the DrugTreasury clinic workspace." },
       { property: "og:title", content: "Sign in — DrugTreasury clinic workspace" },
-      { property: "og:description", content: "Account access for the DrugTreasury clinic workspace pilot." },
+      { property: "og:description", content: "Account access for the DrugTreasury clinic workspace." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -78,7 +78,7 @@ function LoginPage() {
             Store your clinic's supplier quotes, invoices, contract shortfalls and rebate records, separated by clinic.
           </p>
           <div className="mt-8 max-w-md border-l-2 border-caution pl-4 text-sm">
-            <p className="font-semibold">Controlled pilot. Financial records only.</p>
+            <p className="font-semibold">Financial records only.</p>
             <p className="mt-1 text-muted-foreground">
               Do not upload patient names, dates of birth, member IDs, medical record numbers or clinical notes. This workspace is not HIPAA-ready and no business associate agreement is in place.
             </p>

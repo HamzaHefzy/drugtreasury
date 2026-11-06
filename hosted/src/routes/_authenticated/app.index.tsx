@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { PYTHON_EXAMPLE_URL, useWorkspace } from "@/lib/workspace";
-import { Alert, WsHeading, fmtDate } from "@/components/workspace-ui";
+import { ClinicNextStep } from "@/components/clinic-next-step";
+import { Alert, WsButton, WsHeading, fmtDate } from "@/components/workspace-ui";
 
 export const Route = createFileRoute("/_authenticated/app/")({
   head: () => ({
@@ -117,7 +118,9 @@ function Overview() {
         eyebrow={`${clinic!.role === "owner" ? "Owner" : "Member"} · ${clinic!.state_code ?? "No state set"}`}
         title={clinic!.name}
       />
-      {stats.error && <Alert>Could not load counts: {(stats.error as Error).message}</Alert>}
+      {stats.error && <Alert>Could not load your clinic overview. {(stats.error as Error).message}<div className="mt-3"><WsButton variant="quiet" onClick={() => stats.refetch()}>Try again</WsButton></div></Alert>}
+      {stats.isPending && <p role="status" className="mb-6 text-sm text-muted-foreground">Loading clinic records and recent activity…</p>}
+      {s && <ClinicNextStep staged={s.staged} committed={s.committed} />}
       <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
         <section aria-labelledby="saved-h">
           <h2 id="saved-h" className="eyebrow mb-3">
@@ -127,7 +130,7 @@ function Overview() {
             {records.map(([label, n]) => (
               <div key={label} className="flex items-baseline justify-between py-3">
                 <dt>{label}</dt>
-                <dd className="num text-lg font-medium">{n ?? "…"}</dd>
+                <dd className="num text-lg font-medium">{n ?? (stats.error ? "Unavailable" : "…")}</dd>
               </div>
             ))}
           </dl>
@@ -144,9 +147,7 @@ function Overview() {
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               Canonical records are validated inputs. This overview reports record counts only; open
               financial reviews for saved Python decisions, evidence checks and pending items.
-              Hosted task assignment is not connected. No calculated totals, shortfall amounts or
-              savings are shown here. Legacy tables and fictional example pages do not supply these
-              counts.
+              This overview shows record counts; financial results appear in the reviews. Fictional example pages do not supply these counts.
             </p>
             <p className="mt-3 text-sm">
               <Link to="/app/financial-reviews" className="text-primary underline">
