@@ -16,6 +16,7 @@ from .quote_trial import QuoteTrial
 from .clinic_mapping import preview_clinic_csv
 from .quote_ml import forecast as supplier_ml_forecast, MissingMLDependency
 from .quote_probabilistic import evaluate as probabilistic_research
+from .clinic_operations import plan_clinic_operations
 from .supplier import forecast as supplier_forecast
 from .procedure import estimate as procedure_estimate
 from .algorithm import evaluate, evaluate_published_cms
@@ -48,6 +49,7 @@ OPERATIONS={
  '/v1/quote-ml-trial/freeze':({'request'},set()),
  '/v1/quote-ml-trial/outcome':({'prediction_id','observation'},set()),
  '/v1/quote-ml-trial/report':(set(),set()),
+ '/v1/clinic-operations-plan':({'request'},set()),
  '/v1/supplier-probabilistic-research':({'request'},set()),
  '/v1/supplier-ml-forecast':({'request'},set()),
  '/v1/supplier-forecast':({'request'},set()),
@@ -118,6 +120,7 @@ def execute(db_path,path,payload):
             return trial.report()
         finally:trial.close()
     if path=='/v1/clinic-map-preview':return preview_clinic_csv(payload['request'])
+    if path=='/v1/clinic-operations-plan':return plan_clinic_operations(payload['request'])
     if path=='/v1/supplier-probabilistic-research':return probabilistic_research(payload['request'])
     if path=='/v1/supplier-ml-forecast':return supplier_ml_forecast(payload['request'])
     if path=='/v1/supplier-forecast':return supplier_forecast(payload['request'])

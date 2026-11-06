@@ -33,6 +33,7 @@ jobs:
       - run: python -m drugtreasury cash-calendar fixtures/cash_calendar.json
       - run: python -m drugtreasury plan-portfolio fixtures/funded_portfolio.json
       - run: python -m drugtreasury purchase-review fixtures/purchase_review.json
+      - run: python -m drugtreasury clinic-operations-plan fixtures/clinic_operations.json
   research:
     name: Research validation
     runs-on: ubuntu-latest
