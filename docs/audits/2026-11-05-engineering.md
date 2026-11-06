@@ -37,3 +37,7 @@ Issues3,9,31 remain open because their evidence and production acceptance criter
 ## Follow-through implementation
 
 After this audit, PR39 delivered the separately persisted hosted action queue with constrained member RPCs, immutable events, safe assignment, optimistic revisions and evidence-required unverified closure. Migrations0003/0004 are applied live. The [release record](../deployments/2026-11-06-action-queue.md) distinguishes schema checks from pending authenticated browser/HTTP acceptance. The separate dependency fix PR40 reduces development advisory findings11→4moderate; production audit reports0.
+
+## Repository enforcement limitation
+
+The GitHub branch-protection API returned403: this private repository requires a supported paid plan for branch protection. The repository remains private; no visibility change or purchase was made. Merge-only settings, source history preservation and CI checks are configured, but required checks/review rules cannot be represented as enforced branch protection. An owner must choose a supported GitHub plan before that control can be enabled.
