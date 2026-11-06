@@ -1,6 +1,6 @@
 # Security reporting and current scope
 
-DrugTreasury is a pilot implementation. The browser demonstration uses fictional data; the backend is a local pilot service. This repository does not establish HIPAA compliance, SOC 2 certification, production identity controls or approval to process patient information. See [release readiness](docs/RELEASE_READINESS.md) for known deployment gaps.
+DrugTreasury is under active development. The browser demonstration uses fictional data; the backend is a local service. This repository does not establish HIPAA compliance, SOC 2 certification, production identity controls or approval to process patient information. See [release readiness](docs/RELEASE_READINESS.md) for known deployment gaps.
 
 ## Report a vulnerability privately
 

@@ -1,0 +1,24 @@
+# Documentation
+
+Start with [engineer onboarding](ENGINEER_START_HERE.md), [system boundaries](SYSTEM_BOUNDARIES.md) and [release readiness](RELEASE_READINESS.md). Root-level guides remain supported links; this index groups them without duplicating their content.
+
+## Build and operate
+
+- [Local clinic setup](../CLINIC_WORKSPACES.md), [API contract](../API.md), [source-control policy](../CONTRIBUTING.md), [security reporting](../SECURITY.md)
+- [Hosted database contract](HOSTED_DATABASE_CONTRACT.md), [hosted runtime deployment](HOSTED_RUNTIME_DEPLOYMENT.md), [hosted release checklist](HOSTED_RELEASE_CHECKLIST.md)
+- [Deployment records](deployments/), [change history](../CHANGELOG.md)
+
+## Clinic workflows
+
+- [Data entry](CLINIC_DATA_ENTRY.md), [import formats](CLINIC_IMPORT_GUIDE.md), [CSV mapping](../EXPORT_ADAPTER.md)
+- [Saved financial reviews](HOSTED_FINANCIAL_REVIEWS.md), [local work queue](CLINIC_WORK_QUEUE.md)
+- [Supplier and procedure economics](../SUPPLIER_PROCEDURE.md), [invoice review](../INVOICE_VARIANCE.md), [funded purchasing](../FUNDED_PLANNING.md)
+- [Evidence registry](../EVIDENCE_BOOK.md), [capacity planner](CLINIC_OPERATIONS_PLANNER.md), [CMS import](CMS_IMPORTS.md)
+
+## Research and business
+
+- [Probabilistic quote models](PROBABILISTIC_QUOTE_RESEARCH.md), [frozen prospective trial](ML_PROSPECTIVE_TRIAL.md), [collection calibration](../CALIBRATION.md)
+- [Clinic platform strategy and research](strategy/clinic-platform/README.md), [clinic discovery pack](strategy/clinic-platform/clinic-discovery-pack.md)
+- [Product tooling research](PRODUCT_TOOLING_RESEARCH.md), [business execution](BUSINESS_EXECUTION_CHECKLIST.md)
+
+Historical documents may use earlier product or validation terminology. They record the scope and evidence at the time; they are not current production certification. The current release record and explicit acceptance checks take precedence over old screenshots, counts or plans.

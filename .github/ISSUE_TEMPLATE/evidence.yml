@@ -1,4 +1,4 @@
-name: Pilot evidence gap
+name: Evidence requirement
 description: Track an evidence requirement or validation task without uploading clinic evidence.
 title: "[Evidence] "
 body:
@@ -21,7 +21,7 @@ body:
         - Public benchmark research
         - Purchase comparability or eligibility
         - Invoice or credit reconciliation
-        - Staff time and net pilot value
+        - Staff time and net workflow value
         - Collections or cash verification
         - Deployment readiness
     validations:

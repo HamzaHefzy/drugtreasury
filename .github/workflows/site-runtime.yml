@@ -2,10 +2,15 @@ name: Site runtime
 on: [push, pull_request]
 permissions:
   contents: read
+# Cancel superseded work only for the same workflow and PR/branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   runtime:
     name: Worker runtime and preserved public assets
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       VITE_SUPABASE_URL: https://example.invalid
       VITE_SUPABASE_PUBLISHABLE_KEY: offline-runtime-fixture-only
