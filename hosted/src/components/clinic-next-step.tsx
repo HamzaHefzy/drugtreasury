@@ -8,6 +8,7 @@ export function ClinicNextStep({ staged, committed }: { staged: number; committe
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{staged ? "Check each batch and its source before committing. Staged files do not change your saved records." : committed ? "Open financial reviews to check committed evidence, run the Python review and retain its result. Add related records when the review identifies missing evidence." : "Start with one record or a canonical CSV or JSON file. You will review the validated batch before anything is committed. Do not include patient identifiers."}</p>
         <div className="mt-4 flex flex-wrap gap-4 text-sm">
           <Link to={committed && !staged ? "/app/financial-reviews" : "/app/imports"} className="inline-flex rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground">{staged ? "Review imports" : committed ? "Open financial reviews" : "Add records"}</Link>
+          {committed > 0 && <Link to="/app/actions" className="inline-flex items-center text-primary underline">Track follow-up actions</Link>}
           <Link to="/app/profile" className="inline-flex items-center text-primary underline">Check clinic profile</Link>
         </div>
       </section>

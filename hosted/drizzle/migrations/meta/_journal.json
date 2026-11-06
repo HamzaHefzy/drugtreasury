@@ -29,6 +29,13 @@
       "when": 1793833028609,
       "tag": "0003_retained_import_sources",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793833028610,
+      "tag": "0004_clinic_follow_up_tasks",
+      "breakpoints": true
     }
   ]
 }

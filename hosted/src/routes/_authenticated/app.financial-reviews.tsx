@@ -168,6 +168,7 @@ function FinancialReviews() {
           belong here.
         </p>
       </div>
+      {review && <p className="mb-6 text-sm"><Link to="/app/actions" search={{ review: review.id }} className="text-primary underline">Create a follow-up action from this saved review</Link><span className="block mt-1 text-muted-foreground">Record a finding key, assign a clinic member and retain the resolution evidence. Closing an action does not verify recovery.</span></p>}
       {history.error && <Alert>Could not load reviews: {(history.error as Error).message}</Alert>}
       <div className="grid gap-8 lg:grid-cols-[250px_1fr]">
         <aside>

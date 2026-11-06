@@ -87,6 +87,9 @@ function WorkspaceHeader() {
           <Link to="/app/financial-reviews" className={nav} activeProps={active}>
             Financial reviews
           </Link>
+          <Link to="/app/actions" className={nav} activeProps={active}>
+            Actions
+          </Link>
           <Link to="/app/onboarding" className={nav} activeProps={active}>
             New clinic
           </Link>
