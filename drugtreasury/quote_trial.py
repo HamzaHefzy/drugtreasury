@@ -32,19 +32,20 @@ class QuoteTrial:
         self.db.close()
 
     def freeze(self, request):
-        return self._freeze(request, datetime.now(timezone.utc))
+        return self._freeze(request, datetime.now(timezone.utc), lambda: datetime.now(timezone.utc))
 
-    def _freeze(self, request, now):
+    def _freeze(self, request, now, receipt_clock=None):
         """Clock injection is internal for tests; callers cannot submit a clock."""
-        if abs((now - stamp(request['decision_at'])).total_seconds()) > 300:
-            raise ValueError('Freeze within five minutes of the actual decision timestamp; no retrospective freeze')
+        decision = stamp(request['decision_at'])
+        if not 0 <= (now - decision).total_seconds() <= 300:
+            raise ValueError('Decision must be in the past five minutes; no retrospective or future freeze')
         result = forecast(request)
         if result['prediction'] is None:
             raise ValueError('Cannot freeze a missing supplier estimate')
         if result['target_date'] <= now.date().isoformat():
             raise ValueError('Freeze only before the target purchase date')
-        if any(stamp(r['available_at']) > now for r in request['observations']):
-            raise ValueError('Remove unavailable future records before freezing the trial')
+        if any(stamp(r['available_at']) > decision for r in request['observations']):
+            raise ValueError('Remove observations unavailable at the declared decision before freezing the trial')
         source = hashlib.sha256(Path(__file__).with_name('supplier.py').read_bytes()).hexdigest()
         protocol = digest({'model_version':result['model_version'], 'method':result['method'],
                            'source_sha256':source,
@@ -52,6 +53,10 @@ class QuoteTrial:
                            'rule':'first-received exact-context quote on exact target date; no revisions replacing primary'})
         identity = digest({'context':result['context'],'protocol':protocol,'data_type':result['data_type'],'decision_date':result['decision_at'][:10],
                            'target_date':result['target_date'],'packages':result['packages']})
+        if receipt_clock is not None:
+            now = receipt_clock()
+            if not 0 <= (now - decision).total_seconds() <= 300 or result['target_date'] <= now.date().isoformat():
+                raise ValueError('Forecast completed outside the prospective freeze window; make a new decision')
         with self.db:
             self.db.execute('INSERT OR IGNORE INTO supplier_predictions VALUES(?,?,?,?,?,?)',
                             (identity, now.isoformat(), protocol, result['data_type'],
