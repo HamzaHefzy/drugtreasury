@@ -23,16 +23,29 @@ export async function preserveSource(
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)))
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
-  const { error } = await supabase.storage.from("sources").upload(path, file, {
+  const contentType = ["cases", "quotes", "outcomes"].includes(kind)
+    ? "text/csv"
+    : "application/json";
+  // A File carries its local name into multipart requests. A fresh Blob does not.
+  const anonymousSource = new Blob([bytes], { type: contentType });
+  const { error } = await supabase.storage.from("sources").upload(path, anonymousSource, {
     upsert: false,
-    contentType:
-      kind === "cases" || kind === "quotes" || kind === "outcomes"
-        ? "text/csv"
-        : "application/json",
-    metadata: { original_sha256: hash, original_filename: file.name },
+    contentType,
+    metadata: { original_sha256: hash },
   });
   if (error) {
-    if (String(error.statusCode) === "409") return { status: "already_exists" as const };
+    if (String(error.statusCode) === "409") {
+      const existing = await supabase.storage.from("sources").download(path);
+      if (existing.error || !existing.data)
+        throw new Error("Existing source could not be verified. Nothing was overwritten; retry after access is restored.");
+      const existingBytes = await existing.data.arrayBuffer();
+      const existingHash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", existingBytes)))
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+      if (existingHash !== hash)
+        throw new Error("A different source is already retained for this import. Nothing was overwritten. Use the original file or create a new import.");
+      return { status: "already_exists" as const, original_sha256: hash };
+    }
     throw new Error(
       "Original source was not preserved. Check your membership, connection and staged-import ownership, then retry with the same file.",
     );

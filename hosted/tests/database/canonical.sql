@@ -159,6 +159,21 @@ begin
   begin perform public.save_financial_review(clinic,'{"nested":{"externally_verified":true}}','test-engine',repeat('a',64),repeat('b',64),array[current_setting('dt.cases_import')::uuid]); raise exception 'Nested verification accepted'; exception when raise_exception then if sqlerrm='Nested verification accepted' then raise; end if; end;
   begin perform public.save_financial_review(clinic,'{}','test-engine',repeat('a',64),repeat('b',64),array[(staged->>'import_id')::uuid]); raise exception 'Staged source accepted'; exception when insufficient_privilege then null; end;
 end $$;
+-- Privacy minimization is enforced even when clients bypass browser validation.
+do $$
+declare cid uuid:=current_setting('dt.clinic_a')::uuid; staged jsonb; row public.financial_imports%rowtype;
+begin
+  staged:=public.stage_financial_import(cid,'underpayments','SENSITIVE-LOCAL-NAME.json','{"as_of":"2026-11-01","evidence_type":"synthetic","lines":[{"patient_name":"DO-NOT-RETAIN-SENTINEL"}]}');
+  select * into row from public.financial_imports where id=(staged->>'import_id')::uuid;
+  perform pg_temp.assert_true(row.status='rejected' and row.source_text='[Rejected source content omitted]' and row.normalized_payload is null,'rejected raw payload is not retained');
+  perform pg_temp.assert_true(row.filename='underpayments.json' and row.diagnostics::text not like '%DO-NOT-RETAIN-SENTINEL%' and row.diagnostics::text like '%Patient-identifying fields%','patient field rejection without filename or value retention');
+  staged:=public.stage_financial_import(cid,'cases','PRIVATE-NAME.csv','not json DO-NOT-RETAIN-SENTINEL');
+  perform pg_temp.assert_true((select filename='cases.csv' and source_text='[Rejected source content omitted]' from public.financial_imports where id=(staged->>'import_id')::uuid),'malformed content omitted without parsing assumption');
+  staged:=public.stage_import(cid,'cases','PRIVATE-NAME.csv',E'patient_name\nDO-NOT-RETAIN-SENTINEL\n');
+  perform pg_temp.assert_true((select filename='cases.csv' and errors::text not like '%patient_name%' and errors::text not like '%DO-NOT-RETAIN-SENTINEL%' from public.imports where id=(staged->>'import_id')::uuid),'legacy rejected diagnostics omit untrusted headers');
+  perform pg_temp.assert_true(not has_function_privilege('authenticated','public.dt_has_patient_identifier_key(jsonb,integer)','execute'),'privacy helper not exposed');
+end $$;
+
 -- Follow-through is a bounded human queue, not verification of recovery.
 do $$
 declare cid uuid:=current_setting('dt.clinic_a')::uuid; rid uuid; other_review uuid;

@@ -28,14 +28,67 @@ class MappingTests(unittest.TestCase):
         records = list(csv.reader(io.StringIO(request['csv'])))
         target = io.StringIO(newline='')
         writer = csv.writer(target, delimiter='\t')
-        writer.writerow(records[0] + ['notes'])
+        writer.writerow(records[0] + ['actual_consumed_cost'])
         for row in records[1:]:
             writer.writerow(row + ['a\nb'])
         request['csv'] = '\ufeff' + target.getvalue()
-        request['mapping'].update(delimiter='\t', ignored_columns=['notes'])
+        request['mapping'].update(delimiter='\t', ignored_columns=['actual_consumed_cost'])
         result = preview_clinic_csv(request)
         self.assertTrue(result['can_import'], result['diagnostics'])
         self.assertEqual(result['lineage'][0]['source_row'], 3)
+
+    def test_header_inspection_returns_schema_and_aliases_without_cells(self):
+        request = self.request()
+        source = request['csv'].replace('supplier,', 'Vendor,', 1)
+        result = preview_clinic_csv({'csv': source, 'inspect': True})
+        self.assertEqual(result['status'], 'inspected')
+        self.assertTrue(result['source_allowed'])
+        self.assertFalse(result['can_import'])
+        self.assertEqual(result['suggested_kind'], 'quotes')
+        self.assertEqual(result['fields'], QUOTE_FIELDS)
+        self.assertIn({'source': 'Vendor', 'canonical': 'supplier', 'confidence': 'alias',
+                       'requires_confirmation': True}, result['suggestions'])
+        self.assertNotIn('normalized_csv', result)
+        self.assertNotIn('rows', result)
+        self.assertNotIn('00000111122', str(result))
+        result = preview_clinic_csv({'csv': 'case_id\nC1\n', 'inspect': True})
+        self.assertIsNone(result['suggested_kind'])
+        self.assertEqual(result['fields'], [])
+
+    def test_unknown_source_columns_block_even_if_ignored_or_mapped(self):
+        for header in ['patient_name', 'MRN', 'date_of_birth', 'notes', 'unrecognized_field']:
+            request = self.request()
+            rows = list(csv.reader(io.StringIO(request['csv'])))
+            stream = io.StringIO()
+            writer = csv.writer(stream)
+            writer.writerow(rows[0] + [header])
+            writer.writerows(row + ['PRIVATE-CELL'] for row in rows[1:])
+            request['csv'] = stream.getvalue()
+            request['mapping']['ignored_columns'] = [header]
+            result = preview_clinic_csv(request)
+            self.assertFalse(result['can_import'])
+            self.assertIsNone(result['normalized_csv'])
+            self.assertNotIn('PRIVATE-CELL', str(result))
+            inspection = preview_clinic_csv({'csv': request['csv'], 'inspect': True})
+            self.assertFalse(inspection['source_allowed'])
+            self.assertEqual(inspection['headers'], [])
+            request['mapping']['columns'].pop('supplier')
+            request['mapping']['columns'][header] = 'supplier'
+            request['mapping']['ignored_columns'] = ['supplier']
+            self.assertFalse(preview_clinic_csv(request)['can_import'])
+
+    def test_inspection_delimiters_bom_and_invalid_requests(self):
+        result = preview_clinic_csv({'csv': '\ufeffCase ID\tVendor\nC1\tA\n',
+                                    'inspect': True, 'kind': 'quotes', 'delimiter': '\t'})
+        self.assertEqual(result['status'], 'inspected')
+        self.assertEqual(result['headers'], ['Case ID', 'Vendor'])
+        for request in [dict(csv='case_id,case_id', inspect=True),
+                        dict(csv='x' * (1024 * 1024 + 1), inspect=True),
+                        dict(csv='case_id', inspect=True, delimiter=':'),
+                        dict(csv='case_id', inspect=True, kind='bad'),
+                        dict(csv='case_id', inspect=True, extra=True),
+                        dict(csv='\ud800', inspect=True)]:
+            self.assertFalse(preview_clinic_csv(request)['source_allowed'])
 
     def test_bad_headers_mapping_and_strict_fields(self):
         for mutate in (
