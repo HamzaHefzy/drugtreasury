@@ -1,10 +1,10 @@
 # Contributing
 
-DrugTreasury is a pilot implementation with fictional browser examples and a local backend. A passing test suite does not establish production readiness or clinical, financial or market validation.
+DrugTreasury is under active development with fictional browser examples and a local backend. A passing test suite does not establish production readiness or clinical, financial or market validation.
 
 ## Branches and pull requests
 
-Create a focused branch from the current default branch, using a descriptive name such as `fix/quote-date-validation` or `docs/pilot-evidence`. Submit a pull request for review before merging. Keep unrelated backend, browser and repository-maintenance changes in separate PRs where practical. These are contribution expectations; repository branch protection and required approvals must be configured separately by the owner.
+Create a focused branch from the current default branch, using a descriptive name such as `fix/quote-date-validation` or `docs/evidence-protocol`. Submit a pull request for review before merging. Keep unrelated backend, browser and repository-maintenance changes in separate PRs where practical. These are contribution expectations; repository branch protection and required approvals must be configured separately by the owner.
 
 Describe the problem, resulting behavior and evidence in the PR template. Identify breaking request/schema changes, migrations, changed financial assumptions and browser/backend parity implications. Do not commit generated builds, private exports, credentials or local ledgers. Inspect the full diff and untracked files before submitting.
 

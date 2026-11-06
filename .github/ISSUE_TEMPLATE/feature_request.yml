@@ -1,5 +1,5 @@
 name: Feature request
-description: Propose a concrete improvement to the pilot workflow.
+description: Propose a concrete improvement to the clinic workflow.
 title: "[Feature] "
 body:
   - type: markdown

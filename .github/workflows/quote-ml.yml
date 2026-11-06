@@ -5,9 +5,14 @@ on:
     branches: [main]
 permissions:
   contents: read
+# Cancel superseded work only for the same workflow and PR/branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   quote-ml:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       OMP_NUM_THREADS: 1
       OPENBLAS_NUM_THREADS: 1

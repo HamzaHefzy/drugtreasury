@@ -2,10 +2,15 @@ name: hosted-checks
 on: [push, pull_request]
 permissions:
   contents: read
+# Cancel superseded work only for the same workflow and PR/branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   typecheck:
     name: Hosted TypeScript
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: hosted
@@ -21,6 +26,7 @@ jobs:
   test:
     name: Hosted offline tests (live database not verified)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: hosted
@@ -38,6 +44,7 @@ jobs:
   build:
     name: Hosted production build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: hosted
@@ -53,6 +60,7 @@ jobs:
   engine-kit:
     name: Hosted Python engine kit parity
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
