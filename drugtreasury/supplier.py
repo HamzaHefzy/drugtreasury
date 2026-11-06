@@ -72,7 +72,10 @@ def observations(rows):
         if observed > available.date():
             raise ValueError('A quote cannot be available before its observation date')
         row['available_at'] = available.isoformat()
-        row['landed_price_per_package'] = str(number(raw['landed_price_per_package'], True).quantize(CENT, rounding=ROUND_HALF_UP))
+        price = number(raw['landed_price_per_package'], True).quantize(CENT, rounding=ROUND_HALF_UP)
+        if price < CENT:
+            raise ValueError('Normalized quote prices must be at least 0.01 USD')
+        row['landed_price_per_package'] = str(price)
         if row['data_type'] not in ('synthetic', 'real'):
             raise ValueError('Label observations real or synthetic')
         identity = row['observation_id']

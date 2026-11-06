@@ -72,3 +72,22 @@ class SupplierTrialTests(unittest.TestCase):
         self.assertNotEqual(synthetic['prediction_id'],real['prediction_id'])
         self.assertEqual(real['data_type'],'real')
         self.assertEqual({g['data_type'] for g in self.trial.report()['groups']},{'real','synthetic'})
+
+    def test_future_decision_and_post_decision_history_rejected(self):
+        self.request['decision_at'] = '2026-11-03T10:01:00Z'
+        with self.assertRaisesRegex(ValueError, 'future freeze'):
+            self.trial._freeze(self.request, self.now)
+        self.request['decision_at'] = '2026-11-03T09:59:00Z'
+        self.request['observations'][-1]['available_at'] = '2026-11-03T09:59:30Z'
+        with self.assertRaisesRegex(ValueError, 'declared decision'):
+            self.trial._freeze(self.request, self.now)
+        self.assertEqual(self.trial.report()['groups'], [])
+
+    def test_completion_clock_rechecks_freeze_window_and_records_actual_receipt(self):
+        from datetime import timedelta
+        with self.assertRaisesRegex(ValueError, 'completed outside'):
+            self.trial._freeze(self.request, self.now, lambda: self.now + timedelta(minutes=6))
+        self.assertEqual(self.trial.report()['groups'], [])
+        completed = self.now + timedelta(seconds=10)
+        receipt = self.trial._freeze(self.request, self.now, lambda: completed)
+        self.assertEqual(receipt['frozen_at'], completed.isoformat())

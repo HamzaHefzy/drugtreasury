@@ -119,3 +119,9 @@ class SupplierForecastTests(unittest.TestCase):
         r=forecast(q)
         self.assertEqual(r['status'],'uncalibrated_estimate')
         self.assertEqual(r['calibration_errors'],0)
+
+    def test_positive_subcent_price_cannot_become_free_quote(self):
+        q = self.request()
+        q['observations'][-1]['landed_price_per_package'] = '0.001'
+        with self.assertRaisesRegex(ValueError, 'at least 0.01'):
+            forecast(q)
