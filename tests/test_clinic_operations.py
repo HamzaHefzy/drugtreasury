@@ -167,6 +167,32 @@ class ClinicOperationsTests(unittest.TestCase):
         p = json.loads((Path(__file__).resolve().parents[1] / 'fixtures/clinic_operations.json').read_text())
         self.assertEqual(2, plan_clinic_operations(p)['objective']['completed_ready_appointments'])
 
+    def test_global_bound_certifies_full_zero_delay_plan_with_small_budget(self):
+        p=request();p['max_nodes']=13;p['staff_capacity_units']=[12]*4
+        p['chairs']=[dict(chair_id=str(i),available_slots=list(range(4)),source_reference='fictional') for i in range(8)]
+        base=p['appointments'][0];p['appointments']=[]
+        for i in range(12):
+            a=copy.deepcopy(base)
+            a.update(appointment_id=f'{i:02}',earliest_start_slot=0 if i<8 else 1,
+                latest_start_slot=3,duration_slots=1,staff_load_units=[1],
+                allowed_chair_ids=[str(j) for j in range(8)])
+            p['appointments'].append(a)
+        result=plan_clinic_operations(p)
+        self.assertTrue(result['optimal'])
+        self.assertEqual(result['nodes_visited'],13)
+        self.assertEqual(result['objective'],dict(completed_ready_appointments=12,
+            operational_priority_weight=12,delay_slots=0))
+
+    def test_chair_symmetry_preserves_future_restrictions(self):
+        p=request();p['staff_capacity_units']=[4]*4
+        for a in p['appointments']:a['latest_start_slot']=0
+        p['appointments'][1]['allowed_chair_ids']=['A']
+        result=plan_clinic_operations(p)
+        self.assertEqual(result['objective']['completed_ready_appointments'],2)
+        self.assertEqual({a['appointment_id']:a['chair_id'] for a in result['assignments']},
+                         {'one':'B','two':'A'})
+        self.assertEqual(oracle(p),(2,2,0))
+
 
 if __name__ == '__main__':
     unittest.main()
