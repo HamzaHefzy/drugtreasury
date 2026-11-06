@@ -27,6 +27,19 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(self.request('GET','/v1/schema',token=None)[0],401)
         self.assertEqual(self.request('POST','/v1/evaluate',{},token='wrong')[0],401)
         self.assertEqual(self.request('GET','/v1/schema')[1]['openapi'],'3.1.0')
+    def test_operations_plan_requires_auth_and_keeps_readiness_constraints(self):
+        payload={'request':json.loads((F/'clinic_operations.json').read_text())}
+        self.assertEqual(self.request('POST','/v1/clinic-operations-plan',payload,token=None)[0],401)
+        status,result=self.request('POST','/v1/clinic-operations-plan',payload)
+        self.assertEqual(status,200);self.assertEqual(result['objective']['completed_ready_appointments'],2)
+        self.assertEqual(sorted(x['start_slot'] for x in result['assignments']),[0,2])
+        self.assertFalse(result['operational_approval'])
+        payload['request']['appointments'][0]['readiness']['clinical_release']['status']='pending'
+        status,result=self.request('POST','/v1/clinic-operations-plan',payload)
+        self.assertEqual(status,200);self.assertEqual(len(result['excluded']),1)
+        payload['request']['slot_minutes']=True
+        self.assertEqual(self.request('POST','/v1/clinic-operations-plan',payload)[0],422)
+
     def test_probabilistic_research_route_authentication_errors_and_low_data(self):
         from unittest.mock import patch
         from drugtreasury.quote_ml import MissingMLDependency

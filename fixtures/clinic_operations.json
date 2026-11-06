@@ -1,0 +1,115 @@
+{
+  "clinic_id": "fictional-clinic",
+  "decision_at": "2026-11-05T08:00:00-05:00",
+  "planning_start": "2026-11-05T09:00:00-05:00",
+  "slot_minutes": 15,
+  "slot_count": 4,
+  "staff_capacity_units": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "capacity_source_reference": "fictional-capacity-start-workload-bottleneck",
+  "priority_policy_reference": "fictional-operational-priority-only",
+  "chairs": [
+    {
+      "chair_id": "A",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_reference": "fictional-chair"
+    },
+    {
+      "chair_id": "B",
+      "available_slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_reference": "fictional-chair"
+    }
+  ],
+  "appointments": [
+    {
+      "appointment_id": "one",
+      "earliest_start_slot": 0,
+      "latest_start_slot": 2,
+      "duration_slots": 2,
+      "allowed_chair_ids": [
+        "A",
+        "B"
+      ],
+      "staff_load_units": [
+        2,
+        1
+      ],
+      "operational_priority_weight": 1,
+      "source_reference": "fictional-order",
+      "readiness": {
+        "clinical_release": {
+          "status": "ready",
+          "known_at": "2026-11-05T07:00:00-05:00",
+          "source_reference": "fictional-readiness"
+        },
+        "drug_availability": {
+          "status": "ready",
+          "known_at": "2026-11-05T07:00:00-05:00",
+          "source_reference": "fictional-readiness"
+        },
+        "authorization": {
+          "status": "ready",
+          "known_at": "2026-11-05T07:00:00-05:00",
+          "source_reference": "fictional-readiness"
+        },
+        "coverage": {
+          "status": "ready",
+          "known_at": "2026-11-05T07:00:00-05:00",
+          "source_reference": "fictional-readiness"
+        }
+      }
+    },
+    {
+      "appointment_id": "two",
+      "earliest_start_slot": 0,
+      "latest_start_slot": 2,
+      "duration_slots": 2,
+      "allowed_chair_ids": [
+        "A",
+        "B"
+      ],
+      "staff_load_units": [
+        2,
+        1
+      ],
+      "operational_priority_weight": 1,
+      "source_reference": "fictional-order",
+      "readiness": {
+        "clinical_release": {
+          "status": "ready",
+          "known_at": "2026-11-05T07:00:00-05:00",
+          "source_reference": "fictional-readiness"
+        },
+        "drug_availability": {
+          "status": "ready",
+          "known_at": "2026-11-05T07:00:00-05:00",
+          "source_reference": "fictional-readiness"
+        },
+        "authorization": {
+          "status": "ready",
+          "known_at": "2026-11-05T07:00:00-05:00",
+          "source_reference": "fictional-readiness"
+        },
+        "coverage": {
+          "status": "ready",
+          "known_at": "2026-11-05T07:00:00-05:00",
+          "source_reference": "fictional-readiness"
+        }
+      }
+    }
+  ]
+}
