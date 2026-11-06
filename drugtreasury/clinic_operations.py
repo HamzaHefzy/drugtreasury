@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 import hashlib
 import json
 
-VERSION = 'clinic-capacity-exact-1.0'
+VERSION = 'clinic-capacity-exact-1.1'
 
 
 def _keys(value, required, optional=()):
@@ -147,9 +147,21 @@ def plan_clinic_operations(payload):
         options.append([(s, cid) for s in range(app['earliest_start_slot'], app['latest_start_slot'] + 1)
                         for cid in sorted(app['allowed_chair_ids'])
                         if all(t in chairs[cid] for t in range(s, s + app['duration_slots']))])
+    remaining_weight = [0] * (len(ready) + 1)
+    for i in range(len(ready)-1, -1, -1):
+        remaining_weight[i] = remaining_weight[i+1] + ready[i]['operational_priority_weight']
+    chair_availability = {cid: frozenset(values) for cid, values in chairs.items()}
 
     def search(index, selected, weight, delay):
         nonlocal nodes, limited, best, best_score
+        # An optimistic lexicographic bound: every remaining appointment fits,
+        # receives its nonnegative weight and incurs zero additional delay.
+        # Check before charging the node budget: a proven dominated branch does
+        # not make the solution incomplete merely because the budget is full.
+        upper = (len(selected) + len(ready) - index,
+                 weight + remaining_weight[index], -delay)
+        if upper <= best_score:
+            return
         if nodes >= max_nodes:
             limited = True
             return
@@ -161,10 +173,20 @@ def plan_clinic_operations(payload):
             return
         app = ready[index]
         duration = app['duration_slots']
+        equivalent = set()
         for s, cid in options[index]:
             interval = range(s, s + duration)
             if any(t in occupied[cid] or used[t] + app['staff_load_units'][t-s] > capacity[t] for t in interval):
                 continue
+            # Chairs are interchangeable only when availability, current use,
+            # and eligibility for EVERY remaining appointment are identical.
+            # Retaining future eligibility prevents losing an A-only case by
+            # assigning this flexible appointment to chair A instead of B.
+            signature = (s, chair_availability[cid], frozenset(occupied[cid]),
+                         tuple(cid in future['allowed_chair_ids'] for future in ready[index+1:]))
+            if signature in equivalent:
+                continue
+            equivalent.add(signature)
             for t in interval:
                 occupied[cid].add(t)
                 used[t] += app['staff_load_units'][t-s]

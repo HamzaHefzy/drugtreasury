@@ -56,3 +56,9 @@ The next validation is a retrospective reconstruction with authorized data and a
 ## Verification
 
 The unit suite compares 50 seeded small instances against an independent Cartesian-product oracle. It separately exercises start congestion, per-slot invariants, chair/window restrictions, all prerequisite statuses, bounded-search behavior, ordering/no-mutation and invalid inputs. Actual CLI and authenticated HTTP tests verify command dispatch, no-authority flags, readiness exclusions and validation errors. These are implementation tests, not a clinical safety assessment or actual efficiency study.
+
+## Search refinement 1.1
+
+The search now prunes against an optimistic lexicographic bound on remaining count, priority and delay before consuming its node budget. It also skips chair-equivalent placements only when availability, current occupancy and every remaining appointment’s chair eligibility match. Restrictive-chair cases remain distinct.
+
+A synthetic 12-appointment/8-chair zero-delay case previously reached 50,000 nodes without certifying its already-best candidate. Version1.1 proves the same objective in13 expanded nodes. This is a model/search benchmark, not clinic throughput improvement. The independent exhaustive-oracle cases still agree, and a separate adversarial test preserves an A-only appointment by placing flexible work in B.
