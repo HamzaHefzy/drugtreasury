@@ -93,7 +93,7 @@ def build_demo(directory):
     for name in ['brand.css','index.html','app.css','desk.css','app.js','portal.js','economics.js','logo.svg','engine-worker.js','intake.js','intake.css','invoice.js','value.js','recovery.js','recovery.css']:
         shutil.copyfile(WEB/name,target/name)
     shutil.copyfile(WEB/'index.html',target/'demo.html')
-    for name in ('home.html','home.css','entry.css','home-route.js','portal-entry.html','data-entry.html'):
+    for name in ('home.html','home.css','entry.css','home-route.js','portal-entry.html','data-entry.html','product.html','for-practices.html','how-it-works.html','security.html','contact.html'):
         shutil.copyfile(WEB/name,target/name)
     shutil.copyfile(WEB/'home.html',target/'index.html')
     shutil.copyfile(ROOT/'CLINIC_WORKSPACES.md',target/'clinic-workspace-guide.md')
@@ -136,7 +136,7 @@ def create_demo_server(port=8765):
                 audit=assemble_audit(json.loads((ROOT/'fixtures/audit_packet.json').read_text()))
                 return self.respond(200,(render_audit(audit) if path.endswith('.html') else json.dumps(audit,indent=2)).encode(),'text/html; charset=utf-8' if path.endswith('.html') else 'application/json; charset=utf-8')
             if path=='/api/health':return self.respond(200,b'{"engine":"python","data":"synthetic"}')
-            name={'/':'home.html','/index.html':'home.html','/home.html':'home.html','/brand.css':'brand.css','/home.css':'home.css','/entry.css':'entry.css','/home-route.js':'home-route.js','/portal-entry.html':'portal-entry.html','/demo.html':'index.html','/app.css':'app.css','/desk.css':'desk.css','/app.js':'app.js','/portal.js':'portal.js','/economics.js':'economics.js','/logo.svg':'logo.svg','/engine-worker.js':'engine-worker.js','/intake.js':'intake.js','/intake.css':'intake.css','/invoice.js':'invoice.js','/value.js':'value.js','/recovery.js':'recovery.js','/recovery.css':'recovery.css'}.get(path)
+            name={'/product':'product.html','/product.html':'product.html','/for-practices':'for-practices.html','/for-practices.html':'for-practices.html','/how-it-works':'how-it-works.html','/how-it-works.html':'how-it-works.html','/security':'security.html','/security.html':'security.html','/contact':'contact.html','/contact.html':'contact.html','/':'home.html','/index.html':'home.html','/home.html':'home.html','/brand.css':'brand.css','/home.css':'home.css','/entry.css':'entry.css','/home-route.js':'home-route.js','/portal-entry.html':'portal-entry.html','/demo.html':'index.html','/app.css':'app.css','/desk.css':'desk.css','/app.js':'app.js','/portal.js':'portal.js','/economics.js':'economics.js','/logo.svg':'logo.svg','/engine-worker.js':'engine-worker.js','/intake.js':'intake.js','/intake.css':'intake.css','/invoice.js':'invoice.js','/value.js':'value.js','/recovery.js':'recovery.js','/recovery.css':'recovery.css'}.get(path)
             if path in ('/fonts/newsreader-latin.woff2','/fonts/ibm-plex-sans-latin.woff2'):
                 name=path[1:]
             if name is None:return self.respond(404,b'{}')
