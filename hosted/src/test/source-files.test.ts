@@ -35,17 +35,21 @@ describe("Private original source retention", () => {
     const original = file();
     await preserveSource(clinic, stage, "cases", original);
     expect(mocks.bucket).toHaveBeenCalledWith("sources");
-    expect(mocks.upload).toHaveBeenCalledWith(`${clinic}/${id}/source.csv`, original, {
+    expect(mocks.upload).toHaveBeenCalledWith(`${clinic}/${id}/source.csv`, expect.any(Blob), {
       upsert: false,
       contentType: "text/csv",
       metadata: {
         original_sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
-        original_filename: "source-alias.csv",
       },
     });
+    const body = mocks.upload.mock.calls[0]![1];
+    expect(body).not.toBeInstanceOf(File);
+    expect(body.size).toBe(3);
+    expect(body.type).toBe("text/csv");
   });
   it("never overwrites existing sources or uploads committed/rejected imports", async () => {
     mocks.upload.mockResolvedValue({ error: { statusCode: "409", message: "exists" } });
+    mocks.download.mockResolvedValue({ data: { arrayBuffer: async () => new Uint8Array([97, 98, 99]).buffer }, error: null });
     expect(
       (await preserveSource(clinic, { ...stage, duplicate: true }, "cases", file())).status,
     ).toBe("already_exists");
@@ -55,6 +59,14 @@ describe("Private original source retention", () => {
       );
     }
     expect(mocks.upload).toHaveBeenCalledTimes(1);
+  });
+  it("fails closed when a conflict has different bytes or cannot be downloaded", async () => {
+    mocks.upload.mockResolvedValue({ error: { statusCode: "409", message: "exists" } });
+    mocks.download.mockResolvedValue({ data: { arrayBuffer: async () => new Uint8Array([120]).buffer }, error: null });
+    await expect(preserveSource(clinic, stage, "cases", file())).rejects.toThrow(/different source/);
+    mocks.download.mockResolvedValue({ data: null, error: { statusCode: "403" } });
+    await expect(preserveSource(clinic, stage, "cases", file())).rejects.toThrow(/could not be verified/);
+    expect(mocks.upload.mock.calls.every(call => call[2].upsert === false)).toBe(true);
   });
   it("propagates access failure as a retry without claiming preservation", async () => {
     mocks.upload.mockResolvedValue({ error: { statusCode: "403", message: "denied" } });

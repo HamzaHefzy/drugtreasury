@@ -36,6 +36,13 @@
       "when": 1793833028610,
       "tag": "0004_clinic_follow_up_tasks",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793833028611,
+      "tag": "0005_financial_intake_privacy",
+      "breakpoints": true
     }
   ]
 }

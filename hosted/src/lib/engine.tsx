@@ -24,6 +24,7 @@ export type EngineOp =
   | "supplier-forecast"
   | "procedure-estimate"
   | "import-quotes"
+  | "clinic-map-preview"
   | "clinic-import-preview"
   | "clinic-financial-review";
 

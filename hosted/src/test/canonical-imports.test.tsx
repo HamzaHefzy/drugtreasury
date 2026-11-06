@@ -45,18 +45,55 @@ vi.mock("@/integrations/supabase/client", () => ({
 import { Route } from "@/routes/_authenticated/app.imports";
 import { Route as ReviewRoute } from "@/routes/_authenticated/app.review.$importId";
 
+function readBlob(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsText(blob);
+  });
+}
 function mount() {
   const Component = Route.options.component as React.ComponentType;
   return render(<Component />);
 }
-function chooseFile() {
-  const file = new File(["original CSV"], "cases.csv", { type: "text/csv" });
-  Object.defineProperty(file, "arrayBuffer", {
-    value: async () => new Uint8Array([1, 2, 3]).buffer,
+async function chooseFile() {
+  const canonicalValidator = mocks.run.getMockImplementation();
+  mocks.run.mockImplementation(async (op, input) => {
+    if (op === "clinic-map-preview" && input.inspect) {
+      const fields = TEMPLATES["cases"]!.split("\n")[0]!.split(",");
+      return { status: "inspected", source_allowed: true, headers: fields, fields,
+        suggestions: fields.map(field => ({ source: field, canonical: field, requires_confirmation: true })),
+        suggested_kind: "cases", diagnostics: [] };
+    }
+    if (op === "clinic-map-preview") {
+      const result = await canonicalValidator!("clinic-import-preview", { kind: "cases", content: "normalized CSV" });
+      return { ...result, normalized_csv: result.status === "validated" ? "normalized CSV" : null };
+    }
+    return canonicalValidator!(op, input);
   });
-  Object.defineProperty(file, "text", { value: async () => "original CSV" });
-  fireEvent.change(screen.getByLabelText("File", { exact: false }), { target: { files: [file] } });
-  fireEvent.submit(screen.getByRole("button", { name: "Check and stage file" }).closest("form")!);
+  const file = new NodeFile([TEMPLATES["cases"]!], "private-local-name.csv", { type: "text/csv" });
+  fireEvent.change(screen.getByLabelText("Choose a CSV or JSON file"), { target: { files: [file] } });
+  expect(mocks.run).not.toHaveBeenCalled();
+  expect(mocks.rpc).not.toHaveBeenCalled();
+  expect(mocks.upload).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Inspect column names locally" }));
+  await screen.findByLabelText("Confirm source type");
+  expect(screen.getByLabelText("Confirm source type")).toHaveValue("");
+  fireEvent.change(screen.getByLabelText("Confirm source type"), { target: { value: "cases" } });
+  fireEvent.click(screen.getByRole("button", { name: "Inspect column names locally" }));
+  await screen.findByLabelText("Column 1: case_id");
+  fireEvent.click(screen.getByLabelText(/I confirm this source type/));
+  fireEvent.click(screen.getByRole("button", { name: "Check file locally" }));
+  await waitFor(() => expect(screen.queryByText("Checking locally…")).not.toBeInTheDocument());
+  const send = screen.queryByRole("button", { name: "Send file for staged review" });
+  if (send) {
+    expect(send).toBeDisabled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.upload).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByLabelText(/I approve sending/));
+    fireEvent.click(send);
+  }
 }
 beforeEach(() => {
   vi.clearAllMocks();
@@ -105,11 +142,11 @@ describe("Canonical hosted imports", () => {
       error: null,
     });
     mount();
-    chooseFile();
+    await chooseFile();
     await waitFor(() => expect(mocks.navigate).toHaveBeenCalled());
     expect(mocks.run).toHaveBeenCalledWith("clinic-import-preview", {
       kind: "cases",
-      content: "original CSV",
+      content: "normalized CSV",
     });
     expect(mocks.rpc).toHaveBeenCalledWith("stage_financial_import", {
       p_clinic: "11111111-1111-4111-8111-111111111111",
@@ -117,6 +154,15 @@ describe("Canonical hosted imports", () => {
       p_filename: "cases.csv",
       p_content: '[{"case_id":"C-1"}]',
     });
+    expect(mocks.run).toHaveBeenCalledWith("clinic-map-preview", expect.objectContaining({
+      kind: "cases", csv: TEMPLATES["cases"], mapping: expect.objectContaining({ delimiter: ",", date_formats: expect.any(Object) }),
+    }));
+    expect(mocks.upload).toHaveBeenCalledTimes(1);
+    const [path, original, options] = mocks.upload.mock.calls[0]!;
+    expect(path).toBe("11111111-1111-4111-8111-111111111111/22222222-2222-4222-8222-222222222222/source.csv");
+    expect(await readBlob(original)).toBe(TEMPLATES["cases"]);
+    expect(options.upsert).toBe(false);
+    expect(mocks.rpc.mock.calls[0]![1].p_filename).not.toContain("private-local-name");
   });
   it("retains a staged batch and exposes retry instructions after original upload failure", async () => {
     mocks.run.mockResolvedValue({
@@ -136,7 +182,7 @@ describe("Canonical hosted imports", () => {
     });
     mocks.upload.mockResolvedValue({ error: { statusCode: "403", message: "denied" } });
     mount();
-    chooseFile();
+    await chooseFile();
     await screen.findByText(/is staged, but the original file was not preserved/);
     expect(mocks.navigate).not.toHaveBeenCalled();
     expect(mocks.rpc).toHaveBeenCalledTimes(1);
@@ -158,7 +204,7 @@ describe("Canonical hosted imports", () => {
       error: null,
     });
     mount();
-    chooseFile();
+    await chooseFile();
     await screen.findByText(/This canonical batch already exists/);
     expect(mocks.upload).not.toHaveBeenCalled();
     expect(mocks.navigate).not.toHaveBeenCalled();
@@ -171,15 +217,15 @@ describe("Canonical hosted imports", () => {
       canonical_content: null,
     });
     mount();
-    chooseFile();
-    await screen.findByText("Row 2: Use canonical headers");
+    await chooseFile();
+    await screen.findByText("Source row 2: Use canonical headers");
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
   it("disables import while the worker is unavailable", () => {
     mocks.engineStatus = "failed";
     mount();
     expect(
-      (screen.getByRole("button", { name: "Check and stage file" }) as HTMLButtonElement).disabled,
+      (screen.getByLabelText("Choose a CSV or JSON file") as HTMLInputElement).disabled,
     ).toBe(true);
   });
   it("fails closed on worker errors and absent canonical content", async () => {
@@ -325,7 +371,7 @@ describe("Hosted manual financial entry", () => {
     });
     const { form, values } = fillManualQuote();
     expect(
-      (screen.getByLabelText("File", { exact: false }) as HTMLInputElement).files?.length,
+      (screen.getByLabelText("Choose a CSV or JSON file") as HTMLInputElement).files?.length,
     ).toBe(0);
     expect((form as HTMLFormElement).checkValidity()).toBe(true);
     fireEvent.submit(form);
@@ -341,7 +387,7 @@ describe("Hosted manual financial entry", () => {
       "stage_financial_import",
       expect.objectContaining({
         p_kind: "quotes",
-        p_filename: "manual-quotes.csv",
+        p_filename: "quotes.csv",
         p_content: '[{"quote_id":"QUOTE-1"}]',
       }),
     );
@@ -350,7 +396,7 @@ describe("Hosted manual financial entry", () => {
     expect(path).toBe(
       "11111111-1111-4111-8111-111111111111/22222222-2222-4222-8222-222222222222/source.csv",
     );
-    expect(await original.text()).toBe(expected);
+    expect(await readBlob(original)).toBe(expected);
     expect(options.upsert).toBe(false);
   });
   it("keeps blocked manual values editable and never stages or stores them", async () => {

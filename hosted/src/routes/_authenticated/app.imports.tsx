@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { KIND_LABEL, MAX_SOURCE_BYTES, TEMPLATES, useWorkspace } from "@/lib/workspace";
 import { useEngine } from "@/lib/engine";
@@ -10,6 +10,7 @@ import {
   type ImportPreview,
   type StageResult,
 } from "@/lib/financial-imports";
+import { GuidedUpload } from "@/components/guided-upload";
 import { ManualFinancialEntry } from "@/components/manual-financial-entry";
 import { preserveSource } from "@/lib/source-files";
 import { Alert, Field, STATUS_CLS, WsButton, WsHeading, fmtDate } from "@/components/workspace-ui";
@@ -33,13 +34,19 @@ export const Route = createFileRoute("/_authenticated/app/imports")({
 });
 
 function Imports() {
+  const { clinic, userId } = useWorkspace();
+  return <ClinicImports key={`${userId}:${clinic?.id ?? "none"}`} />;
+}
+
+function ClinicImports() {
+  const mounted = useRef(true);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const { clinic } = useWorkspace();
   const engine = useEngine();
   const [validation, setValidation] = useState<Diagnostic[]>([]);
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [kind, setKind] = useState("cases");
-  const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<StageResult | null>(null);
@@ -71,13 +78,7 @@ function Imports() {
       </p>
     );
 
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    if (!file) return;
-    await stageSource(kind, file);
-  }
-
-  async function stageSource(sourceKind: string, sourceFile: File) {
+  async function stageSource(sourceKind: string, sourceFile: File, normalizedContent?: string) {
     if (!clinic || busy || engine.status !== "ready") return;
     setError(null);
     setResult(null);
@@ -86,7 +87,7 @@ function Imports() {
       return setError("This file is larger than 1 MiB. Split it and import each part.");
     setBusy(true);
     try {
-      const text = await sourceFile.text();
+      const text = normalizedContent ?? await sourceFile.text();
       const preview = await prepareFinancialImport(
         (input) => engine.run<ImportPreview>("clinic-import-preview", input),
         sourceKind,
@@ -97,10 +98,11 @@ function Imports() {
         setError("This file needs corrections before it can be staged.");
         return;
       }
+      if (!mounted.current) return;
       const { data, error } = await supabase.rpc("stage_financial_import", {
         p_clinic: clinic.id,
         p_kind: sourceKind,
-        p_filename: sourceFile.name.slice(0, 200),
+        p_filename: `${sourceKind}.${["cases", "quotes", "outcomes"].includes(sourceKind) ? "csv" : "json"}`,
         p_content: preview.canonical_content,
       });
       if (error) throw error;
@@ -117,6 +119,7 @@ function Imports() {
             );
             return;
           }
+          if (!mounted.current) return;
           await navigate({ to: "/app/review/$importId", params: { importId: r.import_id } });
         } catch (sourceError) {
           setError(
@@ -134,44 +137,16 @@ function Imports() {
   return (
     <div>
       <WsHeading eyebrow={clinic.name} title="Imports">
-        Enter one financial record or choose a file, review the staged records, then commit the batch to your clinic. Validation
+        Choose a file and check it locally before approving transmission, or enter one financial record below. Review the staged records before committing the batch to your clinic. Validation
         checks the supplied evidence; it does not verify the original source. Original file bytes
         are uploaded separately to private clinic storage before review. If that upload fails, the
         staged import remains available for retry; nothing is committed automatically.
       </WsHeading>
       <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
-        <form onSubmit={submit} className="space-y-5">
-          <Field label="Source type">
-            <select className="field" value={kind} onChange={(e) => setKind(e.target.value)}>
-              {Object.entries(KIND_LABEL).map(([k, l]) => (
-                <option key={k} value={k}>
-                  {l}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Field
-            label="File"
-            hint="Up to 1 MiB. CSV: exact canonical headers with standard quoted fields supported. JSON: one evidence request object; every amount is a decimal string. No patient identifiers."
-          >
-            <input
-              className="field"
-              type="file"
-              required
-              accept={
-                ["cases", "quotes", "outcomes"].includes(kind)
-                  ? ".csv,text/csv"
-                  : ".json,application/json"
-              }
-              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            />
-          </Field>
-          <WsButton type="submit" disabled={busy || !file || engine.status !== "ready"}>
-            {busy ? "Checking…" : "Check and stage file"}
-          </WsButton>
-        </form>
-        <details className="rounded-md border border-rule bg-ledger p-4 text-sm" open>
-          <summary className="cursor-pointer font-medium">Format for {KIND_LABEL[kind]}</summary>
+        <GuidedUpload disabled={busy || engine.status !== "ready"} run={(op, input) => engine.run(op, input)} onStage={stageSource} />
+        <details className="self-start rounded-md border border-rule bg-ledger p-4 text-sm">
+          <summary className="cursor-pointer font-medium">Supported file formats and synthetic examples</summary>
+          <div className="mt-4"><Field label="Format reference"><select className="field" value={kind} onChange={e => setKind(e.target.value)}>{Object.entries(KIND_LABEL).map(([key,label]) => <option key={key} value={key}>{label}</option>)}</select></Field></div>
           <pre className="mt-3 overflow-x-auto whitespace-pre text-xs">{TEMPLATES[kind]}</pre>
           <p className="mt-3 text-xs text-muted-foreground">
             These are synthetic examples, not your clinic records. IDs are your own opaque

@@ -11,6 +11,53 @@ from .intake import CASE_FIELDS, QUOTE_FIELDS, OUTCOME_FIELDS
 FIELDS = {'cases': CASE_FIELDS, 'quotes': QUOTE_FIELDS, 'outcomes': OUTCOME_FIELDS}
 DATE_FORMATS = {'%Y-%m-%d', '%m/%d/%Y', '%d/%m/%Y', '%Y%m%d'}
 MAX_ROWS = 5000
+ALIASES = {'case_id': {'caseid', 'case id', 'id'}, 'quote_id': {'quoteid', 'quote id'},
+           'ndc': {'ndc11', 'ndc code'}, 'supplier': {'supplier name', 'vendor'}}
+
+
+def _source_headers(header):
+    if not header or any(not h.strip() for h in header) or len(set(header)) != len(header):
+        raise ValueError('Source header must contain unique nonempty column names')
+    allowed = {f for fields in FIELDS.values() for f in fields}
+    allowed.update(alias for aliases in ALIASES.values() for alias in aliases)
+    if any(h.strip().lower() not in allowed for h in header):
+        raise ValueError('Source contains unsupported columns. Remove patient identifiers, notes and all other unsupported columns from the source file before continuing; ignoring or mapping them does not make the original safe to upload')
+
+
+def inspect_clinic_csv(request):
+    """Inspect headers locally; never return source data cells or persist content.
+
+    Recognized headers are an input allowlist, not proof of deidentification.
+    """
+    output = dict(status='blocked', can_import=False, source_allowed=False,
+                  headers=[], fields=[], suggestions=[], suggested_kind=None, diagnostics=[])
+    try:
+        if not isinstance(request, dict) or not {'csv', 'inspect'} <= set(request) or set(request) - {'csv', 'inspect', 'kind', 'delimiter'} or request['inspect'] is not True:
+            raise ValueError('Supply csv, inspect:true and optional kind and delimiter')
+        content, delimiter, kind = request['csv'], request.get('delimiter', ','), request.get('kind')
+        if not isinstance(content, str) or len(content.encode('utf-8')) > MAX_BYTES:
+            raise ValueError('CSV must be valid UTF-8 text of at most 1 MiB')
+        if delimiter not in (',', '\t', ';', '|'):
+            raise ValueError('Choose comma, tab, semicolon or pipe delimiter explicitly')
+        if kind is not None and (not isinstance(kind, str) or kind not in FIELDS):
+            raise ValueError('Choose cases, quotes or outcomes')
+        reader = csv.reader(io.StringIO(content.removeprefix('\ufeff'), newline=''), delimiter=delimiter, strict=True)
+        header = next(reader, [])
+        _source_headers(header)
+        output['headers'] = header
+        # Recommend only a unique best header match; users must confirm the kind.
+        matches = {k: suggest_columns(k, header) for k in FIELDS}
+        scores = {k: len(v) for k, v in matches.items()}
+        best = max(scores.values())
+        winners = [k for k, score in scores.items() if score == best]
+        suggested = winners[0] if best and len(winners) == 1 else None
+        selected = kind or suggested
+        output.update(status='inspected', source_allowed=True, suggested_kind=suggested,
+                      fields=list(FIELDS[selected]) if selected else [],
+                      suggestions=matches[selected] if selected else [])
+    except (ValueError, TypeError, UnicodeError, csv.Error):
+        output['diagnostics'].append({'row': 0, 'message': 'Check the file format and delimiter. Use only recognized financial columns; remove patient identifiers, notes and unsupported columns from the source before uploading. Header checks do not establish deidentification.'})
+    return output
 
 
 def _hash(value):
@@ -29,8 +76,7 @@ def suggest_columns(kind, headers):
     """Return review-only exact aliases; ambiguous targets receive no suggestion."""
     if kind not in FIELDS or not isinstance(headers, list) or any(not isinstance(h, str) for h in headers):
         return []
-    aliases = {'case_id': {'caseid', 'case id'}, 'quote_id': {'quoteid', 'quote id'},
-               'ndc': {'ndc11', 'ndc code'}, 'supplier': {'supplier name', 'vendor'}}
+    aliases = ALIASES
     candidates = []
     for header in headers:
         key = header.strip().lower()
@@ -48,6 +94,8 @@ def preview_clinic_csv(request):
     Diagnostic rows are physical source lines at the end of each CSV record.
     Neither diagnostics nor lineage contain source cell values.
     """
+    if isinstance(request, dict) and request.get('inspect') is True:
+        return inspect_clinic_csv(request)
     output = {'can_import': False, 'status': 'blocked', 'rows': [], 'normalized_csv': None,
               'source_sha256': None, 'mapping_sha256': None, 'normalized_sha256': None,
               'row_count': 0, 'diagnostics': [], 'lineage': [], 'mapping_preview': []}
@@ -96,8 +144,7 @@ def preview_clinic_csv(request):
             'constants': constants, 'ignored_columns': sorted(ignored), 'date_formats': dates}, sort_keys=True, ensure_ascii=True))
         reader = csv.reader(io.StringIO(content.removeprefix('\ufeff'), newline=''), delimiter=delimiter, strict=True)
         header = next(reader, [])
-        if not header or any(not h.strip() for h in header) or len(set(header)) != len(header):
-            raise ValueError('Source header must contain unique nonempty column names')
+        _source_headers(header)
         if set(columns) & set(ignored) or set(columns) | set(ignored) != set(header):
             raise ValueError('Explicitly map or ignore every source column exactly once; remove unknown mapping columns')
         output['mapping_preview'] = [{'canonical': f, 'source_column': next((h for h, target in columns.items() if target == f), None),

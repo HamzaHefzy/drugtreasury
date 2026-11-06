@@ -24,6 +24,15 @@ class DemoTest(unittest.TestCase):
     def post(self,path,data):
         request=Request(self.base+path,json.dumps(data).encode(),{'Content-Type':'application/json'})
         return json.load(urlopen(request))
+    def test_mapping_inspection_uses_same_python_contract(self):
+        from drugtreasury.clinic_mapping import preview_clinic_csv
+        request = {'csv': (Path(__file__).resolve().parents[1] / 'fixtures/pilot_quotes.csv').read_text(), 'inspect': True}
+        result = self.post('/api/clinic-map-preview', request)
+        self.assertEqual(result, preview_clinic_csv(request))
+        self.assertEqual(result['suggested_kind'], 'quotes')
+        request['csv'] = 'case_id,patient_name\nC1,PRIVATE\n'
+        self.assertFalse(self.post('/api/clinic-map-preview', request)['source_allowed'])
+
     def test_live_price_change_and_unsafe_fallback(self):
         case=demo_context()['cases'][0]['case']
         initial=self.post('/api/evaluate',case)

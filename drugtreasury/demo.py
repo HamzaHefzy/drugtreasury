@@ -18,6 +18,7 @@ from .procedure import estimate as procedure_estimate
 from .algorithm import evaluate, VERSION
 from .portfolio import plan_portfolio
 from .core import Ledger
+from .clinic_mapping import preview_clinic_csv
 from .opportunities import review_batch
 from .pilot import stock_position, reconcile_purchase, reconcile_payment, import_quotes, plan_purchase_batch
 
@@ -149,7 +150,8 @@ def create_demo_server(port=8765):
                 length=int(self.headers.get('Content-Length','0'))
                 if length<1 or length>100000:return self.respond(413,b'{}')
                 data=json.loads(self.rfile.read(length))
-                if self.path=='/api/underpayment-review':result=review_underpayments(data)
+                if self.path=='/api/clinic-map-preview':result=preview_clinic_csv(data)
+                elif self.path=='/api/underpayment-review':result=review_underpayments(data)
                 elif self.path=='/api/rebate-review':result=evaluate_rebates(data)
                 elif self.path=='/api/export-preview':result=preview_export(data)
                 elif self.path=='/api/invoice-check':result=check_invoice(data)
