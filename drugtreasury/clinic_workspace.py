@@ -157,12 +157,19 @@ class Workspace:
         if not isinstance(payload,dict) or set(payload)!={'kind','filename','content'}:raise ValueError('Provide kind, filename and content')
         name=payload['filename']
         if not isinstance(name,str) or not 1<=len(name)<=160 or '/' in name or '\\' in name or any(ord(c)<32 for c in name):raise ValueError('Use a plain filename')
+        if not isinstance(payload['kind'],str) or payload['kind'] not in ('cases','quotes','outcomes','underpayments','rebates','invoice'):
+            raise ValueError('Choose a supported import kind')
         if not isinstance(payload['content'],str):raise ValueError('Upload content must be UTF-8 text')
         result=validate_import(payload['kind'],payload['content'])
-        existing=self.db.execute('SELECT * FROM clinic_imports WHERE clinic_id=? AND kind=? AND source_sha256=?',(clinic,payload['kind'],result['source_sha256'])).fetchone()
-        if existing:return self.import_view(existing,True)
+        if result['source_sha256'] is None:
+            raise ValueError('Upload must contain valid UTF-8 text')
         identity=secrets.token_hex(16)
         with self.db:
+            # Serialize lookup and insertion so concurrent retries return the same
+            # staged import rather than failing its uniqueness constraint.
+            self.db.execute('BEGIN IMMEDIATE')
+            existing=self.db.execute('SELECT * FROM clinic_imports WHERE clinic_id=? AND kind=? AND source_sha256=?',(clinic,payload['kind'],result['source_sha256'])).fetchone()
+            if existing:return self.import_view(existing,True)
             self.db.execute('INSERT INTO clinic_imports VALUES(?,?,?,?,?,?,?,?,?)',(identity,clinic,payload['kind'],name,now(),result['status'],result['source_sha256'],payload['content'],json.dumps(result,allow_nan=False)))
             self.event(user,clinic,'import_previewed',identity)
         return self.get_import(user,clinic,identity)

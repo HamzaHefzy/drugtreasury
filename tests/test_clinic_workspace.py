@@ -1,6 +1,8 @@
 import json
 import sqlite3
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
 import unittest
 from pathlib import Path
 
@@ -50,6 +52,51 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(overview['record_counts'],{'cases':3,'quotes':6,'outcomes':3})
         self.assertEqual(overview['reviews'][0]['review_id'],review['review_id'])
         self.assertEqual(len(overview['imports']),3)
+
+    def test_concurrent_preview_retries_return_one_import_and_event(self):
+        ready = threading.Barrier(3)
+        start = threading.Event()
+        attempted = [threading.Event(), threading.Event()]
+        payload = {'kind':'cases', 'filename':'cases.csv',
+                   'content':(FIXTURES/'pilot_cases.csv').read_text()}
+
+        def preview(index):
+            book = Workspace(self.path)
+            try:
+                book.db.set_trace_callback(lambda sql: attempted[index].set()
+                                           if sql.startswith('BEGIN') else None)
+                ready.wait(timeout=5)
+                if not start.wait(timeout=5):
+                    raise TimeoutError('Preview never started')
+                return book.preview(self.users[0], self.clinic, payload)
+            finally:
+                book.close()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [pool.submit(preview, i) for i in range(2)]
+            ready.wait(timeout=5)
+            # Both writers must reach their transaction while a third connection
+            # holds the write lock. Before the fix both had read "absent" here.
+            self.book.db.execute('BEGIN IMMEDIATE')
+            try:
+                start.set()
+                for event in attempted:
+                    self.assertTrue(event.wait(timeout=5))
+            finally:
+                self.book.db.rollback()
+            results = [future.result(timeout=5) for future in futures]
+        self.assertEqual(results[0], results[1])
+        self.assertEqual(self.book.db.execute('SELECT count(*) FROM clinic_imports').fetchone()[0], 1)
+        self.assertEqual(self.book.db.execute("SELECT count(*) FROM clinic_events WHERE action='import_previewed'").fetchone()[0], 1)
+
+    def test_malformed_preview_is_rejected_before_storage(self):
+        for kind, content in [([], 'x'), ({}, 'x'), ('unsupported', 'x'),
+                              ('cases', '\ud800')]:
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                self.book.preview(self.users[0], self.clinic,
+                                  {'kind':kind, 'filename':'cases.csv', 'content':content})
+        self.assertEqual(self.book.overview(self.users[0],self.clinic)['imports'], [])
+        self.assertFalse(self.book.db.in_transaction)
 
     def test_duplicate_batch_rolls_back_all_new_records(self):
         content = (FIXTURES/'pilot_cases.csv').read_text()
