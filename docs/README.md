@@ -11,7 +11,7 @@ Start with [engineer onboarding](ENGINEER_START_HERE.md), [system boundaries](SY
 ## Clinic workflows
 
 - [Data entry](CLINIC_DATA_ENTRY.md), [import formats](CLINIC_IMPORT_GUIDE.md), [CSV mapping](../EXPORT_ADAPTER.md)
-- [Saved financial reviews](HOSTED_FINANCIAL_REVIEWS.md), [local work queue](CLINIC_WORK_QUEUE.md)
+- [Saved financial reviews](HOSTED_FINANCIAL_REVIEWS.md), [hosted action queue](HOSTED_ACTION_QUEUE.md), [local work queue](CLINIC_WORK_QUEUE.md)
 - [Supplier and procedure economics](../SUPPLIER_PROCEDURE.md), [invoice review](../INVOICE_VARIANCE.md), [funded purchasing](../FUNDED_PLANNING.md)
 - [Evidence registry](../EVIDENCE_BOOK.md), [capacity planner](CLINIC_OPERATIONS_PLANNER.md), [CMS import](CMS_IMPORTS.md)
 
