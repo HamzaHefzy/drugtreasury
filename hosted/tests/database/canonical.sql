@@ -5,7 +5,21 @@ begin;
 \o /dev/null
 create function pg_temp.assert_true(ok boolean,message text) returns void language plpgsql as $$
 begin if ok is distinct from true then raise exception 'ASSERTION FAILED: %',message; end if; end $$;
+create function pg_temp.commit_with_source(iid uuid) returns jsonb language plpgsql as $$
+declare imp public.financial_imports%rowtype; path text;
+begin
+  select * into imp from public.financial_imports where id=iid;
+  if found and imp.status='staged' then
+    path:=imp.clinic_id::text||'/'||iid::text||'/source.'||case when imp.kind in ('cases','quotes','outcomes') then 'csv' else 'json' end;
+    if not exists(select 1 from storage.objects where bucket_id='sources' and name=path) then
+      insert into storage.objects(bucket_id,name) values('sources',path);
+    end if;
+  end if;
+  return public.commit_financial_import(iid);
+end $$;
 insert into auth.users(id) values('11111111-1111-4111-8111-111111111111'),('22222222-2222-4222-8222-222222222222');
+-- Simulate an unrelated broad policy: source guards must remain restrictive.
+create policy "QA ambient storage access" on storage.objects for all to authenticated using(true) with check(true);
 set local role authenticated;
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
 select set_config('dt.clinic_a',public.create_clinic('Canonical test A')::text,true);
@@ -23,6 +37,14 @@ declare clinic uuid:=current_setting('dt.clinic_a')::uuid; other uuid:=current_s
   staged jsonb; again jsonb; committed jsonb; bad jsonb; modified jsonb; rid uuid; kind text; source text; n integer;
 begin
   perform pg_temp.assert_true(not has_function_privilege('authenticated','public.dt_audit(uuid,text,jsonb)','execute'),'audit helper not browser callable');
+  staged:=public.stage_import(clinic,'cases','legacy.csv',E'case_id,ndc,hcpcs,package_units,units_per_administration,payer_allowed_per_unit,service_date\nLEGACY,00000111122,J0000,10,10,100,2026-10-01\n');
+  perform pg_temp.assert_true(staged->>'status'='staged','legacy fixture stages');
+  begin perform public.commit_import((staged->>'import_id')::uuid); raise exception 'Legacy missing source accepted';
+    exception when object_not_in_prerequisite_state then null; end;
+  perform pg_temp.assert_true((select count(*) from public.cases)=0,'legacy missing source rolls back records');
+  insert into storage.objects(bucket_id,name) values('sources',clinic::text||'/'||(staged->>'import_id')||'/source.csv');
+  perform pg_temp.assert_true(public.commit_import((staged->>'import_id')::uuid)->>'status'='committed','legacy commits after retention');
+
   perform pg_temp.assert_true(not has_function_privilege('service_role','public.dt_financial_object(jsonb,text,boolean)','execute'),'default service helper execute revoked');
   perform pg_temp.assert_true(not has_function_privilege('authenticated','public.dt_financial_json_guard(json,integer)','execute'),'JSON helper execute revoked');
   perform pg_temp.assert_true(not has_table_privilege('authenticated','public.financial_records','INSERT'),'no direct canonical writes');
@@ -37,60 +59,73 @@ begin
   perform pg_temp.assert_true((select source_text=current_setting('dt.fixture_cases') and source_sha256=encode(sha256(convert_to(source_text,'UTF8')),'hex') and normalized_sha256=encode(sha256(convert_to(normalized_payload::text,'UTF8')),'hex') from public.financial_imports where id=(staged->>'import_id')::uuid),'server source and normalized provenance hashes');
   again:=public.stage_financial_import(clinic,'cases','alias.json',(current_setting('dt.fixture_cases')::jsonb)::text);
   perform pg_temp.assert_true(again->>'import_id'=staged->>'import_id' and (again->>'duplicate')::boolean,'normalized whitespace/key-order alias dedup');
-  perform pg_temp.assert_true(public.can_upload_source(clinic::text||'/'||(staged->>'import_id')||'/cases.json'),'canonical staged private upload');
-  perform pg_temp.assert_true(not public.can_upload_source(other::text||'/'||(staged->>'import_id')||'/cases.json'),'private upload clinic isolation');
+  perform pg_temp.assert_true(public.can_upload_source(clinic::text||'/'||(staged->>'import_id')||'/source.csv'),'canonical staged private upload');
+  perform pg_temp.assert_true(not public.can_upload_source(other::text||'/'||(staged->>'import_id')||'/source.csv'),'private upload clinic isolation');
   perform pg_temp.assert_true(not public.can_upload_source('not-a-uuid/bad/file'),'invalid storage path safely denied');
-  committed:=public.commit_financial_import((staged->>'import_id')::uuid);
+  -- Direct RPC cannot bypass retention; failure leaves the batch retryable and atomic.
+  begin
+    perform public.commit_financial_import((staged->>'import_id')::uuid);
+    raise exception 'Missing source accepted';
+  exception when object_not_in_prerequisite_state then null; end;
+  perform pg_temp.assert_true((select status='staged' from public.financial_imports where id=(staged->>'import_id')::uuid),'missing source remains retryable');
+  perform pg_temp.assert_true((select count(*) from public.financial_records)=0,'missing source rolls back canonical inserts');
+  perform pg_temp.assert_true(not public.can_upload_source(clinic::text||'/'||(staged->>'import_id')||'/extra/source.csv'),'extra path denied');
+  perform pg_temp.assert_true(not public.can_upload_source(clinic::text||'/'||(staged->>'import_id')||'/source.json'),'wrong extension denied');
+  committed:=pg_temp.commit_with_source((staged->>'import_id')::uuid);
   perform pg_temp.assert_true(committed->>'status'='committed','canonical case fixture commits');
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)=committed,'commit idempotence');
-  perform pg_temp.assert_true(not public.can_upload_source(clinic::text||'/'||(staged->>'import_id')||'/cases.json'),'committed source cannot upload');
-  perform pg_temp.assert_true(public.can_read_source(clinic::text||'/'||(staged->>'import_id')||'/cases.json'),'committed source readable by member');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)=committed,'commit idempotence');
+  perform pg_temp.assert_true(not public.can_upload_source(clinic::text||'/'||(staged->>'import_id')||'/source.csv'),'committed source cannot upload');
+  perform pg_temp.assert_true(public.can_read_source(clinic::text||'/'||(staged->>'import_id')||'/source.csv'),'committed source readable by member');
+  delete from storage.objects where bucket_id='sources' and name=clinic::text||'/'||(staged->>'import_id')||'/source.csv';
+  update storage.objects set name=name||'.tampered' where bucket_id='sources' and name=clinic::text||'/'||(staged->>'import_id')||'/source.csv';
+  perform pg_temp.assert_true(exists(select 1 from storage.objects where bucket_id='sources' and name=clinic::text||'/'||(staged->>'import_id')||'/source.csv'),'retained source cannot be deleted or renamed');
+
   foreach kind in array array['quotes','outcomes','invoice','underpayments','rebates'] loop
     source:=current_setting('dt.fixture_'||kind);
     staged:=public.stage_financial_import(clinic,kind,kind||'.json',source);
     perform pg_temp.assert_true(staged->>'status'='staged',kind||' canonical fixture stages: '||staged::text);
-    committed:=public.commit_financial_import((staged->>'import_id')::uuid);
+    committed:=pg_temp.commit_with_source((staged->>'import_id')::uuid);
     perform pg_temp.assert_true(committed->>'status'='committed',kind||' canonical fixture commits: '||committed::text);
   end loop;
   perform pg_temp.assert_true((select count(*) from public.financial_records fr where fr.kind='quotes' and payload->>'quote_id'='A')>1,'same quote ID accepted for different cases');
   -- New first row followed by an existing key must roll the whole batch back.
   modified:=jsonb_set(current_setting('dt.fixture_cases')::jsonb->0,'{case_id}','"ROLLBACK-NEW"');
   staged:=public.stage_financial_import(clinic,'cases','rollback.json',jsonb_build_array(modified,current_setting('dt.fixture_cases')::jsonb->0)::text);
-  committed:=public.commit_financial_import((staged->>'import_id')::uuid);
+  committed:=pg_temp.commit_with_source((staged->>'import_id')::uuid);
   perform pg_temp.assert_true(committed->>'status'='rejected','duplicate batch rejected');
   perform pg_temp.assert_true(not exists(select 1 from public.financial_records where record_key='ROLLBACK-NEW'),'batch first insert rolled back');
   -- Repeated keys within one new batch also roll back atomically.
   staged:=public.stage_financial_import(clinic,'cases','repeated-new.json',jsonb_build_array(modified,modified)::text);
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)->>'status'='rejected','within-batch duplicate rejected');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)->>'status'='rejected','within-batch duplicate rejected');
   perform pg_temp.assert_true(not exists(select 1 from public.financial_records where record_key='ROLLBACK-NEW'),'within-batch duplicate leaves nothing');
   -- New synthetic cases allow independent outcome chronology failures.
   modified:=jsonb_set(current_setting('dt.fixture_cases')::jsonb->0,'{case_id}','"OUTCOME-TIMING"');
   staged:=public.stage_financial_import(clinic,'cases','timing-case.json',jsonb_build_array(modified)::text);
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)->>'status'='committed','timing case committed');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)->>'status'='committed','timing case committed');
   modified:=jsonb_set(current_setting('dt.fixture_quotes')::jsonb->0,'{case_id}','"OUTCOME-TIMING"');
   modified:=jsonb_set(modified,'{quoted_date}','"2026-10-06"');
   staged:=public.stage_financial_import(clinic,'quotes','timing-quote.json',jsonb_build_array(modified)::text);
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)->>'status'='committed','future-known quote retained as structurally valid evidence');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)->>'status'='committed','future-known quote retained as structurally valid evidence');
   modified:=jsonb_set(current_setting('dt.fixture_outcomes')::jsonb->0,'{case_id}','"OUTCOME-TIMING"');
   staged:=public.stage_financial_import(clinic,'outcomes','unknown-at-decision.json',jsonb_build_array(modified)::text);
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)->>'status'='rejected','completed outcome must use quote known at decision');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)->>'status'='rejected','completed outcome must use quote known at decision');
   modified:=jsonb_set(modified,'{outcome_date}','"2026-10-14"');
   modified:=jsonb_set(modified,'{collections_complete}','false');
   staged:=public.stage_financial_import(clinic,'outcomes','before-service.json',jsonb_build_array(modified)::text);
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)->>'status'='rejected','outcome must not precede service even if incomplete');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)->>'status'='rejected','outcome must not precede service even if incomplete');
   modified:=jsonb_set(modified,'{outcome_date}','"2026-11-01"');
   modified:=jsonb_set(modified,'{observed_quote_id}','"UNKNOWN"');
   staged:=public.stage_financial_import(clinic,'outcomes','missing-observed-quote.json',jsonb_build_array(modified)::text);
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)->>'status'='rejected','outcome requires exact observed quote');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)->>'status'='rejected','outcome requires exact observed quote');
   -- NDC mismatch and missing relationship are checked at commit, not waved through.
   modified:=jsonb_set(current_setting('dt.fixture_quotes')::jsonb->0,'{quote_id}','"NDC-MISMATCH"');
   modified:=jsonb_set(modified,'{ndc}','"99999999999"');
   staged:=public.stage_financial_import(clinic,'quotes','ndc.json',jsonb_build_array(modified)::text);
   perform pg_temp.assert_true(staged->>'status'='staged','valid shape stages before relationship check');
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)->>'status'='rejected','NDC mismatch rejected');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)->>'status'='rejected','NDC mismatch rejected');
   modified:=jsonb_set(current_setting('dt.fixture_quotes')::jsonb->0,'{case_id}','"MISSING-CASE"');
   staged:=public.stage_financial_import(clinic,'quotes','missing.json',jsonb_build_array(modified)::text);
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)->>'status'='rejected','missing case rejected');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)->>'status'='rejected','missing case rejected');
   -- Recursive duplicate keys must not be erased by jsonb.
   bad:=public.stage_financial_import(clinic,'underpayments','duplicate.json','{"as_of":"2026-11-01","evidence_type":"synthetic","lines":[{"contract":{"units":"1","units":"2"}}]}');
   perform pg_temp.assert_true(bad->>'status'='rejected','recursive duplicate keys rejected');
@@ -129,14 +164,15 @@ select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222'
 do $$
 declare staged jsonb; cid uuid:=current_setting('dt.clinic_b')::uuid;
 begin
+  perform pg_temp.assert_true((select count(*) from storage.objects where bucket_id='sources')=0,'Storage RLS hides other clinic even with ambient policy');
   perform pg_temp.assert_true((select count(*) from public.financial_records)=0,'RLS records hide other clinic');
   perform pg_temp.assert_true((select count(*) from public.financial_imports)=0,'RLS imports hide other clinic');
   perform pg_temp.assert_true((select count(*) from public.financial_reviews)=0,'RLS reviews hide other clinic');
-  begin perform public.commit_financial_import(current_setting('dt.cases_import')::uuid); raise exception 'Cross-clinic commit allowed'; exception when insufficient_privilege then null; end;
+  begin perform pg_temp.commit_with_source(current_setting('dt.cases_import')::uuid); raise exception 'Cross-clinic commit allowed'; exception when insufficient_privilege then null; end;
   begin perform public.save_financial_review(cid,'{}','test-engine',repeat('a',64),repeat('b',64),array[current_setting('dt.cases_import')::uuid]); raise exception 'Cross-clinic source allowed'; exception when insufficient_privilege then null; end;
-  perform pg_temp.assert_true(not public.can_read_source(current_setting('dt.clinic_a')||'/'||current_setting('dt.cases_import')||'/cases.json'),'private storage cross-clinic read denied');
+  perform pg_temp.assert_true(not public.can_read_source(current_setting('dt.clinic_a')||'/'||current_setting('dt.cases_import')||'/source.csv'),'private storage cross-clinic read denied');
   staged:=public.stage_financial_import(cid,'cases','same-keys.json',current_setting('dt.fixture_cases'));
-  perform pg_temp.assert_true(public.commit_financial_import((staged->>'import_id')::uuid)->>'status'='committed','same canonical keys isolated between clinics');
+  perform pg_temp.assert_true(pg_temp.commit_with_source((staged->>'import_id')::uuid)->>'status'='committed','same canonical keys isolated between clinics');
 end $$;
 reset role;
 rollback;
