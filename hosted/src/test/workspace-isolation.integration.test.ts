@@ -21,6 +21,7 @@ let a: SupabaseClient;
 let b: SupabaseClient;
 const userIds: string[] = [];
 const clinicIds: string[] = [];
+const sourcePaths: string[] = [];
 
 async function account(tag: string) {
   const email = `dt-test-${tag}-${run}@example.test`;
@@ -36,7 +37,14 @@ async function account(tag: string) {
 async function stage(c: SupabaseClient, clinic: string, kind: string, content: string, filename = "f") {
   const { data, error } = await c.rpc("stage_import", { p_clinic: clinic, p_kind: kind, p_filename: filename, p_content: content });
   if (error) throw error;
-  return data as { import_id: string; status: string; duplicate: boolean; errors: string[] };
+  const staged = data as { import_id: string; status: string; duplicate: boolean; errors: string[] };
+  if (staged.status === "staged" && !staged.duplicate) {
+    const path = `${clinic}/${staged.import_id}/source.${["cases", "quotes"].includes(kind) ? "csv" : "json"}`;
+    const uploaded = await c.storage.from("sources").upload(path, content, { contentType: ["cases", "quotes"].includes(kind) ? "text/csv" : "application/json" });
+    if (uploaded.error) throw uploaded.error;
+    sourcePaths.push(path);
+  }
+  return staged;
 }
 
 describe.skipIf(!live)("clinic workspace on the live backend", () => {
@@ -55,6 +63,7 @@ describe.skipIf(!live)("clinic workspace on the live backend", () => {
 
   afterAll(async () => {
     if (!admin) return;
+    if (sourcePaths.length) await admin.storage.from("sources").remove(sourcePaths);
     for (const id of clinicIds) {
       await admin.from("financial_documents").delete().eq("clinic_id", id);
       await admin.from("quotes").delete().eq("clinic_id", id);

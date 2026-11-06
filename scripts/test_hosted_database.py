@@ -23,6 +23,7 @@ MIGRATIONS = (
     "0000_clinic_workspace.sql",
     "0001_internal_privileges.sql",
     "0002_canonical_financial_records.sql",
+    "0003_retained_import_sources.sql",
 )
 FIXTURES = {
     "cases": "pilot_cases.csv",
