@@ -4,14 +4,16 @@
 
 Financial operations for infusion practices. **Pilot software.**
 
-The DrugTreasury backend provides deterministic drug economics, effective-dated CMS reference data, and a balanced financial subledger. Includes an interactive browser demo, a local authenticated API, effective-dated payer contracts and a shared purchasing planner. Python 3.11+; the deterministic backend uses the standard library. The optional ML challenger uses scikit-learn.
+The DrugTreasury backend provides deterministic drug economics, effective-dated CMS reference data, and a balanced financial subledger. Includes an interactive browser demo, a local authenticated API, effective-dated payer contracts and a shared purchasing planner. Python 3.11+; the deterministic backend uses the standard library. The optional probabilistic ML research uses scikit-learn. A bounded ready-appointment planner adds chair/time/staff-capacity analysis; it is a review proposal, not a complete clinic operating system.
 
 ## Choose the right workspace
 
 - **Company website and fictional demo:** [DrugTreasury](https://drugtreasury-marginguard.hz321.chatgpt.site/). Current audience is restricted; a live URL does not establish anonymous access.
-- **Clinic financial records:** use the installed local clinic workspace. [Set up an account](CLINIC_WORKSPACES.md), then [enter one treatment or map a CSV](docs/CLINIC_DATA_ENTRY.md). Names, charts and patient identifiers are not requested.
+- **Clinic financial records:** [hosted pilot sign-in](https://drugtreasury-marginguard.hz321.chatgpt.site/login) or the separately installed [local workspace](CLINIC_WORKSPACES.md). [Entry instructions](docs/CLINIC_DATA_ENTRY.md) distinguish hosted imports/manual entry from local mapping. Start with fictional records while live acceptance remains incomplete; names, charts and patient identifiers are outside the pilot scope.
 - **Follow-through:** [Review work queue](docs/CLINIC_WORK_QUEUE.md) with assignment and evidence history; task closure is not verified recovery.
-- **Predictive model:** [Implemented model and evaluation boundaries](docs/PREDICTIVE_MODEL_SELECTION.md), [prospective frozen trial](docs/ML_PROSPECTIVE_TRIAL.md).
+- **Predictive models:** [Probabilistic model comparison and limits](docs/PROBABILISTIC_QUOTE_RESEARCH.md), [prospective frozen trial](docs/ML_PROSPECTIVE_TRIAL.md).
+- **Operations planning:** [Ready-appointment capacity planner](docs/CLINIC_OPERATIONS_PLANNER.md), with source-backed constraints and honest search limits.
+- **Platform strategy:** [Clinic optimization research, buyer economics and staged roadmap](docs/strategy/clinic-platform/README.md).
 - **New engineer:** [Start here](docs/ENGINEER_START_HERE.md). Hosted release remains gated by [live migration, authentication and integration checks](docs/HOSTED_RELEASE_CHECKLIST.md).
 
 ## Open the live product demo
@@ -37,7 +39,7 @@ Start with a supplier export, review a same-product purchase, then reconcile its
 | Measure cycle value after staff time and fees | Payments → Pilot value | [Pilot scorecard](PILOT_VALUE.md) |
 | Evaluate price, collections, operating cost and cash | Treatment economics | [Procedure and supplier guide](SUPPLIER_PROCEDURE.md) |
 
-[Open the owner-private demo](https://drugtreasury-marginguard.hz321.chatgpt.site/#dashboard) · [Exact clinic data request](CLINIC_MEETING_BRIEF.md) · [Business test](BUSINESS_ASSESSMENT.md) · [Change history](CHANGELOG.md)
+[Open the owner-private demo](https://drugtreasury-marginguard.hz321.chatgpt.site/demo.html#dashboard) · [Exact clinic data request](CLINIC_MEETING_BRIEF.md) · [Business test](BUSINESS_ASSESSMENT.md) · [Change history](CHANGELOG.md)
 
 Track scoped work in [Issues](https://github.com/HamzaHefzy/drugtreasury/issues) and [pull requests](https://github.com/HamzaHefzy/drugtreasury/pulls?q=is%3Apr). The initial foundation is merged; subsequent backend, portal and process work has separate PRs. Real-clinic value remains open in [#3](https://github.com/HamzaHefzy/drugtreasury/issues/3). Read [contribution guidance](CONTRIBUTING.md), [security reporting](SECURITY.md), and [release readiness](docs/RELEASE_READINESS.md) before contributing or making production claims.
 
