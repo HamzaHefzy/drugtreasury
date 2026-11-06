@@ -4,11 +4,11 @@ window.Recovery = (() => {
   const kinds = {
     underpayments: {
       request: "underpayment_request", report: "underpayment_report", op: "underpayment-review",
-      title: "Contract underpayments", description: "Find allowed-amount exceptions worth a closer look.",
+      title: "Contract underpayments", description: "Compare supported contract allowances with final adjudication.",
     },
     rebates: {
       request: "rebate_request", report: "rebate_report", op: "rebate-review",
-      title: "Rebate follow-through", description: "Keep an earned opportunity moving without confusing it with cash.",
+      title: "Rebate review", description: "Compare rebate eligibility, claims, credits and entered receipts.",
     },
   };
   function state(kind) {
@@ -77,7 +77,7 @@ window.Recovery = (() => {
   function underpaymentOutput(s) {
     const report = s.result;
     return `<section class="panel recovery-summary"><div><div class="eyebrow">CONTRACT ALLOWED EXCEPTIONS</div><h2>${money(report.potential_underpayment)}</h2><p>Potential allowed shortfalls after documented corrections.</p></div><div class="recovery-summary-context"><strong>${esc(report.comparable_line_count)} of ${esc(report.line_count)} lines comparable</strong><span>${esc(report.manual_review_count)} need evidence review. No verified collections or realized savings.</span></div></section>
-      <section class="panel recovery-queue"><div class="recovery-section-title"><div><div class="eyebrow">WORK QUEUE</div><h2>Resolve the evidence, then decide.</h2></div><span>As of ${esc(report.as_of)}</span></div>
+      <section class="panel recovery-queue"><div class="recovery-section-title"><div><div class="eyebrow">WORK QUEUE</div><h2>Review source documents</h2></div><span>As of ${esc(report.as_of)}</span></div>
       ${(report.exception_queue || []).map((row) => {
         const original = s.request.lines.find((line) => line.claim_id === row.claim_id && line.line_id === row.line_id);
         const manual = row.status === "manual_review";
@@ -92,13 +92,13 @@ window.Recovery = (() => {
   }
   function rebateOutput(s) {
     const report = s.result, totals = report.totals;
-    return `<section class="panel recovery-summary"><div><div class="eyebrow">SUPPORTED PROGRAM ESTIMATES</div><h2>${money(totals.potential_earned_amount)}</h2><p>Earned potential. No booked accrual, bank receipt or savings claim.</p></div><div class="recovery-summary-context"><strong>${esc(totals.programs_withheld)} program potentials withheld</strong><span>Claimed, issued and received are overlapping lifecycle views. They are never added together.</span></div></section>
-      <section class="panel recovery-lifecycle"><h2>Follow the evidence through.</h2>${pair("Documented claimed amount", money(totals.documented_claimed_amount))}${pair("Documented issued credits", money(totals.documented_issued_amount))}${pair("Entered receipts · bank unconfirmed", money(totals.entered_received_amount))}<p>These are separate views of the same programs, not three sources of incremental value.</p></section>
-      <section class="panel recovery-queue"><div class="recovery-section-title"><div><div class="eyebrow">PROGRAM FOLLOW-THROUGH</div><h2>What needs attention next?</h2></div><span>As of ${esc(report.as_of_date)}</span></div>${report.programs.map((row) => {
+    return `<section class="panel recovery-summary"><div><div class="eyebrow">SUPPORTED PROGRAM ESTIMATES</div><h2>${money(totals.potential_earned_amount)}</h2><p>Earned potential. No booked accrual, bank receipt or savings claim.</p></div><div class="recovery-summary-context"><strong>${esc(totals.programs_withheld)} program potentials withheld</strong><span>Claimed, issued and received overlap; do not add them.</span></div></section>
+      <section class="panel recovery-lifecycle"><h2>Compare program amounts</h2>${pair("Documented claimed amount", money(totals.documented_claimed_amount))}${pair("Documented issued credits", money(totals.documented_issued_amount))}${pair("Entered receipts · bank unconfirmed", money(totals.entered_received_amount))}<p>These amounts describe the same programs, not separate benefits.</p></section>
+      <section class="panel recovery-queue"><div class="recovery-section-title"><div><div class="eyebrow">PROGRAM FOLLOW-THROUGH</div><h2>Next actions</h2></div><span>As of ${esc(report.as_of_date)}</span></div>${report.programs.map((row) => {
         const original = s.request.programs.find((program) => program.rebate_id === row.rebate_id);
         return `<article class="recovery-card"><div class="recovery-card-top"><div><div class="eyebrow">${esc(readable(row.administrative_state))}</div><h3>${esc(row.rebate_id)}</h3><p>${esc(row.context?.site)} · NDC ${esc(row.context?.ndc)}</p></div><div class="recovery-card-amount">${money(row.potential_earned_amount)}<small>${row.potential_earned_amount === null ? "Eligibility or terms unresolved" : "Entered earned potential"}</small></div></div>
           <div class="recovery-deadline">Entered filing date<strong>${esc(row.deadline)}</strong></div>
-          <div class="recovery-next"><b>Next step</b><p>${row.actions?.length ? "Review the source documents for the follow-ups below. This workspace does not file a claim or contact a supplier." : "Retain the program documents and reconcile any later claim, credit and receipt to the same identities."}</p></div>
+          <div class="recovery-next"><b>Next step</b><p>${row.actions?.length ? "Review the actions below. This example does not file claims or contact suppliers." : "Keep source documents and match later claims, credits and receipts to this program."}</p></div>
           ${row.actions?.length ? `<ul class="recovery-list">${row.actions.map((action) => `<li><strong>${esc(readable(action.code))}</strong> — ${esc(action.detail)}</li>`).join("")}</ul>` : ""}
           <details class="recovery-evidence"><summary>Program amounts & original evidence</summary>
             ${pair("Eligible paid packages", esc(row.qualifying_paid_packages ?? "Withheld"))}${pair("Qualifying paid spend", money(row.qualifying_paid_spend))}${pair("Earned potential", money(row.potential_earned_amount))}
@@ -112,7 +112,7 @@ window.Recovery = (() => {
       }).join("")}<div class="source-hash">Checked input SHA-256 ${esc(report.input_sha256)}</div></section>`;
   }
   function output(kind, s) {
-    if (s.dirty || s.pending || !s.result) return `<section class="panel recovery-empty" role="status"><div class="eyebrow">${s.pending ? "CHECKING ENTERED EVIDENCE" : "UNCHECKED DRAFT"}</div><h2>${s.pending ? "Rebuilding this review." : "Recalculate to refresh the queue."}</h2><p>Earlier amounts and exports are withheld while the request is changed or unchecked. Source evidence and unsupported cases are checked by the shared Python engine.</p></section>`;
+    if (s.dirty || s.pending || !s.result) return `<section class="panel recovery-empty" role="status"><div class="eyebrow">${s.pending ? "CHECKING ENTERED EVIDENCE" : "UNCHECKED DRAFT"}</div><h2>${s.pending ? "Checking inputs" : "Run the check again"}</h2><p>Amounts and exports are withheld until changed inputs pass the Python check.</p></section>`;
     return kind === "underpayments" ? underpaymentOutput(s) : rebateOutput(s);
   }
   function page(kind) {
@@ -122,13 +122,13 @@ window.Recovery = (() => {
     if (s.pending) { s.serial++; s.pending = false; s.dirty = true; }
     return `<div class="recovery-workbench">${heading(config.title, config.description, `<button class="btn" data-recovery="export" data-kind="${kind}" ${s.dirty || s.pending ? "disabled" : ""}>Export checked review ↓</button>`)}
       <div class="recovery-example"><b>Synthetic review workspace</b><span>Fictional examples only. No patient records, filing, supplier contact or verified recovery.</span></div>
-      <div class="recovery-layout"><section class="panel recovery-input"><div class="eyebrow">TEST THE EXAMPLE</div><h2>Keep the comparison explicit.</h2><form id="recovery-form" data-kind="${kind}">
+      <div class="recovery-layout"><section class="panel recovery-input"><div class="eyebrow">TEST THE EXAMPLE</div><h2>Edit example inputs</h2><form id="recovery-form" data-kind="${kind}">
         <fieldset class="recovery-guided" aria-label="Guided example inputs" ${s.advanced ? "disabled" : ""}>${guided(kind, s)}</fieldset>
-        <details class="recovery-advanced" ${s.advanced ? "open" : ""}><summary>Advanced · full example request</summary><p>For multiple lines or complete source context, edit the full request. This replaces the guided inputs for the next check. All browser requests are marked synthetic.</p><label class="checklist-row"><input name="use_advanced" type="checkbox" ${s.advanced ? "checked" : ""}><span>Use the full request below</span></label><label for="recovery-request">Example request JSON</label><textarea id="recovery-request" name="advanced_request" spellcheck="false">${esc(s.raw)}</textarea></details>
+        <details class="recovery-advanced" ${s.advanced ? "open" : ""}><summary>Advanced · full example request</summary><p>Edit the full JSON for multiple lines or source context. It replaces guided inputs; requests remain synthetic.</p><label class="checklist-row"><input name="use_advanced" type="checkbox" ${s.advanced ? "checked" : ""}><span>Use the full request below</span></label><label for="recovery-request">Example request JSON</label><textarea id="recovery-request" name="advanced_request" spellcheck="false">${esc(s.raw)}</textarea></details>
         <div class="actions"><button class="btn primary" data-engine type="submit" ${!engineReady || s.pending ? "disabled" : ""}>Check ${kind === "underpayments" ? "allowed amounts" : "rebate evidence"}</button><button class="btn" type="button" data-recovery="reset" data-kind="${kind}">Reset example</button></div>
         <p class="body-note" data-recovery-status role="status">${s.dirty ? "Draft changed. Recalculate before using the result." : "All evidence is entered, not externally verified."}</p><div class="error" role="alert">${esc(s.error)}</div>
       </form></section><div id="recovery-output" class="recovery-output" aria-live="polite">${output(kind, s)}</div></div>
-      <p class="recovery-footer">Use clinic-controlled source documents and a historical register for real reviews. A complete-looking example is not evidence of entitlement, collections or market validation.</p></div>`;
+      <p class="recovery-footer">Real reviews require clinic-controlled sources. This example does not establish entitlement or verified collections.</p></div>`;
   }
   function capture(form, kind, s) {
     const values = Object.fromEntries(new FormData(form));
