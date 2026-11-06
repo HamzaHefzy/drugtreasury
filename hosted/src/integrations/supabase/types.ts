@@ -14,6 +14,26 @@ export type Database = {
   }
   public: {
     Tables: {
+      follow_up_tasks: {
+        Row: {
+          id: string; clinic_id: string; review_id: string; finding_key: string;
+          title: string; description: string; source_reference: string;
+          status: "open" | "in_progress" | "resolved" | "dismissed";
+          assigned_to: string | null; revision: number; closure_verified: boolean;
+          created_by: string; created_at: string; updated_at: string;
+        };
+        Insert: never; Update: never; Relationships: [];
+      };
+      follow_up_task_events: {
+        Row: {
+          id: string; task_id: string; clinic_id: string; actor: string; revision: number;
+          event_type: "created" | "updated";
+          previous_status: "open" | "in_progress" | "resolved" | "dismissed" | null;
+          status: "open" | "in_progress" | "resolved" | "dismissed";
+          assigned_to: string | null; note: string; evidence_reference: string; created_at: string;
+        };
+        Insert: never; Update: never; Relationships: [];
+      };
       financial_imports: {
         Row: {
           id: string;
@@ -433,6 +453,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_follow_up_task: {
+        Args: { p_clinic: string; p_review: string; p_finding_key: string; p_title: string; p_description: string; p_source_reference: string; p_assigned_to?: string | null };
+        Returns: Json;
+      };
+      update_follow_up_task: {
+        Args: { p_task: string; p_expected_revision: number; p_status: string; p_assigned_to: string | null; p_note: string; p_evidence_reference: string };
+        Returns: Json;
+      };
+      list_clinic_task_members: {
+        Args: { p_clinic: string };
+        Returns: { user_id: string; display_label: string; role: string }[];
+      };
+
       stage_financial_import: {
         Args: { p_clinic: string; p_kind: string; p_filename: string; p_content: string };
         Returns: Json;

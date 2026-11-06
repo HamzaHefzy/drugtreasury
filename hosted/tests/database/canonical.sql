@@ -159,6 +159,52 @@ begin
   begin perform public.save_financial_review(clinic,'{"nested":{"externally_verified":true}}','test-engine',repeat('a',64),repeat('b',64),array[current_setting('dt.cases_import')::uuid]); raise exception 'Nested verification accepted'; exception when raise_exception then if sqlerrm='Nested verification accepted' then raise; end if; end;
   begin perform public.save_financial_review(clinic,'{}','test-engine',repeat('a',64),repeat('b',64),array[(staged->>'import_id')::uuid]); raise exception 'Staged source accepted'; exception when insufficient_privilege then null; end;
 end $$;
+-- Follow-through is a bounded human queue, not verification of recovery.
+do $$
+declare cid uuid:=current_setting('dt.clinic_a')::uuid; rid uuid; other_review uuid;
+  task jsonb; again jsonb; changed jsonb; tid uuid; history_count integer;
+begin
+  rid:=public.save_financial_review(cid,'{"queue_test":true}','test-engine',repeat('a',64),repeat('b',64),array[current_setting('dt.cases_import')::uuid]);
+  other_review:=public.save_financial_review(cid,'{"queue_test":"second"}','test-engine',repeat('a',64),repeat('b',64),array[current_setting('dt.cases_import')::uuid]);
+  perform set_config('dt.task_review',rid::text,true);
+  perform pg_temp.assert_true(not has_function_privilege('anon','public.create_follow_up_task(uuid,uuid,text,text,text,text,uuid)','execute'),'anonymous create denied');
+  perform pg_temp.assert_true(not has_function_privilege('anon','public.update_follow_up_task(uuid,integer,text,uuid,text,text)','execute'),'anonymous update denied');
+  perform pg_temp.assert_true(not has_function_privilege('anon','public.list_clinic_task_members(uuid)','execute'),'anonymous directory denied');
+  perform pg_temp.assert_true(not has_table_privilege('anon','public.follow_up_tasks','SELECT'),'anonymous task read denied');
+  perform pg_temp.assert_true(not has_table_privilege('service_role','public.follow_up_task_events','INSERT'),'ambient service event write denied');
+  task:=public.create_follow_up_task(cid,rid,'underpayments:line-1','Review supporting terms','Synthetic follow-through','review/line-1',auth.uid());
+  tid:=(task->>'task_id')::uuid;
+  perform set_config('dt.task_id',tid::text,true);
+  perform pg_temp.assert_true(task->>'revision'='1' and task->>'duplicate'='false','new task revision');
+  perform pg_temp.assert_true((select created_by=auth.uid() and review_id=rid and not closure_verified from public.follow_up_tasks where id=tid),'creator and review recorded, closure unverified');
+  again:=public.create_follow_up_task(cid,rid,'underpayments:line-1','Changed title','Changed description','different source',null);
+  perform pg_temp.assert_true(again->>'task_id'=tid::text and again->>'duplicate'='true','stable finding key idempotency');
+  perform pg_temp.assert_true((select title='Review supporting terms' and source_reference='review/line-1' and assigned_to=auth.uid() and revision=1 from public.follow_up_tasks where id=tid),'duplicate never mutates task or source');
+  perform pg_temp.assert_true((select count(*) from public.follow_up_task_events where task_id=tid)=1,'duplicate emits no history');
+  begin perform public.create_follow_up_task(cid,other_review,'underpayments:line-1','Other','Other','other-source',null); raise exception 'Crossreview key accepted'; exception when raise_exception then if sqlerrm='Crossreview key accepted' then raise; end if; end;
+  begin perform public.create_follow_up_task(cid,rid,'bad-assignee','Other','Other','source','22222222-2222-4222-8222-222222222222'); raise exception 'Bad assignee accepted'; exception when insufficient_privilege then null; end;
+  perform pg_temp.assert_true((select count(*) from public.list_clinic_task_members(cid))=1,'member directory scoped');
+  changed:=public.update_follow_up_task(tid,1,'in_progress',null,'Requested contract terms','');
+  perform pg_temp.assert_true(changed->>'revision'='2' and changed->>'status'='in_progress','revision increments');
+  begin perform public.update_follow_up_task(tid,1,'dismissed',null,'stale','source'); raise exception 'Stale revision accepted'; exception when serialization_failure then null; end;
+  begin perform public.update_follow_up_task(tid,2,'resolved',null,'','source'); raise exception 'Missing closure note accepted'; exception when raise_exception then if sqlerrm='Missing closure note accepted' then raise; end if; end;
+  begin perform public.update_follow_up_task(tid,2,'dismissed',null,'reason',' '); raise exception 'Missing closure evidence accepted'; exception when raise_exception then if sqlerrm='Missing closure evidence accepted' then raise; end if; end;
+  begin perform public.update_follow_up_task(tid,2,'bogus',null,'',''); raise exception 'Invalid status accepted'; exception when raise_exception then if sqlerrm='Invalid status accepted' then raise; end if; end;
+  begin perform public.update_follow_up_task(tid,2,'in_progress','22222222-2222-4222-8222-222222222222','',''); raise exception 'Invalid updated assignee accepted'; exception when insufficient_privilege then null; end;
+  perform pg_temp.assert_true((select revision=2 from public.follow_up_tasks where id=tid),'failed changes preserve revision');
+  changed:=public.update_follow_up_task(tid,2,'resolved',auth.uid(),'Human reviewer reports completion','contract/SYNTHETIC-1');
+  perform pg_temp.assert_true(changed->>'revision'='3' and changed->>'closure_verified'='false','closed task remains unverified');
+  perform pg_temp.assert_true((select count(*) from public.follow_up_task_events where task_id=tid)=3,'one event per successful revision');
+  perform pg_temp.assert_true((select previous_status='in_progress' and status='resolved' and actor=auth.uid() and assigned_to=auth.uid() and evidence_reference='contract/SYNTHETIC-1' from public.follow_up_task_events where task_id=tid and revision=3),'event captures actor, transition and evidence');
+  begin insert into public.follow_up_task_events(task_id,clinic_id,actor,revision,event_type,status,note,evidence_reference) values(tid,cid,'22222222-2222-4222-8222-222222222222',4,'updated','open','',''); raise exception 'Spoofed event accepted'; exception when insufficient_privilege then null; end;
+  begin update public.follow_up_task_events set note='tampered' where task_id=tid; raise exception 'Event update accepted'; exception when insufficient_privilege then null; end;
+  begin delete from public.follow_up_task_events where task_id=tid; raise exception 'Event delete accepted'; exception when insufficient_privilege then null; end;
+  begin update public.follow_up_tasks set closure_verified=true where id=tid; raise exception 'Direct task update accepted'; exception when insufficient_privilege then null; end;
+  perform set_config('request.jwt.claim.sub','',true);
+  begin perform public.update_follow_up_task(tid,3,'open',null,'',''); raise exception 'Unauthenticated update accepted'; exception when insufficient_privilege then null; end;
+  perform set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+end $$;
+
 -- A second actual JWT principal sees no first-clinic rows and cannot commit its imports.
 select set_config('request.jwt.claim.sub','22222222-2222-4222-8222-222222222222',true);
 do $$
@@ -168,6 +214,13 @@ begin
   perform pg_temp.assert_true((select count(*) from public.financial_records)=0,'RLS records hide other clinic');
   perform pg_temp.assert_true((select count(*) from public.financial_imports)=0,'RLS imports hide other clinic');
   perform pg_temp.assert_true((select count(*) from public.financial_reviews)=0,'RLS reviews hide other clinic');
+  perform pg_temp.assert_true((select count(*) from public.follow_up_tasks)=0,'RLS tasks hide other clinic');
+  perform pg_temp.assert_true((select count(*) from public.follow_up_task_events)=0,'RLS events hide other clinic');
+  begin perform public.update_follow_up_task(current_setting('dt.task_id')::uuid,3,'open',null,'',''); raise exception 'Crossclinic task update accepted'; exception when insufficient_privilege then null; end;
+  begin perform public.create_follow_up_task(cid,current_setting('dt.task_review')::uuid,'foreign-review','Other','Other','source',null); raise exception 'Crossclinic review accepted'; exception when insufficient_privilege then null; end;
+  begin perform public.create_follow_up_task(current_setting('dt.clinic_a')::uuid,current_setting('dt.task_review')::uuid,'nonmember','Other','Other','source',null); raise exception 'Nonmember task create accepted'; exception when insufficient_privilege then null; end;
+  begin perform public.list_clinic_task_members(current_setting('dt.clinic_a')::uuid); raise exception 'Nonmember directory accepted'; exception when insufficient_privilege then null; end;
+
   begin perform pg_temp.commit_with_source(current_setting('dt.cases_import')::uuid); raise exception 'Cross-clinic commit allowed'; exception when insufficient_privilege then null; end;
   begin perform public.save_financial_review(cid,'{}','test-engine',repeat('a',64),repeat('b',64),array[current_setting('dt.cases_import')::uuid]); raise exception 'Cross-clinic source allowed'; exception when insufficient_privilege then null; end;
   perform pg_temp.assert_true(not public.can_read_source(current_setting('dt.clinic_a')||'/'||current_setting('dt.cases_import')||'/source.csv'),'private storage cross-clinic read denied');
