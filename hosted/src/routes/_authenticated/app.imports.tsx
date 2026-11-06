@@ -107,6 +107,7 @@ function Imports() {
       const r = data as unknown as StageResult;
       await qc.invalidateQueries({ queryKey: ["imports", clinic.id] });
       setResult(r);
+      await qc.invalidateQueries({ queryKey: ["overview", clinic.id] });
       if (r.status === "staged") {
         try {
           const source = await preserveSource(clinic.id, r, sourceKind, sourceFile);
@@ -231,7 +232,8 @@ function Imports() {
       </div>
 
       <h2 className="eyebrow mb-3 mt-12">Import history</h2>
-      {history.error && <Alert>{(history.error as Error).message}</Alert>}
+      {history.error && <Alert>Import history could not be loaded. {(history.error as Error).message}<div className="mt-3"><WsButton variant="quiet" onClick={() => history.refetch()}>Try again</WsButton></div></Alert>}
+      {history.isPending && <p role="status" className="mb-3 text-sm text-muted-foreground">Loading import history…</p>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="border-b border-rule-strong text-left">
@@ -268,7 +270,7 @@ function Imports() {
             {history.data?.length === 0 && (
               <tr>
                 <td colSpan={6} className="py-4 text-muted-foreground">
-                  No imports yet.
+                  No imports yet. Add a record or stage a file above, then review it before committing.
                 </td>
               </tr>
             )}
