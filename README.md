@@ -1,22 +1,28 @@
 # DrugTreasury
 
-[![Backend tests](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml/badge.svg)](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml)
+DrugTreasury is a financial operations project owned and maintained by [Hamza Zayed](https://github.com/HamzaHefzy). It helps infusion practices compare drug acquisition quotes, understand expected reimbursement and document the evidence behind purchasing decisions.
 
-Financial operations for infusion practices: understand acquisition cost, compare treatment economics, investigate payment differences, and retain the evidence behind each decision.
+## Start here
 
-[Website](https://drugtreasury-marginguard.hz321.chatgpt.site/) · [Clinic workspace](https://drugtreasury-marginguard.hz321.chatgpt.site/login) · [Fictional example](https://drugtreasury-marginguard.hz321.chatgpt.site/demo.html#dashboard)
+1. [Walk through a fictional purchase review](DEMO.md) to see how a change in a quote affects modeled margins and funding.
+2. [Run the local demo](#run-locally) using fictional clinic records and public benchmark data. No cloud account or credentials are required.
+3. [Read the financial engine](drugtreasury/) and its [tests](tests/) to see how the project handles money, uncertainty and incomplete inputs.
 
-The current website is owner-private. Public reference data and synthetic examples demonstrate the calculations; they do not establish customer savings or model performance on supplier quotes. Clinic production use remains subject to the [release gates](docs/HOSTED_RELEASE_CHECKLIST.md), approved data handling and authenticated end-to-end verification. Do not upload patient identifiers or clinical notes.
+## How the purchase review works
+
+The user enters supplier quotes and reimbursement assumptions. The Python engine compares eligible alternatives, calculates expected and downside contribution, and checks whether the purchase can be funded on the dates cash is due. The review records the inputs behind the result, separately from actual cash collected. The browser demo runs the same Python calculation code.
+
+The demo uses fictional clinic records and public CMS reference data. It demonstrates calculations with those inputs. See the [release checklist](docs/HOSTED_RELEASE_CHECKLIST.md) for the separate requirements for clinic production use.
 
 ## Product and source map
 
 | System | Responsibility | Source and guide |
 | --- | --- | --- |
-| Financial engine | Decimal arithmetic, acquisition/reimbursement assumptions, quote comparison, funded purchasing and balanced subledger | `drugtreasury/` · [API](API.md) · [Treatment economics](SUPPLIER_PROCEDURE.md) |
-| Clinic application | Individual accounts, clinic memberships, financial imports, retained sources, saved reviews and assigned actions | `hosted/` · [Data entry](docs/CLINIC_DATA_ENTRY.md) · [Database contract](docs/HOSTED_DATABASE_CONTRACT.md) |
+| Financial engine | Decimal arithmetic, acquisition/reimbursement assumptions, quote comparison, funded purchasing and balanced subledger | [Python engine](drugtreasury/) · [API](API.md) · [Treatment economics](SUPPLIER_PROCEDURE.md) |
+| Clinic application | Individual accounts, clinic memberships, financial imports, retained sources, saved reviews and assigned actions | [Hosted application](hosted/) · [Data entry](docs/CLINIC_DATA_ENTRY.md) · [Database contract](docs/HOSTED_DATABASE_CONTRACT.md) |
 | Local workspace | Separate SQLite accounts, CSV mapping, evidence registry and follow-up tasks | [Setup](CLINIC_WORKSPACES.md) · [Work queue](docs/CLINIC_WORK_QUEUE.md) · [Evidence](EVIDENCE_BOOK.md) |
-| Website and examples | Company pages and a fictional interactive workspace using the same Python engine through Pyodide | `web/` · [Walkthrough](DEMO.md) |
-| Hosted runtime | One Worker artifact serving public assets and authenticated application routes; database releases remain separate | `deployment/site-runtime/` · [Deployment](docs/HOSTED_RUNTIME_DEPLOYMENT.md) |
+| Website and examples | Company pages and a fictional interactive workspace using the same Python engine through Pyodide | [Web source](web/) · [Walkthrough](DEMO.md) |
+| Hosted runtime | One Worker artifact serving public assets and authenticated application routes; database releases remain separate | [Runtime source](deployment/site-runtime/) · [Deployment](docs/HOSTED_RUNTIME_DEPLOYMENT.md) |
 | Model research | Time-ordered quote comparison, probabilistic intervals, support checks and frozen prospective evaluation | [Research protocol](docs/PROBABILISTIC_QUOTE_RESEARCH.md) · [Prospective trial](docs/ML_PROSPECTIVE_TRIAL.md) |
 | Operations planning | Bounded chair/time/staff-capacity proposals for appointments with documented readiness | [Planner](docs/CLINIC_OPERATIONS_PLANNER.md) |
 
@@ -46,9 +52,11 @@ Optional ML dependencies are in `requirements-ml.txt`. Research is isolated from
 - Quote comparisons require compatible product, package, supplier/contract/site and date context. Contingent rebates, receivables, modeled opportunities and received cash stay distinct.
 - The 835 adapter accepts a documented synthetic subset. Production EDI envelopes, reversals, bank reconciliation and payer-specific adjudication require additional adapters and acceptance testing.
 - Capacity plans are review proposals. They do not book appointments, infer clinical suitability or establish staffing adequacy.
-- Private exports, secrets, patient information and local ledgers must stay out of source control, issue attachments, screenshots and website archives.
+- Private exports, secrets, patient information, clinical notes and local ledgers must stay out of source control, issue attachments, screenshots and website archives.
 
-## Work with the repository
+## Maintainer resources
+
+[Backend test workflow](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml) · [Private website](https://drugtreasury-marginguard.hz321.chatgpt.site/) · [Clinic sign-in](https://drugtreasury-marginguard.hz321.chatgpt.site/login)
 
 [Engineer onboarding](docs/ENGINEER_START_HERE.md) · [Documentation index](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Change history](CHANGELOG.md)
 
