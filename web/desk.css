@@ -383,7 +383,11 @@ dialog::backdrop { background: #14334c66; }
 .desk-heading .eyebrow { margin: 0 0 8px; }
 .desk-heading h1 { margin: 0 0 10px; font-size: 46px; font-weight: 450; line-height: 1.08; }
 .desk-heading-copy > p:last-child { margin: 0; max-width: 620px; color: var(--muted); font-size: 15px; }
-.desk-heading > .btn { flex-shrink: 0; }
+.desk-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .desk-context {
   display: flex;
   align-items: center;
@@ -566,7 +570,7 @@ dialog::backdrop { background: #14334c66; }
   .desk-heading { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 22px; }
   .desk-heading h1 { font-size: 39px; }
   .desk-heading-copy > p:last-child { font-size: 14px; }
-  .desk-heading > .btn { font-size: 12px; }
+  .desk-heading-actions > .btn { font-size: 12px; }
   .desk-context { gap: 6px 20px; font-size: 11px; padding-block: 12px; }
   .desk-context > span:first-child { width: 100%; }
   .desk-workspace { margin-top: 26px; }
