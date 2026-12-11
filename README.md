@@ -1,65 +1,48 @@
 # DrugTreasury
 
-DrugTreasury is a financial operations project owned and maintained by [Hamza Zayed](https://github.com/HamzaHefzy). It helps infusion practices compare drug acquisition quotes, understand expected reimbursement and document the evidence behind purchasing decisions.
+DrugTreasury helps infusion practices compare drug quotes, check when cash is due, and trace a purchase through the invoice and reimbursement. It starts after a treatment has been selected. [Hamza Zayed](https://github.com/HamzaHefzy) owns and maintains the project.
 
-## Start here
+## Run the example
 
-1. [Walk through a fictional purchase review](DEMO.md) to see how a change in a quote affects modeled margins and funding.
-2. [Run the local demo](#run-locally) using fictional clinic records and public benchmark data. No cloud account or credentials are required.
-3. [Read the financial engine](drugtreasury/) and its [tests](tests/) to see how the project handles money, uncertainty and incomplete inputs.
-
-## How the purchase review works
-
-The user enters supplier quotes and reimbursement assumptions. The Python engine compares eligible alternatives, calculates expected and downside contribution, and checks whether the purchase can be funded on the dates cash is due. The review records the inputs behind the result, separately from actual cash collected. The browser demo runs the same Python calculation code.
-
-The demo uses fictional clinic records and public CMS reference data. It demonstrates calculations with those inputs. See the [release checklist](docs/HOSTED_RELEASE_CHECKLIST.md) for the separate requirements for clinic production use.
-
-## Product and source map
-
-| System | Responsibility | Source and guide |
-| --- | --- | --- |
-| Financial engine | Decimal arithmetic, acquisition/reimbursement assumptions, quote comparison, funded purchasing and balanced subledger | [Python engine](drugtreasury/) · [API](API.md) · [Treatment economics](SUPPLIER_PROCEDURE.md) |
-| Clinic application | Individual accounts, clinic memberships, financial imports, retained sources, saved reviews and assigned actions | [Hosted application](hosted/) · [Data entry](docs/CLINIC_DATA_ENTRY.md) · [Database contract](docs/HOSTED_DATABASE_CONTRACT.md) |
-| Local workspace | Separate SQLite accounts, CSV mapping, evidence registry and follow-up tasks | [Setup](CLINIC_WORKSPACES.md) · [Work queue](docs/CLINIC_WORK_QUEUE.md) · [Evidence](EVIDENCE_BOOK.md) |
-| Website and examples | Company pages and a fictional interactive workspace using the same Python engine through Pyodide | [Web source](web/) · [Walkthrough](DEMO.md) |
-| Hosted runtime | One Worker artifact serving public assets and authenticated application routes; database releases remain separate | [Runtime source](deployment/site-runtime/) · [Deployment](docs/HOSTED_RUNTIME_DEPLOYMENT.md) |
-| Model research | Time-ordered quote comparison, probabilistic intervals, support checks and frozen prospective evaluation | [Research protocol](docs/PROBABILISTIC_QUOTE_RESEARCH.md) · [Prospective trial](docs/ML_PROSPECTIVE_TRIAL.md) |
-| Operations planning | Bounded chair/time/staff-capacity proposals for appointments with documented readiness | [Planner](docs/CLINIC_OPERATIONS_PLANNER.md) |
-
-Local and hosted identities, databases and work queues are separate. A source merge does not apply cloud migrations or publish a website. [System boundaries](docs/SYSTEM_BOUNDARIES.md) describes release and failure isolation.
-
-## Run locally
-
-Python 3.11+; deterministic calculations require no cloud credentials or third-party Python packages.
+From a checkout with Python 3.11 or later:
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m unittest discover -s tests -v
-python -m drugtreasury web-demo
+python3 -m drugtreasury walkthrough
 ```
 
-Open `http://127.0.0.1:8765`. All example clinic records are fictional. Run `python -m drugtreasury --db /tmp/drugtreasury-example.sqlite3 demo` for the ledger example. It distinguishes payer cash from patient receivables; benchmark contribution is not realized cash profit.
+The walkthrough runs four fictional examples. It uses the same Python functions as the app and requires no cloud account or third-party Python packages.
 
-For cloud application development, use `npm ci`, `npm test`, `npx tsc --noEmit` and `npm run build` inside `hosted/`. Read [engineer setup](docs/ENGINEER_START_HERE.md) before configuring a development backend. Credentialed tests must use an explicitly approved disposable project; skipped tests are not a live authorization pass.
+| Question | What the example shows |
+| --- | --- |
+| What can the clinic pay per package? | Quote B clears the downside floor at **$45.44** and misses it by **$0.11** at **$45.45**. |
+| Can the clinic pay on time? | A **$110** quote with deferred terms is fundable when a **$100** quote due immediately is out of reach. |
+| What should staff investigate? | A **$1,015** quote and **$1,070** invoice differ by **$55**. An issued **$20** credit leaves **$35** open. |
+| What was actually collected? | An **$800** payer payment is posted once, even if the remittance is reimported under another filename. |
 
-Optional ML dependencies are in `requirements-ml.txt`. Research is isolated from operational financial assumptions. No model is a validated supplier-price predictor without comparable clinic observations and prospective outcomes.
+[Try the examples in your browser](DEMO.md#browser-demo) · [Follow the code](docs/ENGINEERING_CASE_STUDY.md) · [See when the pieces were built](docs/PROJECT_HISTORY.md)
 
-## Data and financial boundaries
+## Follow a workflow
 
-- CMS payment limits and NDC–HCPCS mappings are effective-dated public reference data. They are not supplier quotes, coverage determinations or payer collection guarantees. [CMS import instructions](docs/CMS_IMPORTS.md) cover official archives, rejected rows and source selection.
-- Money calculations run in Python with decimal values and explicit rounding. TypeScript displays results; it does not implement a parallel financial calculator.
-- Quote comparisons require compatible product, package, supplier/contract/site and date context. Contingent rebates, receivables, modeled opportunities and received cash stay distinct.
-- The 835 adapter accepts a documented synthetic subset. Production EDI envelopes, reversals, bank reconciliation and payer-specific adjudication require additional adapters and acceptance testing.
-- Capacity plans are review proposals. They do not book appointments, infer clinical suitability or establish staffing adequacy.
-- Private exports, secrets, patient information, clinical notes and local ledgers must stay out of source control, issue attachments, screenshots and website archives.
+| Area | Where to start |
+| --- | --- |
+| Quote eligibility, rounded margins, and price ceilings | [Python calculation](drugtreasury/algorithm.py) · [Purchase review fixture](fixtures/purchase_review.json) · [Tests](tests/test_algorithm.py) |
+| Shared inventory, supplier capacity, and dated funding | [Allocation search](drugtreasury/portfolio.py) · [Funding constraints](drugtreasury/funding.py) · [Funded purchase guide](FUNDED_PLANNING.md) |
+| Quote-to-invoice matching and payment evidence | [Invoice check](INVOICE_VARIANCE.md) · [Contract underpayments](UNDERPAYMENTS.md) · [Rebate tracking](REBATE_TRACKER.md) |
+| Local and hosted clinic workspaces | [SQLite setup](CLINIC_WORKSPACES.md) · [React and Supabase application](hosted/README.md) · [Saved reviews](docs/HOSTED_FINANCIAL_REVIEWS.md) |
+| Benchmark and quote research | [Reproduce the CMS comparison](docs/ENGINEERING_CASE_STUDY.md#what-the-forecast-experiment-found) · [Supplier quote research](docs/PROBABILISTIC_QUOTE_RESEARCH.md) |
 
-## Maintainer resources
+The local API and browser demo use one Python financial engine. The browser runs it through a Pyodide worker. The local workspace stores records in SQLite, while the hosted workspace has its own identities, storage, and Postgres database. [System boundaries](docs/SYSTEM_BOUNDARIES.md) · [API reference](API.md)
 
-[Backend test workflow](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml) · [Private website](https://drugtreasury-marginguard.hz321.chatgpt.site/) · [Clinic sign-in](https://drugtreasury-marginguard.hz321.chatgpt.site/login)
+## Verify it
 
-[Engineer onboarding](docs/ENGINEER_START_HERE.md) · [Documentation index](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Change history](CHANGELOG.md)
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m drugtreasury walkthrough --json
+python3 -m drugtreasury web-demo
+```
 
-Use one focused branch and PR per change. Preserve applied migrations and published Git history. Keep engine, application, database and runtime validation separately visible. [Issues](https://github.com/HamzaHefzy/drugtreasury/issues) track unresolved engineering and evidence requirements; [PRs](https://github.com/HamzaHefzy/drugtreasury/pulls?q=is%3Apr) record delivered changes.
+Open [the local purchase review](http://127.0.0.1:8765/demo.html#overview) after starting the server. The interactive calculations load Pyodide from a CDN. The terminal walkthrough and backend calculation tests run offline. [Backend CI](https://github.com/HamzaHefzy/drugtreasury/actions/workflows/test.yml) · [Hosted development and checks](hosted/README.md)
 
-The [clinic platform strategy](docs/strategy/clinic-platform/README.md) covers buyer workflows, competitors, operational expansion and unit economics. [Clinic discovery questions](docs/strategy/clinic-platform/clinic-discovery-pack.md) specify the information needed from a practice without requesting patient charts.
+The examples use fictional practice records and public CMS benchmark data. The **$670** modeled purchase cash difference in the sample batch comes with **$0** in verified realized savings. The benchmark and supplier quote experiments are research. Live clinic use requires the checks and approved data handling in the [release checklist](docs/HOSTED_RELEASE_CHECKLIST.md).
+
+[Documentation index](docs/README.md) · [Engineer setup](docs/ENGINEER_START_HERE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)

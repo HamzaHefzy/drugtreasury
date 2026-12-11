@@ -1,29 +1,44 @@
-# Presenting DrugTreasury
+# Run DrugTreasury’s fictional examples
 
-Run `python3 -m drugtreasury web-demo` and open http://127.0.0.1:8765. This is an isolated synthetic pilot, with official CMS benchmark references. It does not open the practice ledger or place orders. The hosted static version executes the exact backend Python source in a browser worker.
+## Terminal walkthrough
 
-## A three-minute purchase review
+From a checkout, run:
 
-1. **Purchase review:** five physician-selected treatments, three qualifying same-NDC alternatives. The $670 total is a modeled purchase cash difference from fictional quotes. Two cases require new quotes. Verified realized savings remain $0.
-2. **Ruxience:** Supplier A costs $800 for ten packages. B costs $450. B has $95.80 expected and $4.48 downside contribution after the supplied financing assumptions. The cent-exact price ceiling is $45.44/package. This is a thin downside cushion, not proof of a profitable actual treatment.
-3. **Test a quote:** change Supplier A to $40/package. The current quote becomes eligible, and the batch difference falls from $670 to $320. Change A to $80 and B to $60: neither Ruxience quote meets the floors, and its difference is excluded. Downside collections cannot exceed base collections.
-4. **Save review:** saves a synthetic review note in this browser, keyed to the input hash. It is not an order or evidence of realized savings. A changed input invalidates the prior reviewed status. Quotes reset on refresh; saved review notes persist locally and can be exported.
-5. **Cash planning:** evaluate the current five-case batch first. The two initial margin exceptions prevent a complete plan. Use the calculated ceilings to test Orencia B at $900/package and Benlysta B at $545/package: the original batch requires $8,580 cash, and a $10,000 opening balance with $1,000 reserve is fundable; $8,000 is insufficient. A disclosure retains the isolated dated funding tutorial. With $0 opening cash, the solver chooses the $110 quote due October 20; the $100 quote due October 5 cannot be funded. With $100 opening cash, the lower quote becomes fundable. With $0 opening and $0 prior collection, there is no funded plan.
-6. **Results & evidence:** see separate quote opportunity, verified savings, and review counts. The synthetic 835 separates payer-reported cash, patient receivable and contractual adjustment. Source archives and hashes are available on demand. Research is behind a disclosure, separate from operational purchasing.
+```sh
+python3 -m drugtreasury walkthrough
+```
 
-## Research honesty
+Use `--json` to inspect the quote decision, financing, rejection reasons, invoice input hash, or ledger replay in machine-readable form. The command uses bundled fixtures and a temporary ledger. It works offline and leaves your working directory untouched.
 
-The old point-price model detected only one of 22 large benchmark declines. A new historical-tail warning detects 19, with 53 false alarms and three misses on the same 112 retrospective observations. Its tail scenario is exceeded 11 times. The new rule was designed after examining these data; it is exploratory, not a passed independent forecasting test. Neither model sets operational purchase assumptions. No warning means neither safety nor guaranteed collections.
+## Browser demo
 
-The operational value proposition is a decision a practice can act on today: compare an available quote, negotiate to an exact financial ceiling, and check dated cash. Its business value still needs actual supplier quotes, executed invoices and measured staff effort. See PURCHASE_REVIEW_BUSINESS.md.
+```sh
+python3 -m drugtreasury web-demo
+```
 
-## Build and reproduce
+Open [the purchase review](http://127.0.0.1:8765/demo.html#overview). Wait for the calculation status in the footer to report that Python is ready before changing inputs. The page loads Pyodide from a CDN. Changes apply to the fictional workspace in your browser.
+
+| Try this | What you should see |
+| --- | --- |
+| In [Purchase review](http://127.0.0.1:8765/demo.html#overview), select the Ruxience case and open the quote editor. Leave Supplier A at $80/package. Set Supplier B to $45.44 and recalculate, then repeat at $45.45. | At $45.44, the downside contribution after financing rounds to $0.00 and the quote qualifies. At $45.45, it falls to −$0.11 and no current quote qualifies for that case. |
+| Refresh and set Supplier A to $40/package on the same case. | The current quote becomes eligible and the modeled batch difference falls from $670 to $320. Verified realized savings remain $0. |
+| In [Cash plan](http://127.0.0.1:8765/demo.html#purchasing), use the isolated dated funding example. Start with $0 opening cash and a $120 prior collection. Then try $100 opening cash. | With $0, the $110 quote that is due October 20 is fundable. With $100, the $100 quote due October 5 is fundable. With $0 in both inputs, there is no funded plan. |
+| In [Invoice audit](http://127.0.0.1:8765/demo.html#invoice), check the prefilled invoice, then clear the optional issued credit and run the check again. | The starting $35 potential difference returns to $55 when the $20 issued credit is removed. The source documents still require human verification. |
+
+The **Save review** action retains a fictional review in browser storage and associates it with the calculation’s input hash. Editing a quote or collection assumption makes the earlier review inapplicable to the new inputs. Review notes can be exported. Refresh restores the example quotes.
+
+For a full batch funding exercise, start from the original purchase review. The initial two price exceptions prevent a complete plan. Change Orencia B to $900/package and Benlysta B to $545/package. The batch then needs $8,580 in purchase cash. With a $1,000 reserve, the example is fundable with $10,000 opening cash and blocked with $8,000.
+
+## Reproduce one result at a time
 
 ```sh
 python3 -m drugtreasury purchase-review fixtures/purchase_review.json
-python3 -m drugtreasury decline-research data/public/cms_history.csv /tmp/decline_guard.json
-python3 -m drugtreasury build-demo /path/to/site/dist
-python3 -m unittest discover -s tests -v
+python3 -m drugtreasury plan-portfolio fixtures/funded_portfolio.json
+python3 -m drugtreasury invoice-check fixtures/variance_demo.json
+python3 -m drugtreasury showcase /tmp/drugtreasury-showcase
+python3 -m drugtreasury build-demo /tmp/drugtreasury-demo
 ```
 
-Build output includes public benchmark snapshots, fictional inputs, UI assets, and exact Python arithmetic, quote review, allocation and funding sources. engine-manifest.json records their hashes. Pyodide 0.29.5 loads from the project distribution on jsDelivr. No private ledger, credential or practice export is included. Initial results are a precomputed snapshot; scenario controls enable when Python is ready. This pilot is not a production integration, supplier availability feed, price refresh service, clinical recommendation, authorization system or bank reconciliation.
+The backend showcase includes the shared-budget optimization, journal balance, remittance replay, and alert when a quote deteriorates. It writes its own SQLite ledger and JSON report to the specified directory. Use a fresh output directory to see the initial alert before duplicate suppression.
+
+The static build packages the fictional inputs, public benchmark snapshots, and executed Python modules. Their hashes are recorded in the generated engine manifest. [Engineering case study](docs/ENGINEERING_CASE_STUDY.md) · [Source boundaries](docs/SYSTEM_BOUNDARIES.md)

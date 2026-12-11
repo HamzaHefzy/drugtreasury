@@ -236,7 +236,7 @@ def main():
         print(json.dumps(build_demo(a.directory),indent=2));return
     if a.command == 'web-demo':
         server=create_demo_server(a.port)
-        print(f'DrugTreasury live demo: http://127.0.0.1:{server.server_address[1]}',flush=True)
+        print(f'DrugTreasury example workspace at http://127.0.0.1:{server.server_address[1]}/demo.html#overview',flush=True)
         try:server.serve_forever()
         except KeyboardInterrupt:pass
         finally:server.server_close()
