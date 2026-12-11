@@ -1,5 +1,7 @@
 # Engineer start here
 
+Start with the [engineering case study](ENGINEERING_CASE_STUDY.md) for the calculations, source map, and evaluation results. The [demo guide](../DEMO.md) runs the bundled examples without hosted credentials.
+
 Handoff snapshot: November 5, 2026. DrugTreasury is under active development. The local Python/SQLite clinic workspace, the deployed owner-private Sites Worker and the hosted Supabase backend have separate state and release evidence. Do not describe the hosted clinic application as ready for clinic production.
 
 ## Start with the actual state

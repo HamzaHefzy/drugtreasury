@@ -1,5 +1,11 @@
 # Change history
 
+## Unreleased · Project walkthrough
+
+- Run the fictional quote ceiling, dated funding, invoice difference and ledger replay with one command.
+- Verify the outputs against the fixtures in backend CI. The walkthrough creates a fresh temporary ledger and also supports JSON output.
+- Follow the financial decisions and benchmark results from the [engineering case study](docs/ENGINEERING_CASE_STUDY.md), or trace the [original milestones](docs/PROJECT_HISTORY.md).
+
 ## Unreleased · Audit MVPs
 
 - Documented-contract payment exception queue with exact plan/network/modifier/units matching, final adjudication and source-line deduplication.
