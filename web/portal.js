@@ -17,7 +17,10 @@ function dashboard(){
  return `
  <div class="desk-heading">
    <div class="desk-heading-copy"><p class="eyebrow">TODAY / PRACTICE FINANCE</p><h1>Before the next order.</h1><p>Review the selected treatments, resolve price exceptions, and follow the evidence through payment.</p></div>
-   <a class="btn primary" href="#overview">Open purchasing review <span aria-hidden="true">→</span></a>
+   <div class="desk-heading-actions">
+     <a class="btn primary" href="#overview">Review supplier quotes</a>
+     <a class="btn" href="#invoice">Check an invoice</a>
+   </div>
  </div>
  <div class="desk-context" aria-label="Current example context">
    <span><strong>${DATA.cases.length}</strong> selected treatments</span>
