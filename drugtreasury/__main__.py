@@ -32,6 +32,7 @@ from .intake import run_pilot
 from .opportunities import review_batch
 from .decline_guard import save_research
 from .market import monitor as monitor_market
+from .walkthrough import render_walkthrough, run_walkthrough
 
 def main():
     p = argparse.ArgumentParser()
@@ -79,6 +80,8 @@ def main():
     presentation=sub.add_parser('showcase')
     presentation.add_argument('output_dir',type=Path)
     presentation.add_argument('--fixtures',type=Path,default=Path('fixtures'))
+    walkthrough = sub.add_parser('walkthrough', help='run the bundled fictional examples')
+    walkthrough.add_argument('--json', action='store_true', help='emit machine-readable results')
     contract_plan=sub.add_parser('plan-portfolio-contracts')
     contract_plan.add_argument('file',type=Path)
     comparison=sub.add_parser('compare-models')
@@ -123,6 +126,13 @@ def main():
         recovery.add_argument('file',type=Path)
         if name=='clinic-restore':recovery.add_argument('--sha256',required=True)
     a = p.parse_args()
+    if a.command == 'walkthrough':
+        fixtures = Path(__file__).resolve().parents[1] / 'fixtures'
+        if not fixtures.is_dir():
+            p.error('the walkthrough needs the bundled fixtures in a source checkout')
+        report = run_walkthrough(fixtures)
+        print(json.dumps(report, indent=2) if a.json else render_walkthrough(report))
+        return
     if a.command in ('clinic-backup','clinic-restore'):
         from .clinic_backup import backup,restore
         result=backup(a.db,a.file) if a.command=='clinic-backup' else restore(a.file,a.db,a.sha256)
