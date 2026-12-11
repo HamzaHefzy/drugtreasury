@@ -2,7 +2,7 @@
 
 This directory is the hosted React/TanStack/Supabase application inside the canonical DrugTreasury monorepo. It was manually exported from the Lovable project at source revision `608fe…`; that abbreviated provenance identifies the supplied export, not a deployed release. Preserve the full original revision in the release record when available. Do not assume this monorepo automatically synchronizes with Lovable. Read `AGENTS.md` before working with any Lovable-connected branch; do not rewrite published history.
 
-Cloud tables exist, but authentication integration and security fixes are not fully deployed. This application is not ready for private clinic production uploads. Local source changes, applied cloud migrations and the deployed app must be verified separately. The independently working Python/SQLite local pilot and owner-private Sites marketing/demo are described in the root README and `docs/ENGINEER_START_HERE.md`.
+Start with the [financial data-entry workflow](../docs/CLINIC_DATA_ENTRY.md) or run the [fictional browser demo](../DEMO.md#browser-demo) to see the financial engine without a cloud account. Live application behavior depends on the deployed Worker revision, applied database migrations and authenticated checks. The [release checklist](../docs/HOSTED_RELEASE_CHECKLIST.md) tracks the requirements for real clinic uploads.
 
 ## Development
 
@@ -43,4 +43,6 @@ Record the target, source commit, actual executed test count and outcome private
 
 `drizzle/migrations/` retains the exported SQL history. Compare it with the actual cloud migration history before applying changes; configuration files and generated types do not prove deployment. Existing applied migrations are immutable. Correct them with new ordered forward migrations, preserving evidence and testing upgrade/recovery paths rather than editing the original SQL or resetting shared data.
 
-Forward SQL migrations 0001/0002 are now applied and passed hosted SQL/role verification; see `docs/deployments/2026-11-04-hosted-canonical.md` in the root repository. The cloud application release remains pending until the deployed app passes sign-in/reset/sign-out, two-account isolation, RPC/storage denial, validation and atomic-commit checks with synthetic data. Record the deployed commit, migration versions, test evidence, unresolved failures and recovery plan. Marketing publication must not deploy this app or mutate its database. See `docs/SYSTEM_BOUNDARIES.md` and `docs/RELEASE_READINESS.md` in the repository root for the broader release requirements.
+Forward SQL migrations 0001/0002 passed the hosted SQL/role checks in the [canonical deployment record](../docs/deployments/2026-11-04-hosted-canonical.md). The deployed app still requires the authenticated checks in the [release checklist](../docs/HOSTED_RELEASE_CHECKLIST.md). Record the deployed commit, migration versions, executed checks and recovery plan.
+
+The Worker serves the marketing assets and hosted app routes together. Check both route families for a Worker release. Applying a cloud migration is a separate operation. [System boundaries](../docs/SYSTEM_BOUNDARIES.md) · [Release readiness](../docs/RELEASE_READINESS.md)
